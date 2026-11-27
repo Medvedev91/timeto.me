@@ -40,17 +40,13 @@ fun LazyListScope.DocRuView(
         item {
 
             DocForceTextView(
-                text = "I force you to read this guide.",
+                text = "Пожалуйста, НЕ ПРОЛИСТЫВАЙТЕ!",
                 modifier = Modifier
                     .padding(top = 20.dp),
             )
 
             DocForceTextView(
-                text = "Please DO NOT SKIP!",
-            )
-
-            DocForceTextView(
-                text = "I did my best to help you get started.",
+                text = "Я сделал всё чтобы вам было проще начать.",
             )
 
             DocSeparatorView()
@@ -61,93 +57,86 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("I built this app to manage my productivity.")
+                append("Я делаю это приложение чтобы помочь себе двигаться к своим целям.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Here, I will ")
-                docAppendGreenSemiBold("SHARE")
-                append(" my productivity system and how I use the app.")
+                docAppendGreenSemiBold("Например:\n")
+                append("- читать каждый день,\n")
+                append("- заниматься спортом каждый день,\n")
+                append("- заниматься музыкой каждый день,\n")
+                append("- ничего не забывать,\n")
+                append("- идти к долгосрочным целям.")
+            }
+        )
+
+        // todo
+        /*
+        DocTextView(
+            buildAnnotatedString {
+                append("Мне ")
+                docAppendRedSemiBold("НЕ ВАЖНО")
+                append(" учитывать время или следить сколько я трачу впустую, ")
+                docAppendGreenSemiBold("МНЕ ВАЖНО")
+                append(" двигаться к своим целям!")
+            }
+        )
+        */
+
+        DocTextView(
+            buildAnnotatedString {
+//                append("Сейчас, на своем примере, я расскажу как сделать приложение частью своей жизни.")
+                append("Сейчас, на своем примере, я покажу как приложение мне в этом помогает.")
+            }
+        )
+
+        /*
+        DocSeparatorView()
+
+        DocTextView(
+            buildAnnotatedString {
+                docAppendBlueSemiBold("ВАЖНО!")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("My system ")
-                docAppendRedSemiBold("IS NOT")
-                append(" about time tracking, ")
-                docAppendRedSemiBold("IS NOT")
-                append(" about getting nice activity charts, ")
-                docAppendRedSemiBold("IS NOT")
-                append(" about reducing wasted time.")
+                append("Главное - это ваша жизнь и ваши цели а не красивые графики в приложении!")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("My system ")
-                docAppendGreenSemiBold("IS ALL ABOUT")
-                append(" achieving my ")
-                docAppendGreenSemiBold("REAL-LIFE")
-                append(" goals.")
+                append("Поставьте цели, например у меня это ежедневные чтение, музыка, спорт.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("For example, ")
-                docAppendRedSemiBold("I DO NOT")
-                append(" care how much time I waste, but ")
-                docAppendGreenSemiBold("I CARE")
-                append(" if I read a book every day, ")
-                docAppendGreenSemiBold("I CARE")
-                append(" if I exercise every day, ")
-                docAppendGreenSemiBold("I CARE")
-                append(" if I don't forget anything, ")
-                docAppendGreenSemiBold("I CARE")
-                append(" if I constantly follow my long-term goals.")
+                append("Не бойтесь \"странных\" решений, если они ведут к цели - используйте. Я покажу это на своих примерах.")
             }
         )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Now I will show ")
-                docAppendGreenSemiBold("MY PERSONAL")
-                append(" app setup with ")
-                docAppendGreenSemiBold("REAL-LIFE")
-                append(" scenarios.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendBlueSemiBold("IMPORTANT!")
-                append(" Life is hard, life is tricky. No way to have a perfect app or system.")
-                append(" Some solutions seem strange, but they work, they help me achieve my ")
-                docAppendGreenSemiBold("REAL-LIFE")
-                append(" goals.")
-            }
-        )
+        */
     }
 
     item {
 
-        DocHeaderView("Activities")
+        DocHeaderView("Активности")
 
         DocTextView(
             buildAnnotatedString {
-                append("The first thing you have to do is ")
-                docAppendGreenSemiBold("SET UP ACTIVITIES.")
+                append("Первое что нужно сделать - ")
+                docAppendGreenSemiBold("НАСТРОИТЬ АКТИВНОСТИ.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("This is how ")
-                docAppendGreenSemiBold("MY ACTIVITIES")
-                append(" look in the morning, right after I wake up:")
+                append("Так выглядят ")
+                docAppendGreenSemiBold("МОИ АКТИВНОСТИ")
+                append(" утром, как только проснусь:")
             }
         )
 
@@ -158,7 +147,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("During the day, I have to turn it into this:")
+                append("В течении дня они должны стать такими:")
             }
         )
 
@@ -166,6 +155,9 @@ fun LazyListScope.DocRuView(
     }
 
     item {
+
+        // todo
+        /*
         DocTextView(
             buildAnnotatedString {
                 append("I ")
@@ -177,25 +169,34 @@ fun LazyListScope.DocRuView(
                 append(" create activities just to track, like commute, eating, etc.")
             }
         )
+        */
 
         DocTextView(
             buildAnnotatedString {
-                append("Every activity has ")
-                docAppendGreenSemiBold("PRACTICAL")
-                append(" value. Now I'll show how I use each activity.")
+                append("Каждая активность имеет ")
+                docAppendGreenSemiBold("ПРАКТИЧЕСКИЙ")
+                append(" смысл. Я ")
+                docAppendRedSemiBold("НЕ СОЗДАЮ")
+                append(" активностей просто чтобы отслеживать время, например на приём пищи, дорогу и т.д.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Сейчас я покажу как использую каждую из активностей.")
             }
         )
     }
 
     item {
 
-        DocHeaderView("Morning")
+        DocHeaderView("Утро (Morning)")
 
         DocTextView(
             buildAnnotatedString {
-                append("Right after waking up, I tap the ")
-                docAppendGreenSemiBold("Morning")
-                append(" activity. This is what I see:")
+                append("Как только проснусь, я нажимаю на ")
+                docAppendGreenSemiBold("Morning.")
+                append(" Вот что я вижу:")
             }
         )
 
@@ -210,32 +211,32 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Two important things: ")
-                docAppendGreenSemiBold("TIMER")
-                append(" and ")
-                docAppendGreenSemiBold("CHECKLIST.")
+                append("Два важных момента: ")
+                docAppendGreenSemiBold("ТАЙМЕР")
+                append(" и ")
+                docAppendGreenSemiBold("СПИСОК.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("TIMER")
-                append(" helps me limit my morning routine time. I set 2 hours, it's enough to do everything smoothly, but I don't have to spend more time.")
+                docAppendGreenSemiBold("ТАЙМЕР")
+                append(" помогает мне укладываться во время. Я задаю два часа на утренние дела, этого достаточно чтобы все сделать в спокойном режиме, но я не должен тратить больше.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("CHECKLIST")
-                append(" helps me make sure I don't forget anything. I'm just doing step by step.")
+                docAppendGreenSemiBold("СПИСОК")
+                append(" помогает мне ничего не забыть. Я просто делаю задачу за задачей.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Once I finish the checklist, ")
+                append("Как только я выполню все задачи из списка, ")
                 docAppendGreenSemiBold("Morning")
-                append(" will be marked as complete:")
+                append(" будет отмечен как выполненный:")
             }
         )
 
@@ -250,9 +251,9 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("To make ")
+                append("Чтобы ")
                 docAppendGreenSemiBold("Morning")
-                append(" works this way, you have to set up two options:")
+                append(" работал таким способом, его нужно настроить:")
             }
         )
 
@@ -264,16 +265,16 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Workout")
+        DocHeaderView("Спорт (Workout)")
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("Workout")
-                append(" works absolutely ")
-                docAppendGreenSemiBold("DIFFERENT.")
-                append(" Just after tapping ")
+                docAppendGreenSemiBold("Спорт")
+                append(" работает совсем ")
+                docAppendGreenSemiBold("ПО ДРУГОМУ.")
+                append(" Как только я нажимаю на ")
                 docAppendGreenSemiBold("Workout,")
-                append(" I see this:")
+                append(" я вижу это:")
             }
         )
 
@@ -288,56 +289,53 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Two differences:")
+                append("Два различия:")
                 docAppendGreenSemiBold("\n1. Workout")
-                append(" marked ")
-                docAppendGreenSemiBold("AS COMPLETED")
-                append(" even if a checklist ")
-                docAppendRedSemiBold("IS NOT")
-                append(" completed;")
+                append(" отмечен ")
+                docAppendGreenSemiBold("КАК ЗАВЕРШЕННЫЙ")
+                append(" даже если список ")
+                docAppendRedSemiBold("НЕ ВЫПОЛНЕННЫЙ;")
                 docAppendGreenSemiBold("\n2.")
-                append(" Instead of timer ")
-                docAppendRedSemiBold("(COUNT DOWN)")
-                append(" we see a stopwatch ")
-                docAppendGreenSemiBold("(COUNT UP FROM 00:00).")
+                append(" Вместо таймера ")
+                docAppendRedSemiBold("(ОБРАТНЫЙ ОТЧЕТ)")
+                append(" мы видим секундомер ")
+                docAppendGreenSemiBold("(ОТЧЕТ ОТ 00:00).")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Why it works this way? As I said, I focus on ")
-                docAppendGreenSemiBold("PRACTICAL")
-                append(" value. I exercise to stay healthy. ")
-                append("I have to find a way to exercise ")
-                docAppendGreenSemiBold("EVERY DAY.")
+                append("Почему это работает именно так? Как говорил выше, для меня важен только ")
+                docAppendGreenSemiBold("ПРАКТИЧЕСКИЙ")
+                append(" смысл. Я занимаюсь спортом чтобы быть здоровым. ")
+                append("Я должен найти способ заниматься спортом ")
+                docAppendGreenSemiBold("КАЖДЫЙ ДЕНЬ.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("We know, the most difficult thing is getting started. ")
-                append("I just tap ")
+                append("Мы знаем, самое сложное - это начать. Я просто нажимаю на ")
                 docAppendGreenSemiBold("Workout")
-                append(" (feels like I've done the first step), then commute to the place, do my workout, come back, take a shower, and have dinner.")
+                append(" (ощущается будто я сделал первый шаг), потом еду на тренировку, делаю ее, возвращаюсь, принимаю душ и ужинаю.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Usually, it takes up to 4 hours. ")
-                docAppendRedSemiBold("I DO NOT")
-                append(" care about tracking every single step, but ")
-                docAppendGreenSemiBold("I CARE")
-                append(" I do workout every day.")
+                append("Обычно, все это занимает до четырех часов. ")
+                docAppendRedSemiBold("МНЕ НЕ ВАЖНО")
+                append(" отслеживать каждый из этапов. ")
+                docAppendGreenSemiBold("МНЕ ВАЖНО")
+                append(" заниматься спортом каждый день.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendRedSemiBold("I DO NOT FORCE MYSELF")
-                append(" completing checklists, setting timer, etc.")
-                append(" Only this way works best for me for ")
-                docAppendGreenSemiBold("Workout.")
+                docAppendRedSemiBold("Я НЕ ЗАСТАВЛЯЮ СЕБЯ")
+                append(" заполнять список, устанавливать таймер и т.д.")
+                append(" Именно такой подход помогает мне заниматься спортом каждый день.")
             }
         )
     }
@@ -346,9 +344,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Let's see the ")
-                docAppendGreenSemiBold("Workout's")
-                append(" settings:")
+                append("Настройки:")
             }
         )
 
@@ -360,24 +356,24 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Small Tasks")
+        DocHeaderView("Мелкие задачи (Small Tasks)")
 
         DocTextView(
             buildAnnotatedString {
-                append("We all have plenty of non-urgent tasks that we constantly postpone.")
-                append(" It could be personal matters, housework, etc.")
-                append(" Every day, ")
-                docAppendGreenSemiBold("I FORCE MYSELF")
-                append(" to spend 30 minutes for that.")
+                append("У всех нас есть мелкие задачи которые мы постоянно откладываем.")
+                append(" Напиример личные дела, дела по дому и т.д.")
+                append(" Каждый день ")
+                docAppendGreenSemiBold("Я ЗАСТАВЛЯЮ СЕБЯ")
+                append(" тратить на это 30 минут.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("I just tap ")
+                append("Я просто нажимаю ")
                 docAppendGreenSemiBold("Small Tasks")
-                append(" and do these tasks.")
-                append(" After 30 minutes, the activity will be marked as complete.")
+                append(" и делаю эти задачи.")
+                append(" Через 30 минут активность будет отмечена как завершенная.")
             }
         )
 
@@ -392,7 +388,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Settings:")
+                append("Настройки:")
             }
         )
 
@@ -408,18 +404,18 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("As a ")
-                docAppendGreenSemiBold("timeto.me")
-                append(" developer, I dedicate all the time I can to the project.")
-                append(" Here's how I manage that.")
+                append("Как разработчик ")
+                docAppendGreenSemiBold("timeto.me,")
+                append(" я уделяю всё своё время на этот проект.")
+                append(" Показываю как это устроено.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Tapping the ")
+                append("Нажимая на ")
                 docAppendGreenSemiBold("timeto.me,")
-                append(" I see this:")
+                append(" я вижу это:")
             }
         )
 
@@ -434,67 +430,65 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("We see")
-                docAppendGreenSemiBold(" TIMER, CHECKLIST,")
-                append(" and ")
-                docAppendGreenSemiBold("TASKS.")
+                append("Видим ")
+                docAppendGreenSemiBold("ТАЙМЕР, СПИСОК")
+                append(" и ")
+                docAppendGreenSemiBold("ЗАДАЧИ.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("I will talk about ")
-                docAppendGreenSemiBold("TASKS")
-                append(" later. Let's see the ")
-                docAppendGreenSemiBold("CHECKLIST")
-                append(" and ")
-                docAppendGreenSemiBold("TIMER")
-                append(" for now.")
+                append("Расскажу о ")
+                docAppendGreenSemiBold("ЗАДАЧАХ")
+                append(" позже. Пока посмотрим на ")
+                docAppendGreenSemiBold("СПИСОК")
+                append(" и ")
+                docAppendGreenSemiBold("ТАЙМЕР.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("CHECKLIST.")
-                append(" Every day, I start by answering user questions.")
-                append(" Then mark the checklist ")
-                docAppendGreenSemiBold("AS COMPLETED.")
-                append(" And only then start working.")
+                docAppendGreenSemiBold("СПИСОК.")
+                append(" Каждый день я начинаю с ответов на вопросы пользователей.")
+                append(" Потом отмечаю список как ")
+                docAppendGreenSemiBold("ЗАВЕРШЕННЫЙ.")
+                append(" И только потом начинаю работать над проектом.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("It may seem ")
-                docAppendRedSemiBold("ILLOGICAL")
-                append(" that I mark ")
+                append("Это может показаться ")
+                docAppendRedSemiBold("НЕЛОГИЧНЫМ")
+                append(" что я отмечаю ")
                 docAppendGreenSemiBold("timeto.me")
-                append(" as completed and only then start working on it.")
-                append(" But it works in ")
-                docAppendGreenSemiBold("REAL-LIFE.")
+                append(" завершенным и только потом начинаю над ним работать.")
+                append(" Но это работает в ")
+                docAppendGreenSemiBold("РЕАЛЬНОЙ ЖИЗНИ.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("It works because, I don't know how much work I'll be able to get done today,")
-                append(" and it's really frustrating that one of the activities will always remain uncompleted.")
+                append("Это работает потому что я не знаю как много времени я смогу сегодня выделить на проект,")
+                append(" и будет неприятно видеть одну из активностей постоянно незавершенной.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("I don't forget the essential tasks thanks the checklist, then I work whatever hours I can.")
+                append("Я не забываю о важных задачах благодаря списку, потом я работаю столько, сколько смогу.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("This way, I can constantly follow my long-term plans as a ")
-                docAppendGreenSemiBold("timeto.me")
-                append(" developer, ")
-                docAppendRedSemiBold("WITHOUT")
-                append(" overwhelming by \"Task Management\" rituals.")
+                append("Таким способом у меня получается идти к долгосрочным целям как разработчику ")
+                docAppendGreenSemiBold("timeto.me ")
+                docAppendRedSemiBold("БЕЗ")
+                append(" излишних \"ритуалов\" управлением временем и задачами.")
             }
         )
     }
@@ -503,16 +497,16 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("TIMER.")
-                append(" I use a ")
-                docAppendGreenSemiBold("POMODORO-LIKE")
-                append(" technique. I set the timer for 45 minutes, then take a break, and set the timer again.")
+                docAppendGreenSemiBold("ТАЙМЕР.")
+                append(" Я использую что-то вроде техники ")
+                docAppendGreenSemiBold("ПОМОДОРО.")
+                append(" Устанавливаю таймер на 45 минут, потом отдыхаю и устанавливаю таймер снова.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("After the timer ends, it turns red and display the overdue time:")
+                append("Как только таймер заканчивается, он становтся красным:")
             }
         )
 
@@ -527,21 +521,20 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("It ")
-                docAppendRedSemiBold("DOES NOT")
-                append(" mean I'm taking a break immediately.")
-                append(" Sometimes I want to continue working. ")
-                docAppendGreenSemiBold("KEEP IN MIND:")
-                append(" the most important is ")
-                docAppendGreenSemiBold("PRACTICAL VALUE.")
+                append("Это ")
+                docAppendRedSemiBold("НЕ ЗНАЧИТ")
+                append(" что я немедленно иду отдыхать.")
+                append(" Иногда я хочу продолжить работать. ")
+                docAppendGreenSemiBold("ДЕРЖИТЕ В УМЕ:")
+                append(" самое важное это ")
+                docAppendGreenSemiBold("ПРАКТИЧЕСКИЙ СМЫСЛ.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("You can tap the timer to start a ")
-                docAppendGreenSemiBold("BREAK")
-                append(" timer:")
+                append("Вы можете нажать на таймер чтобы начать ")
+                docAppendGreenSemiBold("ПЕРЕРЫВ:")
             }
         )
 
@@ -556,17 +549,16 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("But ")
-                docAppendGreenSemiBold("HONESTLY,")
-                append(" I don't use this feature. After the break, I just tap ")
+                docAppendGreenSemiBold("ЧЕСТНО,")
+                append(" я не часто использую эту функцию. После отдыха я просто нажимаю на ")
                 docAppendGreenSemiBold("timeto.me")
-                append(" again to start a new 45 min timer.")
+                append(" чтобы запустить новый таймер на 45 минут.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Settings:")
+                append("Настройки:")
             }
         )
 
@@ -585,14 +577,14 @@ fun LazyListScope.DocRuView(
                 withLink(LinkAnnotation.Url(url = "https://option1.io")) {
                     docAppendBlueSemiBold("option1.io")
                 }
-                append(" is also my personal project.")
-                append(" Here, I'm building a pragmatic window manager for macOS.")
+                append(" это ещё один мой личный проект.")
+                append(" В нём я стараюсь улучшить работу с окнами в macOS.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Settings are the same as for ")
+                append("Настройки такие же как у ")
                 docAppendGreenSemiBold("timeto.me.")
             }
         )
@@ -600,19 +592,19 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Work")
+        DocHeaderView("Работа (Work)")
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("Work")
-                append(" is a special case.")
-                append(" Working as a developer, I have to track my working hours, there are a set of features for that.")
+                docAppendGreenSemiBold("Работа")
+                append(" это еще один особенный случай.")
+                append(" Работая разработчиком мне необходимо учитывать рабочие часы. Для этого есть набор функций.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Let's see the settings:")
+                append("Настройки:")
             }
         )
 
@@ -627,34 +619,34 @@ fun LazyListScope.DocRuView(
         DocTextView(
             buildAnnotatedString {
                 docAppendGreenSemiBold("Total Stopwatch")
-                append(" makes the timer display ")
-                docAppendGreenSemiBold("TOTAL TIME")
-                append(" spent on work ")
-                docAppendGreenSemiBold("FOR TODAY.")
+                append(" делает так, чтобы таймер отображал ")
+                docAppendGreenSemiBold("ОБЩЕЕ ВРЕМЯ")
+                append(" потраченное на работу ")
+                docAppendGreenSemiBold("ЗА СЕГОДНЯ.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("In other words, it's a regular stopwatch ")
-                docAppendGreenSemiBold("(COUNT UP),")
-                append(" but it ")
-                docAppendRedSemiBold("DOES NOT")
-                append(" start from ")
+                append("Другими словами, это обычный секундомер ")
+                docAppendGreenSemiBold("(ОТЧЕТ ОТ 00:00),")
+                append(" но он ")
+                docAppendRedSemiBold("НЕ")
+                append(" стартует каждый раз с ")
                 docAppendRedSemiBold("00:00,")
-                append(" it continues for the activity.")
+                append(" а продолжается с момента завершения.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("This way, I can always see how much time I've spent on work today.")
+                append("Таким способом я всегда вижу сколько времени ушло сегодня на работу.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Another feature is adding notes to the current task:")
+                append("Ещё одна функция, это добавление заметок для текущей задачи:")
             }
         )
 
@@ -669,13 +661,13 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Tap the edit icon to make a note about the task you're working on.")
+                append("Нажав на кнопку редактирования, вы можете добавить заметку для задачи над которой работаете.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Then, in the history, you can see how much time you spent on each task:")
+                append("Потом, в истории, можно смотреть сколько времени было потрачено на каждую из задач:")
             }
         )
 
@@ -690,42 +682,28 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("If you're a ")
-                docAppendGreenSemiBold("NIGHT OWL")
-                append(" and work after ")
-                docAppendGreenSemiBold("12:00 AM,")
-                append(" you can set a ")
-                docAppendGreenSemiBold("DAY START TIME")
-                append(" setting, to track the working time right.")
-                append(" I suggest set it for 2 hours before you wake up to refresh activities while you sleep.")
+                append("Если вы ")
+                docAppendGreenSemiBold("СОВА,")
+                append(" т.е. работаете после ")
+                docAppendGreenSemiBold("24:00,")
+                append(" вы можете установить ")
+                docAppendGreenSemiBold("ВРЕМЯ НАЧАЛА ДЛЯ")
+                append(" в настройках, чтобы правильно учитывать рабочее время.")
+                append(" Я советую устанавливать за 2 часа перед тем как вы просыпаетесь, чтобы обновлять активности и списки задач.")
             }
         )
     }
 
     item {
 
-        DocHeaderView("Reading")
+        DocHeaderView("Чтение")
 
         DocTextView(
             buildAnnotatedString {
-                append("I don't know how it works, but I see that constant reading ")
-                docAppendGreenSemiBold("MAKES PEOPLE BETTER.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Some people set a goal to read for a hour a day. It ")
-                docAppendRedSemiBold("DOES NOT")
-                append(" work for me.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("I like to read a fixed number of chapters per day. In the book I'm reading now, I read ")
-                docAppendGreenSemiBold("FIVE")
-                append(" chapters a day.")
+                append("Кто-то ставит цель - читать один час в день. Для меня это ")
+                docAppendRedSemiBold("НЕ РАБОТАЕТ.")
+                append(" Для себя я нашел такой способ много читать - я сделал чтение ")
+                docAppendGreenSemiBold("ОТДЫХОМ!")
             }
         )
 
@@ -737,15 +715,31 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Technically, it works like a counter. In practice, I tap ")
-                docAppendGreenSemiBold("Reading")
-                append(" and start reading. Then I count how many chapters I've read.")
+                append("Я нажимаю на кнопку ")
+                docAppendGreenSemiBold("Чтение")
+                append(" и думаю: В какой бы обстановке почитать книгу? Может приготовить какой-нибудь напиток? Или идти читать в парке? Я никуда не спешу и ")
+                docAppendGreenSemiBold("НЕ ОГРАНИЧИВАЮ")
+                append(" себя во времени. По желанию могу читать пять минут, а может и целый час.")
+                append(" Я не обращаю внимание на таймер, для меня это ")
+                docAppendGreenSemiBold("отдых!")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Settings:")
+                append("Таким образом, чтение для меня становится не рутиной, а возможностью отдохнуть и необычно провести время. Я только и жду возможности этим заняться.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Технически это работает как счетчик. Оптимальный для меня вариант - три раза в день.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Настройки:")
             }
         )
 
@@ -756,21 +750,20 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Timer ")
-                docAppendRedSemiBold("DOES NOT")
-                append(" matter.")
+                append("Таймер ")
+                docAppendRedSemiBold("НЕ ВАЖЕН.")
             }
         )
     }
 
     item {
 
-        DocHeaderView("Music")
+        DocHeaderView("Музыка")
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("Music")
-                append(" is my hobby. I try to play the piano twice a day.")
+                append("С музыкой всё как и с чтением. Игру на гитаре или клавишах я сделал ")
+                docAppendGreenSemiBold("ОТДЫХОМ!")
             }
         )
 
@@ -782,8 +775,8 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Settings are very similar to ")
-                docAppendGreenSemiBold("Reading:")
+                append("Настройки как у ")
+                docAppendGreenSemiBold("чтения:")
             }
         )
 
@@ -794,30 +787,29 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Timer ")
-                docAppendRedSemiBold("DOES NOT")
-                append(" matter.")
+                append("Таймер ")
+                docAppendRedSemiBold("НЕ ВАЖЕН.")
             }
         )
     }
 
     item {
 
-        DocHeaderView("Free Time")
+        DocHeaderView("Свободное время (Free Time)")
 
         DocTextView(
             buildAnnotatedString {
-                append("I use ")
+                append("Я использую ")
                 docAppendGreenSemiBold("Free Time")
-                append(" for activities I don't need to track, like eating, walking, meeting, etc.")
+                append(" для активностей которые не надо отслеживать, например еда, дорога, встречи, прогулки т.д.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("I would like to highlight ")
-                docAppendGreenSemiBold("THREE")
-                append(" key points:")
+                append("Обратите внимание на ")
+                docAppendGreenSemiBold("ТРИ")
+                append(" важных момента:")
             }
         )
 
@@ -832,34 +824,34 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("1. ALWAYS COMPLETED.")
-                append(" No sense in setting goals.")
+                docAppendGreenSemiBold("1. ВСЕГДА ЗАВЕРШЕННЫЙ.")
+                append(" Нет смысла устанавливать цель.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("2. STOPWATCH (COUNT UP FROM 00:00).")
-                append(" Helps me control the time I spend on different tasks.")
-                append(" Sometimes it's useful to notice that I spend too much time on something.")
+                docAppendGreenSemiBold("2. СЕКУНДОМЕР (ОТЧЕТ ОТ 00:00).")
+                append(" Показывает сколько времени я уже потратил на текущую задачу.")
+                append(" По сути это как напоминание если я трачу на что-то слишком много.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("3. NESTED CHECKLISTS.")
-                append(" The ")
+                docAppendGreenSemiBold("3. ВЛОЖЕННЫЕ СПИСКИ.")
+                append(" Список для ")
                 docAppendGreenSemiBold("Free Time")
-                append(" checklist contains all sorts of things.")
-                append(" For example, the ")
+                append(" может содержать в себе что угодно.")
+                append(" Например ")
                 docAppendGreenSemiBold("Shopping")
-                append(" item contains a nested checklist with a list of goods I have to buy.")
+                append(" содержит вложенный список со списком покупок.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Settings:")
+                append("Настройки:")
             }
         )
 
@@ -871,12 +863,12 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Sleep")
+        DocHeaderView("Сон (Sleep)")
 
         DocTextView(
             buildAnnotatedString {
                 docAppendGreenSemiBold("Sleep")
-                append(" is another special case:")
+                append(" еще один особенный случай:")
             }
         )
 
@@ -891,37 +883,29 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("1. ALWAYS COMPLETED.")
-                append(" Since during the day I try to mark all activities as completed, it’s really frustrating that one of them will always remain uncompleted.")
+                docAppendGreenSemiBold("1. ВСЕГДА ЗАВЕРШЕН.")
+                append(" Поскольку в течении дня я стараюсь отметить все активности завершенными, неприятно если одна из них всегда остается незавершенной.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("That is why, despite the checklist, it's better when ")
-                docAppendGreenSemiBold("Sleep")
-                append(" is always completed.")
+                docAppendGreenSemiBold("2. СЕКУНДОМЕР (ОТЧЕТ ОТ 00:00).")
+                append(" Кто-то предпочитает ставить таймер для сна, например 7 часов.")
+                append(" Для меня это не работает.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("2. STOPWATCH (COUNT UP FROM 00:00).")
-                append(" Some people prefer to set a timer for sleep, for example, for 7 hours.")
-                append(" That doesn't work for me.")
+                append("Я сплю столько, сколько мне сегодня требуется.")
+                append(" Мне удобнее использовать секундомер чтобы видеть сколько я спал.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("I sleep as much as I feel I need to today.")
-                append(" I prefer to use a stopwatch to check in the morning how long I slept.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Settings:")
+                append("Настройки:")
             }
         )
 
@@ -933,221 +917,41 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Conclusion")
+        DocHeaderView("Самое главное правило!")
 
         DocTextView(
             buildAnnotatedString {
-                append("That is all the activities I use.")
-                append(" By default, the app comes with almost the same activities and settings.")
-                docAppendGreenSemiBold(" You can use this setup.")
+                append("Я не верю что могу дать совет который сможет изменить вашу жизнь. Все зависит только от вас! ")
+                append("Но я убедительно прошу запомнить только одно правило, ")
+                docAppendRedSemiBold("БЕЗ КОТОРОГО У МЕНЯ НИЧЕГО НЕ РАБОТАЕТ:")
+            }
+        )
+
+        DocForceTextView(
+            text = "Правдами и неправдами старайтесь выполнить все активности как можно раньше, желательно в первой половине дня!",
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Нужно принять что в жизни все идет не по плану. ")
+                docAppendGreenSemiBold("СОВЕРШЕННО НОРМАЛЬНО")
+                append(" если сегодня у меня не получается выполнить какую-то из активностей.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("I want to give you ")
-                docAppendGreenSemiBold("THREE TIPS")
-                append(" dealing with activities that are extremely important to me: ")
-                docAppendGreenSemiBold("PROCRASTINATION, ")
-                docAppendGreenSemiBold("PRIORITIES,")
-                append(" and ")
-                docAppendGreenSemiBold("FLEXIBILITY.")
-            }
-        )
-    }
-
-    item {
-
-        DocHeaderView("Procrastination")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("All of us have been there - when it's crystal clear what we should do, but we just don't do it.")
+                append("Например, если сегодня не смогу сходить на тренировку, или понимаю что не получится почитать, я сразу отмечаю их ")
+                docAppendGreenSemiBold("ЗАВЕРШЕННЫМИ")
+                append(" и стараюсь завершить оставшиеся активности.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("I solve it simply: I open the app, see uncompleted activity, and tap on it without thinking.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendRedSemiBold("DO NOT THINK!")
-                docAppendGreenSemiBold(" JUST TAP THE ACTIVITY IMMEDIATELY!")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendBlueSemiBold("ONCE AGAIN:")
-                docAppendGreenSemiBold(" OPEN THE APP AND TAP ON UNCOMPLETED ACTIVITY WITHOUT THINKING!")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("The most difficult is to get started.")
-                append(" Tapping the activity feels like you've made the first step.")
-                append(" If you start thinking, you will continue procrastinating.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("It always works for me. For example, I open the app, see an uncompleted ")
-                docAppendGreenSemiBold("Piano,")
-                append(" tap it immediately, make some tea, and start practicing.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("I hope you get the idea. Just tap ")
-                docAppendGreenSemiBold("WITHOUT THINKING.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendBlueSemiBold("IMPORTANT:")
-                append(" You should trust your activities. Only important things should be here. Otherwise, you will be overwhelmed and fail.")
-            }
-        )
-    }
-
-    item {
-
-        DocHeaderView("Priorities")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("We usually start the day with the most urgent tasks and ")
-                docAppendRedSemiBold("SACRIFICE")
-                append(" long-term goals, because long-term goals are not usually urgent.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("NO MATTER")
-                append(" what happens, I try to start my day focusing only on what really ")
-                docAppendGreenSemiBold("MATTERS TO ME.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("My perfect day: after the morning routine, I read, then practice the piano, then work on my personal projects, and only then I get to work.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Only this way I'm able to keep developing this app for years.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("It's very difficult, but you have to remember what is really ")
-                docAppendGreenSemiBold("IMPORTANT TO YOU.")
-            }
-        )
-    }
-
-    item {
-
-        DocHeaderView("Flexibility")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Unexpected things happen every day. We have to accept this fact.")
-                append(" It's ")
-                docAppendGreenSemiBold("ABSOLUTELY OKAY")
-                append(" if we can't do some activity today.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("For example, I have a meeting today, so I don't have time to ")
-                docAppendGreenSemiBold("Workout.")
-                append(" It's absolutely okay. ")
-                docAppendGreenSemiBold("I JUST MARK WORKOUT AS COMPLETED")
-                append(" and move to other activities.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("It may seem strange that I mark ")
-                docAppendGreenSemiBold("Workout")
-                append(" as completed even if ")
-                docAppendRedSemiBold("I HAVEN'T")
-                append(" done it, but I just don't want to get distracted by uncompleted activity.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendBlueSemiBold("NOTE: ")
-                append("I have the same activities for every day, even if ")
-                docAppendRedSemiBold("I DON'T")
-                append(" need ")
-                docAppendGreenSemiBold("Work")
-                append(" activity on weekends.")
-                append(" There is an option to hide activities on selected days, but ")
-                docAppendGreenSemiBold("HONESTLY,")
-                append(" I don't use it.")
-                append(" On weekends, every morning, while planning my day, I just mark ")
-                docAppendGreenSemiBold("Work")
-                append(" as complete and focus on the remaining activities.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendBlueSemiBold("KEEP IN MIND:")
-                append(" the most important is ")
-                docAppendGreenSemiBold("REAL-LIFE")
-                append(" and ")
-                docAppendGreenSemiBold("PRACTICAL VALUE.")
-            }
-        )
-    }
-
-    item {
-
-        DocHeaderView("DO NOT RUSH")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("I believe we do more when we don't rush.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("In the ")
-                docAppendGreenSemiBold("Procrastination")
-                append(" section, I suggest to start an activity without thinking, it's right, but it doesn't mean you have to immediately jump into action.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("For example, I open the app, see an uncompleted ")
-                docAppendGreenSemiBold("Reading,")
-                append(" and tap it immediately.")
-                append(" Then I go to the park with a book and start reading there.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("Stay calm and start slowly.")
+                append("Если я оставляю что-то на вечер, как правило это так и остается не выполненным ")
+                docAppendRedSemiBold("И ВСЯ СИСТЕМА РУШИТСЯ.")
+                append(" Завершите все как можно раньше, а в свободное время вы сделаете еще много полезного!")
             }
         )
     }
@@ -1158,9 +962,19 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("That's all for ")
-                docAppendGreenSemiBold("Activities.")
-                append(" Let's move to other features.")
+                append("Это все что я хотел сказать про активности. ")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("По умолчанию, в приложении настроены практически те же самые активности чтобы вам было проще начать.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Теперь перейдем к другим функциям.")
             }
         )
     }
