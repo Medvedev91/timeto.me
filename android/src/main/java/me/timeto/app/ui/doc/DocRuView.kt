@@ -1156,7 +1156,7 @@ fun LazyListScope.DocRuView(
         DocHeaderView("Заметки (Notes)")
 
         DocScreenshotView(
-            resId = R.drawable.doc_notes_button,
+            resId = R.drawable.doc_notes_button_ru,
             fraction = 0.7f,
         )
 
