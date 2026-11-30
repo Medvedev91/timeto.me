@@ -724,7 +724,7 @@ fun LazyListScope.DocEnView(
         DocTextView(
             buildAnnotatedString {
                 append("I like to read a fixed number of chapters per day. In the book I'm reading now, I read ")
-                docAppendGreenSemiBold("FIVE")
+                docAppendGreenSemiBold("TWO")
                 append(" chapters a day.")
             }
         )
