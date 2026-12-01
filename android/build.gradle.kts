@@ -13,8 +13,8 @@ android {
         applicationId = "me.timeto.app"
         minSdk = 31
         targetSdk = 37
-        versionCode = 626
-        versionName = "2026.10.15"
+        versionCode = 627
+        versionName = "2026.12.01"
     }
 
     buildTypes {
