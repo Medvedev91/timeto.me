@@ -66,9 +66,9 @@ android {
 
 dependencies {
     implementation(project(":shared"))
-    implementation("androidx.core:core:1.19.0")
+    implementation("androidx.core:core:1.19.1")
     implementation("androidx.activity:activity-compose:1.13.0")
-    implementation("androidx.compose.material:material:1.12.1")
+    implementation("androidx.compose.material:material:1.13.0")
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.glance:glance-appwidget:1.2.0")
 }
