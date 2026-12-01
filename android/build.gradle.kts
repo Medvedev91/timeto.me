@@ -27,12 +27,8 @@ android {
 
     flavorDimensions += "type"
     productFlavors {
-        create("base") {
-            dimension = "type"
-        }
-        create("fdroid") {
-            dimension = "type"
-        }
+        create("base") { dimension = "type" }
+        create("fdroid") { dimension = "type" }
     }
 
     applicationVariants.all {
