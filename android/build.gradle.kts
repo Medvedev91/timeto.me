@@ -13,8 +13,8 @@ android {
         applicationId = "me.timeto.app"
         minSdk = 31
         targetSdk = 37
-        versionCode = 626
-        versionName = "2026.10.15"
+        versionCode = 627
+        versionName = "2026.12.01"
     }
 
     buildTypes {
@@ -27,12 +27,8 @@ android {
 
     flavorDimensions += "type"
     productFlavors {
-        create("base") {
-            dimension = "type"
-        }
-        create("fdroid") {
-            dimension = "type"
-        }
+        create("base") { dimension = "type" }
+        create("fdroid") { dimension = "type" }
     }
 
     applicationVariants.all {
@@ -46,13 +42,6 @@ android {
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
-    }
-
-    // https://gist.github.com/obfusk/61046e09cee352ae6dd109911534b12e#fix-proposed-by-linsui-disable-baseline-profiles
-    tasks.whenTaskAdded {
-        if (name.contains("ArtProfile")) {
-            enabled = false
-        }
     }
 
     // https://f-droid.org/en/docs/Reproducible_Builds/#png-crushcrunch
