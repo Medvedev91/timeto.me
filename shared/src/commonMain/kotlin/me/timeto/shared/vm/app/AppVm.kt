@@ -243,10 +243,9 @@ private suspend fun addMorningActivityAndStartInterval(): Pair<ActivityDb, Inter
     // Checklist
     val checklistDb = ChecklistDb.insertWithValidation("Morning", isResetOnDayStarts = true)
     ChecklistItemDb.insertWithValidation("Glass of Water", checklistDb, true)
-    ChecklistItemDb.insertWithValidation("Stretching", checklistDb, true)
     ChecklistItemDb.insertWithValidation("Shower", checklistDb, true)
     ChecklistItemDb.insertWithValidation("Breakfast", checklistDb, false)
-    ChecklistItemDb.insertWithValidation("Pills", checklistDb, false)
+    ChecklistItemDb.insertWithValidation("Clean Up", checklistDb, false)
     ChecklistItemDb.insertWithValidation("Day Plan", checklistDb, false)
     // Activity
     val activityTitle = "Morning".textFeatures()
