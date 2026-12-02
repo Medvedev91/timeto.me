@@ -34,24 +34,21 @@ import me.timeto.shared.vm.doc.DocVm
 fun LazyListScope.DocRuView(
     vm: DocVm,
     state: DocVm.State,
-    forceRead: Boolean,
 ) {
 
-    if (forceRead) {
-        item {
+    item {
 
-            DocForceTextView(
-                text = "Пожалуйста, НЕ ПРОЛИСТЫВАЙТЕ!",
-                modifier = Modifier
-                    .padding(top = 20.dp),
-            )
+        DocForceTextView(
+            text = "Пожалуйста, НЕ ПРОЛИСТЫВАЙТЕ!",
+            modifier = Modifier
+                .padding(top = 20.dp),
+        )
 
-            DocForceTextView(
-                text = "В этом тексте только САМОЕ ВАЖНОЕ!",
-            )
+        DocForceTextView(
+            text = "В этом тексте только САМОЕ ВАЖНОЕ!",
+        )
 
-            DocSeparatorView()
-        }
+        DocSeparatorView()
     }
 
     item {
@@ -67,29 +64,14 @@ fun LazyListScope.DocRuView(
                 docAppendGreenSemiBold("Например:\n")
                 append("- читать каждый день,\n")
                 append("- заниматься спортом каждый день,\n")
-                append("- заниматься музыкой каждый день,\n")
                 append("- ничего не забывать,\n")
                 append("- идти к долгосрочным целям.")
             }
         )
 
-        // todo
-        /*
         DocTextView(
             buildAnnotatedString {
-                append("Мне ")
-                docAppendRedSemiBold("НЕ ВАЖНО")
-                append(" учитывать время или следить сколько я трачу впустую, ")
-                docAppendGreenSemiBold("МНЕ ВАЖНО")
-                append(" двигаться к своим целям!")
-            }
-        )
-        */
-
-        DocTextView(
-            buildAnnotatedString {
-//                append("Сейчас, на своем примере, я расскажу как сделать приложение частью своей жизни.")
-                append("Сейчас, на своем примере, я покажу как приложение мне в этом помогает.")
+                append("Сейчас, я покажу как приложение мне в этом помогает.")
             }
         )
 
@@ -125,13 +107,6 @@ fun LazyListScope.DocRuView(
     item {
 
         DocHeaderView("Активности")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Первое что нужно сделать - ")
-                docAppendGreenSemiBold("НАСТРОИТЬ АКТИВНОСТИ.")
-            }
-        )
 
         DocTextView(
             buildAnnotatedString {
