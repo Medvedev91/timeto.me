@@ -132,21 +132,6 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        // todo
-        /*
-        DocTextView(
-            buildAnnotatedString {
-                append("I ")
-                docAppendGreenSemiBold("ONLY")
-                append(" create activities to follow my ")
-                docAppendGreenSemiBold("REAL-LIFE")
-                append(" goals. I ")
-                docAppendRedSemiBold("DO NOT")
-                append(" create activities just to track, like commute, eating, etc.")
-            }
-        )
-        */
-
         DocTextView(
             buildAnnotatedString {
                 append("Каждая активность имеет ")
