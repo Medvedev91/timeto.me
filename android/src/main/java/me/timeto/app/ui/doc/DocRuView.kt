@@ -272,7 +272,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Каждый день я выделяю 30 минут на личные дела, дела по дому и т.д.")
+                append("Каждый день я выделяю 30 минут на мелкие дела. Например личные или дела по дому.")
             }
         )
 
@@ -280,7 +280,7 @@ fun LazyListScope.DocRuView(
             buildAnnotatedString {
                 append("Я нажимаю ")
                 docAppendGreenSemiBold("Small Tasks")
-                append(" и делаю эти задачи.")
+                append(" и делаю это.")
                 append(" Через 30 минут активность станет завершенной.")
             }
         )
