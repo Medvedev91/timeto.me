@@ -71,7 +71,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Сейчас я покажу как приложение мне в этом помогает.")
+                append("Сейчас покажу как приложение мне в этом помогает.")
             }
         )
 
@@ -110,9 +110,9 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Так выглядят ")
+                append("Вот ")
                 docAppendGreenSemiBold("МОИ АКТИВНОСТИ")
-                append(" утром, как только проснусь:")
+                append(" как только проснусь:")
             }
         )
 
@@ -123,7 +123,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("В течении дня они должны стать такими:")
+                append("За день они должны стать такими:")
             }
         )
 
@@ -144,7 +144,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Сейчас я покажу как использую каждую из активностей.")
+                append("Сейчас покажу как их использовать.")
             }
         )
     }
@@ -155,7 +155,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Как только проснусь, я нажимаю на ")
+                append("Как только проснусь, нажимаю на ")
                 docAppendGreenSemiBold("Morning.")
                 append(" Вот что я вижу:")
             }
@@ -181,23 +181,19 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("ТАЙМЕР")
-                append(" помогает мне укладываться во время. Я задаю два часа на утренние дела, этого достаточно чтобы все сделать в спокойном режиме, но я не должен тратить больше.")
+                append("Мне нужно два часа на утренние дела. ")
+                docAppendGreenSemiBold("Таймер")
+                append(" помогает не тратить больше, ")
+                docAppendGreenSemiBold("список")
+                append(" - ничего не забыть.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("СПИСОК")
-                append(" помогает мне ничего не забыть. Я просто делаю задачу за задачей.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Как только я выполню все задачи из списка, ")
+                append("Когда закончу, ")
                 docAppendGreenSemiBold("Morning")
-                append(" будет отмечен как выполненный:")
+                append(" станет выполненным:")
             }
         )
 
@@ -220,6 +216,52 @@ fun LazyListScope.DocRuView(
 
         DocScreenshotView(
             resId = R.drawable.doc_morning_form,
+            fraction = 0.7f,
+        )
+    }
+
+    item {
+
+        DocHeaderView("Работа (Work)")
+
+        DocTextView(
+            buildAnnotatedString {
+                append("На работе я должен учитывать рабочие часы, поэтому ")
+                docAppendGreenSemiBold("Работа")
+                append(" настроена по-другому:")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Вместо обратного отчета, таймер показывает ")
+                docAppendGreenSemiBold("ОБЩЕЕ ВРЕМЯ")
+                append(" на работе за сегодня.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("В конце рабочего дня я учитываю время и отмечаю ")
+                docAppendGreenSemiBold("работу")
+                append(" выполненной:")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_work_completed,
+            fraction = 0.7f,
+            innerPadding = 4.dp,
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Настройки:")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_work_form,
             fraction = 0.7f,
         )
     }
