@@ -268,6 +268,46 @@ fun LazyListScope.DocRuView(
 
     item {
 
+        DocHeaderView("Мелкие дела (Small Tasks)")
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Каждый день я выделяю 30 минут на личные дела, дела по дому и т.д.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Я нажимаю ")
+                docAppendGreenSemiBold("Small Tasks")
+                append(" и делаю эти задачи.")
+                append(" Через 30 минут активность станет завершенной.")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_small_tasks_progress,
+            fraction = 0.7f,
+            innerPadding = 4.dp,
+        )
+    }
+
+    item {
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Настройки:")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_small_tasks_form,
+            fraction = 0.7f,
+        )
+    }
+
+    item {
+
         DocHeaderView("Спорт (Workout)")
 
         DocTextView(
@@ -353,50 +393,6 @@ fun LazyListScope.DocRuView(
 
         DocScreenshotView(
             resId = R.drawable.doc_workout_form,
-            fraction = 0.7f,
-        )
-    }
-
-    item {
-
-        DocHeaderView("Мелкие задачи (Small Tasks)")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("У всех нас есть мелкие задачи которые мы постоянно откладываем.")
-                append(" Напиример личные дела, дела по дому и т.д.")
-                append(" Каждый день ")
-                docAppendGreenSemiBold("Я ЗАСТАВЛЯЮ СЕБЯ")
-                append(" тратить на это 30 минут.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Я просто нажимаю ")
-                docAppendGreenSemiBold("Small Tasks")
-                append(" и делаю эти задачи.")
-                append(" Через 30 минут активность будет отмечена как завершенная.")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_small_tasks_progress,
-            fraction = 0.7f,
-            innerPadding = 4.dp,
-        )
-    }
-
-    item {
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_small_tasks_form,
             fraction = 0.7f,
         )
     }
