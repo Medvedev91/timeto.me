@@ -157,7 +157,10 @@ fun LazyListScope.DocRuView(
             buildAnnotatedString {
                 append("Как только проснусь, нажимаю на ")
                 docAppendGreenSemiBold("Morning.")
-                append(" Вот что я вижу:")
+                append(" Вижу ")
+                docAppendGreenSemiBold("ТАЙМЕР")
+                append(" и ")
+                docAppendGreenSemiBold("СПИСОК:")
             }
         )
 
@@ -169,15 +172,6 @@ fun LazyListScope.DocRuView(
     }
 
     item {
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Два важных момента: ")
-                docAppendGreenSemiBold("ТАЙМЕР")
-                append(" и ")
-                docAppendGreenSemiBold("СПИСОК.")
-            }
-        )
 
         DocTextView(
             buildAnnotatedString {
@@ -280,8 +274,8 @@ fun LazyListScope.DocRuView(
             buildAnnotatedString {
                 append("Я нажимаю ")
                 docAppendGreenSemiBold("Small Tasks")
-                append(" и делаю это.")
-                append(" Через 30 минут активность станет завершенной.")
+                append(" и делаю их.")
+                append(" Через 30 минут активность станет выполенной.")
             }
         )
 
