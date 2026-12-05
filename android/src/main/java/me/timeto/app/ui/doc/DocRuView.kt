@@ -302,6 +302,53 @@ fun LazyListScope.DocRuView(
 
     item {
 
+        DocHeaderView("Чтение")
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Чтобы много читать - я сделал чтение ")
+                docAppendGreenSemiBold("ОТДЫХОМ!")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_reading_progress,
+            fraction = 0.7f,
+            innerPadding = 4.dp,
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Я нажимаю на ")
+                docAppendGreenSemiBold("Чтение,")
+                append(" завариваю чай, шоколад. Никуда не спешу и ")
+                docAppendGreenSemiBold("НЕ ОГРАНИЧИВАЮ")
+                append(" себя во времени. Могу читать пять минут, могу час.")
+                append(" Я не обращаю внимание на таймер, для меня это ")
+                docAppendGreenSemiBold("отдых!")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Работает как счетчик. Оптимальный для меня вариант - два раза в день.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Настройки:")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_reading_form,
+            fraction = 0.7f,
+        )
+    }
+
+    item {
+
         DocHeaderView("Спорт (Workout)")
 
         DocTextView(
