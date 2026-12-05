@@ -243,10 +243,9 @@ private suspend fun addMorningActivityAndStartInterval(): Pair<ActivityDb, Inter
     // Checklist
     val checklistDb = ChecklistDb.insertWithValidation("Morning", isResetOnDayStarts = true)
     ChecklistItemDb.insertWithValidation("Glass of Water", checklistDb, true)
-    ChecklistItemDb.insertWithValidation("Stretching", checklistDb, true)
     ChecklistItemDb.insertWithValidation("Shower", checklistDb, true)
-    ChecklistItemDb.insertWithValidation("Breakfast", checklistDb, false)
-    ChecklistItemDb.insertWithValidation("Pills", checklistDb, false)
+    ChecklistItemDb.insertWithValidation("Breakfast", checklistDb, true)
+    ChecklistItemDb.insertWithValidation("Clean Up", checklistDb, false)
     ChecklistItemDb.insertWithValidation("Day Plan", checklistDb, false)
     // Activity
     val activityTitle = "Morning".textFeatures()
@@ -381,7 +380,7 @@ private suspend fun addFreeTimeActivity(): ActivityDb {
         timerType = ActivityDb.TimerType.StopwatchZero,
         period = everyDayActivityPeriod,
         symbol = Symbol.Icon.IconEnum.bulb.toIcon(),
-        colorRgba = Palette.gray.dark,
+        colorRgba = ColorRgba(r = 96, g = 125, b = 139, a = 255),
         keepScreenOn = true,
         pomodoroTimer = 5 * 60,
         timerHints = listOf(15 * 60, 60 * 60),
