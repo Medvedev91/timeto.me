@@ -299,8 +299,17 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Чтобы много читать - я сделал чтение ")
-                docAppendGreenSemiBold("ОТДЫХОМ!")
+                append("Мой способ много читать: ")
+                docAppendGreenSemiBold("2 РАЗА")
+                append(" в день беру книгу и читаю ")
+                docAppendGreenSemiBold("СКОЛЬКО ЗАХОЧУ!")
+                append(" Могу один абзац, могу целый час.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Всего однин абзац! Пожалуйста, попробуйте этот способ.")
             }
         )
 
@@ -308,24 +317,6 @@ fun LazyListScope.DocRuView(
             resId = R.drawable.doc_reading_progress,
             fraction = 0.7f,
             innerPadding = 4.dp,
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Я нажимаю на ")
-                docAppendGreenSemiBold("Чтение,")
-                append(" завариваю чай, шоколад. Никуда не спешу и ")
-                docAppendGreenSemiBold("НЕ ОГРАНИЧИВАЮ")
-                append(" себя во времени. Могу читать пять минут, могу час.")
-                append(" Я не обращаю внимание на таймер, для меня это ")
-                docAppendGreenSemiBold("отдых!")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Работает как счетчик. Оптимальный для меня вариант - два раза в день.")
-            }
         )
 
         DocTextView(
