@@ -71,7 +71,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Сейчас покажу как приложение мне в этом помогает.")
+                append("Сейчас покажу как это работает.")
             }
         )
 
