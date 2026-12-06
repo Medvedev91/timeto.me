@@ -221,14 +221,7 @@ fun LazyListScope.DocRuView(
         DocTextView(
             buildAnnotatedString {
                 append("На работе я должен учитывать рабочие часы, поэтому ")
-                docAppendGreenSemiBold("Работа")
-                append(" настроена по-другому:")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Вместо обратного отчета, таймер показывает ")
+                append("вместо обратного отчета таймер показывает ")
                 docAppendGreenSemiBold("ОБЩЕЕ ВРЕМЯ")
                 append(" на работе за сегодня.")
             }
