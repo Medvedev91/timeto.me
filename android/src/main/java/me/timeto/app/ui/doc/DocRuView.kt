@@ -633,43 +633,6 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Музыка")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("С музыкой всё как и с чтением. Игру на гитаре или клавишах я сделал ")
-                docAppendGreenSemiBold("ОТДЫХОМ!")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_music_progress,
-            fraction = 0.7f,
-            innerPadding = 4.dp,
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки как у ")
-                docAppendGreenSemiBold("чтения:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_music_form,
-            fraction = 0.7f,
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Таймер ")
-                docAppendRedSemiBold("НЕ ВАЖЕН.")
-            }
-        )
-    }
-
-    item {
-
         DocHeaderView("Свободное время (Free Time)")
 
         DocTextView(
