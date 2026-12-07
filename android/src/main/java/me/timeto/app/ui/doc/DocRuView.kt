@@ -110,9 +110,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Вот ")
-                docAppendGreenSemiBold("МОИ АКТИВНОСТИ")
-                append(" как только проснусь:")
+                append("Утром приложение выглядит так:")
             }
         )
 
@@ -123,7 +121,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("За день они должны стать такими:")
+                append("За день должно стать таким:")
             }
         )
 
@@ -144,7 +142,9 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Сейчас покажу как это работает.")
+                append("Это ")
+                docAppendGreenSemiBold("МОИ АКТИВНОСТИ.")
+                append(" Пройдем по каждому.")
             }
         )
     }
@@ -220,8 +220,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("На работе я должен учитывать рабочие часы, поэтому ")
-                append("вместо обратного отчета таймер показывает ")
+                append("На работе я должен учитывать рабочие часы, поэтому таймер показывает не обратный отчет а ")
                 docAppendGreenSemiBold("ОБЩЕЕ ВРЕМЯ")
                 append(" на работе за сегодня.")
             }
@@ -611,7 +610,7 @@ fun LazyListScope.DocRuView(
             buildAnnotatedString {
                 append("Я использую ")
                 docAppendGreenSemiBold("Free Time")
-                append(" для активностей которые не надо отслеживать, например еда, дорога, встречи, прогулки т.д.")
+                append(" для того что нет смысла отслеживать, например еда, дорога, встречи, прогулки т.д.")
             }
         )
 
