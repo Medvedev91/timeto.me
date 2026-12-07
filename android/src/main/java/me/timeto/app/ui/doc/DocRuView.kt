@@ -144,7 +144,7 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Сейчас покажу как их использовать.")
+                append("Сейчас покажу как это работает.")
             }
         )
     }
@@ -338,7 +338,7 @@ fun LazyListScope.DocRuView(
         DocTextView(
             buildAnnotatedString {
                 append("Я искал способ заниматься спортом каждый день. ")
-                append("Самое сложное - это начать. По этому я просто нажимаю на ")
+                append("Самое сложное - это начать. По этому просто нажимаю на ")
                 docAppendGreenSemiBold("Workout")
                 append(" (ощущается что я сделал первый шаг), собираюсь, еду на тренировку, делаю ее, возвращаюсь, душ, ужин.")
             }
