@@ -555,12 +555,6 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Таким способом я всегда вижу сколько времени ушло сегодня на работу.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
                 append("Ещё одна функция, это добавление заметок для текущей задачи:")
             }
         )
