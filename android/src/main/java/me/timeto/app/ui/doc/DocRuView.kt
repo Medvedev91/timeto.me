@@ -679,68 +679,6 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Чтение")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Кто-то ставит цель - читать один час в день. Для меня это ")
-                docAppendRedSemiBold("НЕ РАБОТАЕТ.")
-                append(" Для себя я нашел такой способ много читать - я сделал чтение ")
-                docAppendGreenSemiBold("ОТДЫХОМ!")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_reading_progress,
-            fraction = 0.7f,
-            innerPadding = 4.dp,
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Я нажимаю на кнопку ")
-                docAppendGreenSemiBold("Чтение")
-                append(" и думаю: В какой бы обстановке почитать книгу? Может приготовить какой-нибудь напиток? Или идти читать в парке? Я никуда не спешу и ")
-                docAppendGreenSemiBold("НЕ ОГРАНИЧИВАЮ")
-                append(" себя во времени. По желанию могу читать пять минут, а может и целый час.")
-                append(" Я не обращаю внимание на таймер, для меня это ")
-                docAppendGreenSemiBold("отдых!")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Таким образом, чтение для меня становится не рутиной, а возможностью отдохнуть и необычно провести время. Я только и жду возможности этим заняться.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Технически это работает как счетчик. Оптимальный для меня вариант - два раза в день.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_reading_form,
-            fraction = 0.7f,
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Таймер ")
-                docAppendRedSemiBold("НЕ ВАЖЕН.")
-            }
-        )
-    }
-
-    item {
-
         DocHeaderView("Музыка")
 
         DocTextView(
