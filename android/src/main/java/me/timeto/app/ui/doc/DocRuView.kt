@@ -575,52 +575,6 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Работа (Work)")
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("Работа")
-                append(" это еще один особенный случай.")
-                append(" Работая разработчиком мне необходимо учитывать рабочие часы. Для этого есть набор функций.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_work_form,
-            fraction = 0.7f,
-        )
-    }
-
-    item {
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("Total Stopwatch")
-                append(" делает так, чтобы таймер отображал ")
-                docAppendGreenSemiBold("ОБЩЕЕ ВРЕМЯ")
-                append(" потраченное на работу ")
-                docAppendGreenSemiBold("ЗА СЕГОДНЯ.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Другими словами, это обычный секундомер ")
-                docAppendGreenSemiBold("(ОТЧЕТ ОТ 00:00),")
-                append(" но он ")
-                docAppendRedSemiBold("НЕ")
-                append(" стартует каждый раз с ")
-                docAppendRedSemiBold("00:00,")
-                append(" а продолжается с момента завершения.")
-            }
-        )
-
         DocTextView(
             buildAnnotatedString {
                 append("Таким способом я всегда вижу сколько времени ушло сегодня на работу.")
