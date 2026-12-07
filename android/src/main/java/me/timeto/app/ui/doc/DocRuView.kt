@@ -553,28 +553,6 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Option1")
-
-        DocTextView(
-            buildAnnotatedString {
-                withLink(LinkAnnotation.Url(url = "https://option1.io")) {
-                    docAppendBlueSemiBold("option1.io")
-                }
-                append(" это ещё один мой личный проект.")
-                append(" В нём я стараюсь улучшить работу с окнами в macOS.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки такие же как у ")
-                docAppendGreenSemiBold("timeto.me.")
-            }
-        )
-    }
-
-    item {
-
         DocTextView(
             buildAnnotatedString {
                 append("Таким способом я всегда вижу сколько времени ушло сегодня на работу.")
