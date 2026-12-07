@@ -337,61 +337,15 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                docAppendGreenSemiBold("Спорт")
-                append(" работает совсем ")
-                docAppendGreenSemiBold("ПО ДРУГОМУ.")
-                append(" Как только я нажимаю на ")
-                docAppendGreenSemiBold("Workout,")
-                append(" я вижу это:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_workout_start,
-            fraction = 0.7f,
-            innerPadding = 4.dp,
-        )
-    }
-
-    item {
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Два различия:")
-                docAppendGreenSemiBold("\n1. Workout")
-                append(" отмечен ")
-                docAppendGreenSemiBold("КАК ЗАВЕРШЕННЫЙ")
-                append(" даже если список ")
-                docAppendRedSemiBold("НЕ ВЫПОЛНЕННЫЙ;")
-                docAppendGreenSemiBold("\n2.")
-                append(" Вместо таймера ")
-                docAppendRedSemiBold("(ОБРАТНЫЙ ОТЧЕТ)")
-                append(" мы видим секундомер ")
-                docAppendGreenSemiBold("(ОТЧЕТ ОТ 00:00).")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Почему это работает именно так? Как говорил выше, для меня важен только ")
-                docAppendGreenSemiBold("ПРАКТИЧЕСКИЙ")
-                append(" смысл. Я занимаюсь спортом чтобы быть здоровым. ")
-                append("Я должен найти способ заниматься спортом ")
-                docAppendGreenSemiBold("КАЖДЫЙ ДЕНЬ.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Самое сложное - это начать. Я просто нажимаю на ")
+                append("Я искал способ заниматься спортом каждый день. ")
+                append("Самое сложное - это начать. По этому я просто нажимаю на ")
                 docAppendGreenSemiBold("Workout")
-                append(" (ощущается что я сделал первый шаг), потом еду на тренировку, делаю ее, возвращаюсь, принимаю душ и ужинаю.")
+                append(" (ощущается что я сделал первый шаг), собираюсь, еду на тренировку, делаю ее, возвращаюсь, душ, ужин.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Обычно, все это занимает до трех часов. ")
                 docAppendRedSemiBold("МНЕ НЕ ВАЖНО")
                 append(" отслеживать каждый из этапов. ")
                 docAppendGreenSemiBold("МНЕ ВАЖНО")
@@ -403,8 +357,13 @@ fun LazyListScope.DocRuView(
             buildAnnotatedString {
                 docAppendRedSemiBold("Я НЕ ЗАСТАВЛЯЮ СЕБЯ")
                 append(" заполнять список, устанавливать таймер и т.д.")
-                append(" Именно такой подход помогает мне заниматься спортом каждый день.")
             }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_workout_start,
+            fraction = 0.7f,
+            innerPadding = 4.dp,
         )
     }
 
