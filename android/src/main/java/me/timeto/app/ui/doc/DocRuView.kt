@@ -305,12 +305,6 @@ fun LazyListScope.DocRuView(
             }
         )
 
-        DocTextView(
-            buildAnnotatedString {
-                append("Всего однин абзац! Пожалуйста, попробуйте этот способ.")
-            }
-        )
-
         DocScreenshotView(
             resId = R.drawable.doc_reading_progress,
             fraction = 0.7f,
