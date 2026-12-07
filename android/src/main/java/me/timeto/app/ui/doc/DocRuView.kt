@@ -382,6 +382,55 @@ fun LazyListScope.DocRuView(
 
     item {
 
+        DocHeaderView("Сон (Sleep)")
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Мне интересно сколько я ")
+                docAppendGreenSemiBold("реально")
+                append(" трачу на сон.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Перед тем как ложусь спать я нажимаю на ")
+                docAppendGreenSemiBold("Sleep.")
+                append(" Утром вижу сколько прошло времени.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Я стараюсь выполнить все активности, неприятно если до конца дня одна остается невыполненной. Поэтому ")
+                docAppendGreenSemiBold("Sleep всегда выполнен.")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_sleep_start,
+            fraction = 0.7f,
+            innerPadding = 4.dp,
+        )
+    }
+
+    item {
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Настройки:")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_sleep_form,
+            fraction = 0.7f,
+        )
+    }
+
+    /*
+    item {
+
         DocHeaderView("timeto.me")
 
         DocTextView(
@@ -601,6 +650,7 @@ fun LazyListScope.DocRuView(
             }
         )
     }
+    */
 
     item {
 
@@ -666,60 +716,6 @@ fun LazyListScope.DocRuView(
 
         DocScreenshotView(
             resId = R.drawable.doc_free_time_form,
-            fraction = 0.7f,
-        )
-    }
-
-    item {
-
-        DocHeaderView("Сон (Sleep)")
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("Sleep")
-                append(" еще один особенный случай:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_sleep_start,
-            fraction = 0.7f,
-            innerPadding = 4.dp,
-        )
-    }
-
-    item {
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("1. ВСЕГДА ЗАВЕРШЕН.")
-                append(" Поскольку в течении дня я стараюсь отметить все активности завершенными, неприятно если одна из них всегда остается незавершенной.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("2. СЕКУНДОМЕР (ОТЧЕТ ОТ 00:00).")
-                append(" Кто-то предпочитает ставить таймер для сна, например 7 часов.")
-                append(" Для меня это не работает.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Я сплю столько, сколько мне сегодня требуется.")
-                append(" Мне удобнее использовать секундомер чтобы видеть сколько я спал.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_sleep_form,
             fraction = 0.7f,
         )
     }
