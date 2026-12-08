@@ -647,6 +647,40 @@ fun LazyListScope.DocRuView(
 
     item {
 
+        DocHeaderView("Таймер")
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Вы могли заметить что на каждом снимке есть таймер.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Таймер запущен ")
+                docAppendGreenSemiBold("ВСЕГДА.")
+                append(" Остановить таймер ")
+                docAppendRedSemiBold("НЕЛЬЗЯ!")
+                append(" Чтобы остановить текущую активность, вам нужно начать следующую.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("Теперь вы будете знать куда уходит ")
+                docAppendGreenSemiBold("ВСË ВАШЕ ВРЕМЯ 24/7:")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_timer_summary,
+            fraction = 0.7f,
+            innerPadding = 4.dp,
+        )
+    }
+
+    item {
+
         DocHeaderView("Свободное время (Free Time)")
 
         DocTextView(
@@ -772,40 +806,6 @@ fun LazyListScope.DocRuView(
             buildAnnotatedString {
                 append("Теперь перейдем к другим функциям.")
             }
-        )
-    }
-
-    item {
-
-        DocHeaderView("Таймер")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Вы могли заметить что на каждом снимке есть таймер.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Таймер запущен ")
-                docAppendGreenSemiBold("ВСЕГДА.")
-                append(" Остановить таймер ")
-                docAppendRedSemiBold("НЕЛЬЗЯ!")
-                append(" Чтобы остановить текущую активность, вам нужно начать следующую.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Теперь вы всегда помните чем должны сейчас заниматься. Еще вы будете знать куда уходит ")
-                docAppendGreenSemiBold("ВСË ВАШЕ ВРЕМЯ 24/7:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_timer_summary,
-            fraction = 0.7f,
-            innerPadding = 4.dp,
         )
     }
 
