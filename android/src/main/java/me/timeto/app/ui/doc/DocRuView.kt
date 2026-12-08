@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -712,18 +711,35 @@ fun LazyListScope.DocRuView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Несколько советов:")
+                docAppendBlueSemiBold("Мои советы:")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("1. Нужно принять что в жизни все идет не по плану. ")
-                docAppendGreenSemiBold("ЭТО НОРМАЛЬНО")
+                append("1. Работа над собой это бесконечные разочарования. ")
+                docAppendGreenSemiBold("Принимите это.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("2. В жизни все идет не по плану. ")
+                docAppendGreenSemiBold("Это нормально")
                 append(" если сегодня не получается выполнить какую-то активность.")
                 append(" Например, если не могу сходить на тренировку, я сразу отмечаю ее ")
-                docAppendGreenSemiBold("ВЫПОЛНЕННОЙ")
+                docAppendGreenSemiBold("выполненной")
                 append(" и иду дальше.")
+            }
+        )
+
+        DocTextView(
+            buildAnnotatedString {
+                append("3. Создавайте активности только для того что ")
+                docAppendGreenSemiBold("важно для вас:")
+                append(" спорт, чтение, музыка и т.д. ")
+                docAppendRedSemiBold("НЕ НАДО")
+                append(" активностей для еды, дороги и т.д.")
             }
         )
     }
@@ -1002,16 +1018,6 @@ fun LazyListScope.DocRuView(
 
         DocSeparatorView()
 
-        DocHeaderView("Пора начинать!")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Напоминаю самое главное правило:")
-            },
-        )
-
-        MostImportantRule()
-
         DocTextView(
             buildAnnotatedString {
                 append("Рад получить ваши отзывы и вопросы - ")
@@ -1080,11 +1086,4 @@ fun LazyListScope.DocRuView(
     item {
         ZStack(Modifier.navigationBarsPadding())
     }
-}
-
-@Composable
-private fun MostImportantRule() {
-    DocForceTextView(
-        text = "Правдами и неправдами старайтесь выполнить все активности как можно раньше, желательно в первой половине дня!",
-    )
 }
