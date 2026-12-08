@@ -360,20 +360,8 @@ private suspend fun addWorkoutActivity(): ActivityDb {
 }
 
 private suspend fun addFreeTimeActivity(): ActivityDb {
-    // Shopping
-    val shoppingDb = ChecklistDb.insertWithValidation("Shopping", isResetOnDayStarts = false)
-    ChecklistItemDb.insertWithValidation("Bread", shoppingDb, false)
-    ChecklistItemDb.insertWithValidation("Butter", shoppingDb, false)
-    ChecklistItemDb.insertWithValidation("Milk", shoppingDb, false)
-    // Checklist
-    val checklistDb = ChecklistDb.insertWithValidation("Free Time", isResetOnDayStarts = true)
-    val shoppingItemTitle: String =
-        "Shopping".textFeatures().copy(checklistsDb = listOf(shoppingDb)).textWithFeatures()
-    ChecklistItemDb.insertWithValidation(shoppingItemTitle, checklistDb, false)
     // Activity
-    val activityTitle = "Free Time".textFeatures()
-        .copy(checklistsDb = listOf(checklistDb))
-        .textWithFeatures()
+    val activityTitle = "Free Time"
     val activityDb = ActivityDb.insertWithValidation(
         name = activityTitle,
         goalType = null,
