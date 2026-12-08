@@ -694,62 +694,36 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocHeaderView("Самое главное правило!")
+        DocHeaderView("Итог")
 
         DocTextView(
             buildAnnotatedString {
-                append("Я не верю что могу дать совет который изменит вашу жизнь. Все зависит только от вас! ")
-                append("Но я убедительно прошу запомнить только одно правило ")
-                docAppendRedSemiBold("БЕЗ КОТОРОГО У МЕНЯ НИЧЕГО НЕ РАБОТАЕТ:")
-            }
+                append("За день вам нужно выполнить все активности чтобы они стали такими:")
+            },
         )
 
-        MostImportantRule()
+        DocScreenshotView(R.drawable.doc_activities_evening)
 
         DocTextView(
             buildAnnotatedString {
-                append("Нужно принять что в жизни все идет не по плану. ")
-                docAppendGreenSemiBold("СОВЕРШЕННО НОРМАЛЬНО")
-                append(" если сегодня не получается выполнить какую-то из активностей.")
+                append("В приложении уже настроены те же активности чтобы вам было проще начать.")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Например, если сегодня я не смогу сходить на тренировку, или понимаю что не получится почитать, я сразу отмечаю их ")
-                docAppendGreenSemiBold("ЗАВЕРШЕННЫМИ")
-                append(" и стараюсь завершить оставшиеся активности.")
+                append("Несколько советов:")
             }
         )
 
         DocTextView(
             buildAnnotatedString {
-                append("Если я оставляю что-то на вечер, почти всегда это так и остается не выполненным ")
-                docAppendRedSemiBold("И ВСЯ СИСТЕМА РУШИТСЯ.")
-                append(" Завершите все как можно раньше, а в свободное время вы сделаете еще много полезного!")
-            }
-        )
-    }
-
-    item {
-
-        DocSeparatorView()
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Это все что я хотел сказать про активности. ")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("По умолчанию, в приложении настроены те же активности чтобы вам было проще начать.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Теперь перейдем к другим функциям.")
+                append("1. Нужно принять что в жизни все идет не по плану. ")
+                docAppendGreenSemiBold("ЭТО НОРМАЛЬНО")
+                append(" если сегодня не получается выполнить какую-то активность.")
+                append(" Например, если не могу сходить на тренировку, я сразу отмечаю ее ")
+                docAppendGreenSemiBold("ВЫПОЛНЕННОЙ")
+                append(" и иду дальше.")
             }
         )
     }
