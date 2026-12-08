@@ -239,15 +239,14 @@ fun LazyListScope.DocRuView(
             innerPadding = 4.dp,
         )
 
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_work_form,
-            fraction = 0.7f,
+        DocCollapseView(
+            text = "Настройки",
+            content = {
+                DocScreenshotView(
+                    resId = R.drawable.doc_work_form,
+                    fraction = 0.7f,
+                )
+            },
         )
     }
 
@@ -279,15 +278,14 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_small_tasks_form,
-            fraction = 0.7f,
+        DocCollapseView(
+            text = "Настройки",
+            content = {
+                DocScreenshotView(
+                    resId = R.drawable.doc_small_tasks_form,
+                    fraction = 0.7f,
+                )
+            },
         )
     }
 
@@ -311,15 +309,14 @@ fun LazyListScope.DocRuView(
             innerPadding = 4.dp,
         )
 
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_reading_form,
-            fraction = 0.7f,
+        DocCollapseView(
+            text = "Настройки",
+            content = {
+                DocScreenshotView(
+                    resId = R.drawable.doc_reading_form,
+                    fraction = 0.7f,
+                )
+            },
         )
     }
 
@@ -361,15 +358,14 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_workout_form,
-            fraction = 0.7f,
+        DocCollapseView(
+            text = "Настройки",
+            content = {
+                DocScreenshotView(
+                    resId = R.drawable.doc_workout_form,
+                    fraction = 0.7f,
+                )
+            },
         )
     }
 
@@ -409,15 +405,14 @@ fun LazyListScope.DocRuView(
 
     item {
 
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_sleep_form,
-            fraction = 0.7f,
+        DocCollapseView(
+            text = "Настройки",
+            content = {
+                DocScreenshotView(
+                    resId = R.drawable.doc_sleep_form,
+                    fraction = 0.7f,
+                )
+            },
         )
     }
 
