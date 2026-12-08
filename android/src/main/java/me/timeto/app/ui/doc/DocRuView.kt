@@ -39,13 +39,13 @@ fun LazyListScope.DocRuView(
     item {
 
         DocForceTextView(
-            text = "Пожалуйста, НЕ ПРОЛИСТЫВАЙТЕ!",
+            text = "Пожалуйста, ПРОЧИТАЙТЕ ЭТО!",
             modifier = Modifier
                 .padding(top = 20.dp),
         )
 
         DocForceTextView(
-            text = "В этом тексте только САМОЕ ВАЖНОЕ!",
+            text = "Тут только САМОЕ ВАЖНОЕ!",
         )
 
         DocSeparatorView()
