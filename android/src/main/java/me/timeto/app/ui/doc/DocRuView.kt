@@ -647,6 +647,24 @@ fun LazyListScope.DocRuView(
 
     item {
 
+        DocHeaderView("Свободное время (Free Time)")
+
+        DocTextView(
+            buildAnnotatedString {
+                docAppendGreenSemiBold("Free Time")
+                append(" нужен для всего остального: еда, дорога, встречи, прогулки т.д.")
+            }
+        )
+
+        DocScreenshotView(
+            resId = R.drawable.doc_free_time_start,
+            fraction = 0.7f,
+            innerPadding = 4.dp,
+        )
+    }
+
+    item {
+
         DocHeaderView("Таймер")
 
         DocTextView(
@@ -676,74 +694,6 @@ fun LazyListScope.DocRuView(
             resId = R.drawable.doc_timer_summary,
             fraction = 0.7f,
             innerPadding = 4.dp,
-        )
-    }
-
-    item {
-
-        DocHeaderView("Свободное время (Free Time)")
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Я использую ")
-                docAppendGreenSemiBold("Free Time")
-                append(" для того что нет смысла отслеживать, например еда, дорога, встречи, прогулки т.д.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Обратите внимание на ")
-                docAppendGreenSemiBold("ТРИ")
-                append(" важных момента:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_free_time_start,
-            fraction = 0.7f,
-            innerPadding = 4.dp,
-        )
-    }
-
-    item {
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("1. ВСЕГДА ЗАВЕРШЕННЫЙ.")
-                append(" Нет смысла устанавливать цель.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("2. СЕКУНДОМЕР (ОТЧЕТ ОТ 00:00).")
-                append(" Показывает сколько времени я уже потратил на текущую задачу.")
-                append(" По сути это как напоминание если я трачу на что-то слишком много.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendGreenSemiBold("3. ВЛОЖЕННЫЕ СПИСКИ.")
-                append(" Список для ")
-                docAppendGreenSemiBold("Free Time")
-                append(" может содержать в себе что угодно.")
-                append(" Например ")
-                docAppendGreenSemiBold("Shopping")
-                append(" содержит вложенный список со списком покупок.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Настройки:")
-            }
-        )
-
-        DocScreenshotView(
-            resId = R.drawable.doc_free_time_form,
-            fraction = 0.7f,
         )
     }
 
