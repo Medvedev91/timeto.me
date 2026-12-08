@@ -754,6 +754,7 @@ fun LazyListScope.DocRuView(
         )
     }
 
+    /*
     item {
 
         DocHeaderView("Задачи (Tasks)")
@@ -1021,6 +1022,7 @@ fun LazyListScope.DocRuView(
             fraction = 0.7f,
         )
     }
+    */
 
     item {
 
