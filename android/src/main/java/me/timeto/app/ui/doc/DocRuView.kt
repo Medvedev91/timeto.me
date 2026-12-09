@@ -261,7 +261,7 @@ fun LazyListScope.DocRuView(
         DocTextView(
             buildAnnotatedString {
                 append("Мой способ много читать: ")
-                docAppendGreenSemiBold("2 РАЗА")
+                docAppendGreenSemiBold("ДВА РАЗА")
                 append(" в день беру книгу и читаю ")
                 docAppendGreenSemiBold("СКОЛЬКО ЗАХОЧУ!")
                 append(" Могу один абзац, могу целый час.")
