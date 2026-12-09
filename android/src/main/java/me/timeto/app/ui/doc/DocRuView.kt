@@ -77,34 +77,6 @@ fun LazyListScope.DocRuView(
                 append("Сейчас покажу как это работает.")
             }
         )
-
-        /*
-        DocSeparatorView()
-
-        DocTextView(
-            buildAnnotatedString {
-                docAppendBlueSemiBold("ВАЖНО!")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Главное - это ваша жизнь и ваши цели а не красивые графики в приложении!")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Поставьте цели, например у меня это ежедневные чтение, музыка, спорт.")
-            }
-        )
-
-        DocTextView(
-            buildAnnotatedString {
-                append("Не бойтесь \"странных\" решений, если они ведут к цели - используйте. Я покажу это на своих примерах.")
-            }
-        )
-        */
     }
 
     item {
@@ -746,6 +718,14 @@ fun LazyListScope.DocRuView(
                 append(" активностей для еды, дороги и т.д.")
             }
         )
+
+        /*
+        DocTextView(
+            buildAnnotatedString {
+                append("Главное - это ваша жизнь и ваши цели а не красивые графики в приложении!")
+            }
+        )
+        */
     }
 
     /*
