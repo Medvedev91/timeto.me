@@ -202,7 +202,7 @@ fun LazyListScope.DocRuView(
             buildAnnotatedString {
                 append("Чтобы ")
                 docAppendGreenSemiBold("Morning")
-                append(" работал таким способом, его нужно настроить:")
+                append(" работал таким способом, его надо настроить:")
             }
         )
 
@@ -718,7 +718,7 @@ fun LazyListScope.DocRuView(
         DocTextView(
             buildAnnotatedString {
                 append("1. Работа над собой это бесконечные разочарования. ")
-                docAppendGreenSemiBold("Принимите это.")
+                docAppendGreenSemiBold("Примите это.")
             }
         )
 
