@@ -78,14 +78,12 @@ fun DocFs(
                     DocRuView(
                         vm = vm,
                         state = state,
-                        forceRead = forceRead,
                     )
                 }
                 DocLang.default -> {
                     DocEnView(
                         vm = vm,
                         state = state,
-                        forceRead = forceRead,
                     )
                 }
             }
