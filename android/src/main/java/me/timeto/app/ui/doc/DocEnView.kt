@@ -33,28 +33,25 @@ import me.timeto.shared.vm.doc.DocVm
 fun LazyListScope.DocEnView(
     vm: DocVm,
     state: DocVm.State,
-    forceRead: Boolean,
 ) {
 
-    if (forceRead) {
-        item {
+    item {
 
-            DocForceTextView(
-                text = "I force you to read this guide.",
-                modifier = Modifier
-                    .padding(top = 20.dp),
-            )
+        DocForceTextView(
+            text = "I force you to read this guide.",
+            modifier = Modifier
+                .padding(top = 20.dp),
+        )
 
-            DocForceTextView(
-                text = "Please DO NOT SKIP!",
-            )
+        DocForceTextView(
+            text = "Please DO NOT SKIP!",
+        )
 
-            DocForceTextView(
-                text = "I did my best to help you get started.",
-            )
+        DocForceTextView(
+            text = "I did my best to help you get started.",
+        )
 
-            DocSeparatorView()
-        }
+        DocSeparatorView()
     }
 
     item {
