@@ -47,6 +47,10 @@ fun LazyListScope.DocRuView(
             text = "Тут только САМОЕ ВАЖНОЕ!",
         )
 
+        DocForceTextView(
+            text = "Займет 5 минут!",
+        )
+
         DocSeparatorView()
     }
 
