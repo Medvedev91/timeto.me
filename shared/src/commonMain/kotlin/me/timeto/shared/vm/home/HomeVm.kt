@@ -72,6 +72,9 @@ class HomeVm : Vm<HomeVm.State>() {
             tfForTriggers.checklistsDb.firstOrNull()
 
         val checklistHintUi: ChecklistHintUi? = run {
+            // todo
+            if (true)
+                return@run null
             if (checklistDb != null)
                 return@run null
             if (activityDb.checklist_hint > 0)

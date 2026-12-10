@@ -46,11 +46,11 @@ The first thing you have to do is **SET UP ACTIVITIES.**
 
 This is how **MY ACTIVITIES** look in the morning, right after I wake up:
 
-<img src="/misc/readme_resources/doc_activities_morning.png" width="500" />
+<img src="/misc/readme_resources_v01/doc_activities_morning.png" width="500" />
 
 During the day, I have to turn it into this:
 
-<img src="/misc/readme_resources/doc_activities_evening.png" width="500" />
+<img src="/misc/readme_resources_v01/doc_activities_evening.png" width="500" />
 
 I **ONLY** create activities to follow my **REAL-LIFE** goals. I **DO NOT** create activities just to track, like commute, eating, etc.
 
@@ -60,7 +60,7 @@ Every activity has **PRACTICAL** value. Now I'll show how I use each activity.
 
 Right after waking up, I tap the **Morning** activity. This is what I see:
 
-<img src="/misc/readme_resources/doc_morning_start.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_morning_start.png" width="350" />
 
 Two important things: **TIMER** and **CHECKLIST.**
 
@@ -70,17 +70,17 @@ Two important things: **TIMER** and **CHECKLIST.**
 
 Once I finish the checklist, **Morning** will be marked as complete:
 
-<img src="/misc/readme_resources/doc_morning_completed.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_morning_completed.png" width="350" />
 
 To make **Morning** works this way, you have to set up two options:
 
-<img src="/misc/readme_resources/doc_morning_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_morning_form.png" width="350" />
 
 # Workout
 
 **Workout** works absolutely **DIFFERENT.** Just after tapping **Workout,** I see this:
 
-<img src="/misc/readme_resources/doc_workout_start.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_workout_start.png" width="350" />
 
 Two differences:
 
@@ -97,7 +97,7 @@ Usually, it takes up to 4 hours. **_I DO NOT_** care about tracking every single
 
 Let's see the **Workout's** settings:
 
-<img src="/misc/readme_resources/doc_workout_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_workout_form.png" width="350" />
 
 # Small Tasks
 
@@ -105,11 +105,11 @@ We all have plenty of non-urgent tasks that we constantly postpone. It could be 
 
 I just tap **Small Tasks** and do these tasks. After 30 minutes, the activity will be marked as complete.
 
-<img src="/misc/readme_resources/doc_small_tasks_progress.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_small_tasks_progress.png" width="350" />
 
 Settings:
 
-<img src="/misc/readme_resources/doc_small_tasks_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_small_tasks_form.png" width="350" />
 
 # timeto.me
 
@@ -117,7 +117,7 @@ As a **timeto.me**  developer, I dedicate all the time I can to the project. Her
 
 Tapping the **timeto.me,** I see this:
 
-<img src="/misc/readme_resources/doc_timetome_start.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_timetome_start.png" width="350" />
 
 We see **TIMER, CHECKLIST,** and **TASKS.**
 
@@ -137,19 +137,19 @@ This way, I can constantly follow my long-term plans as a **timeto.me** develope
 
 After the timer ends, it turns red and display the overdue time:
 
-<img src="/misc/readme_resources/doc_timetome_overdue.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_timetome_overdue.png" width="350" />
 
 It **_DOES NOT_** mean I'm taking a break immediately. Sometimes I want to continue working. **KEEP IN MIND:** the most important is **PRACTICAL VALUE.**
 
 You can tap the timer to start a **BREAK** timer:
 
-<img src="/misc/readme_resources/doc_timetome_break.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_timetome_break.png" width="350" />
 
 But **HONESTLY,** I don't use this feature. After the break, I just tap **timeto.me** again to start a new 45 min timer.
 
 Settings:
 
-<img src="/misc/readme_resources/doc_timetome_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_timetome_form.png" width="350" />
 
 # Option1
 
@@ -163,7 +163,7 @@ Settings are the same as for **timeto.me.**
 
 Let's see the settings:
 
-<img src="/misc/readme_resources/doc_work_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_work_form.png" width="350" />
 
 **Total Stopwatch** makes the timer display **TOTAL TIME** spent on work **FOR TODAY.**
 
@@ -173,13 +173,13 @@ This way, I can always see how much time I've spent on work today.
 
 Another feature is adding notes to the current task:
 
-<img src="/misc/readme_resources/doc_work_note.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_work_note.png" width="350" />
 
 Tap the edit icon to make a note about the task you're working on.
 
 Then, in the history, you can see how much time you spent on each task:
 
-<img src="/misc/readme_resources/doc_work_history.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_work_history.png" width="350" />
 
 If you're a **NIGHT OWL** and work after **12:00 AM,** you can set a **DAY START TIME** setting, to track the working time right. I suggest set it for 2 hours before you wake up to refresh activities while you sleep.
 
@@ -191,13 +191,13 @@ Some people set a goal to read for a hour a day. It **_DOES NOT_** work for me.
 
 I like to read a fixed number of chapters per day. In the book I'm reading now, I read **FIVE** chapters a day.
 
-<img src="/misc/readme_resources/doc_reading_progress.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_reading_progress.png" width="350" />
 
 Technically, it works like a counter. In practice, I tap **Reading** and start reading. Then I count how many chapters I've read.
 
 Settings:
 
-<img src="/misc/readme_resources/doc_reading_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_reading_form.png" width="350" />
 
 Timer **DOES NOT** matter.
 
@@ -205,11 +205,11 @@ Timer **DOES NOT** matter.
 
 **Music** is my hobby. I try to play the piano twice a day.
 
-<img src="/misc/readme_resources/doc_music_progress.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_music_progress.png" width="350" />
 
 Settings are very similar to **Reading:**
 
-<img src="/misc/readme_resources/doc_music_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_music_form.png" width="350" />
 
 Timer **DOES NOT** matter.
 
@@ -219,7 +219,7 @@ I use **Free Time** for activities I don't need to track, like eating, walking, 
 
 I would like to highlight **THREE** key points:
 
-<img src="/misc/readme_resources/doc_free_time_start.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_free_time_start.png" width="350" />
 
 1. **ALWAYS COMPLETED.** No sense in setting goals.
 2. **STOPWATCH (COUNT UP FROM 00:00).** Helps me control the time I spend on different tasks. Sometimes it's useful to notice that I spend too much time on something.
@@ -227,20 +227,20 @@ I would like to highlight **THREE** key points:
 
 Settings:
 
-<img src="/misc/readme_resources/doc_free_time_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_free_time_form.png" width="350" />
 
 # Sleep
 
 **Sleep** is another special case:
 
-<img src="/misc/readme_resources/doc_sleep_start.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_sleep_start.png" width="350" />
 
 1. **ALWAYS COMPLETED.** Since during the day I try to mark all activities as completed, it’s really frustrating that one of them will always remain uncompleted. That is why, despite the checklist, it's better when **Sleep** is always completed.
 2. **STOPWATCH (COUNT UP FROM 00:00).** Some people prefer to set a timer for sleep, for example, for 7 hours. That doesn't work for me. I sleep as much as I feel I need to today. I prefer to use a stopwatch to check in the morning how long I slept.
 
 Settings:
 
-<img src="/misc/readme_resources/doc_sleep_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_sleep_form.png" width="350" />
 
 # Conclusion
 
@@ -311,33 +311,33 @@ Timer is running **ALL THE TIME.** There is **_NO STOP OPTION!_** To stop the cu
 
 This way I always remember what I have to do. Also, it provides 24/7 data on how long everything takes:
 
-<img src="/misc/readme_resources/doc_timer_summary.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_timer_summary.png" width="350" />
 
 # Tasks
 
 **TASKS** is a big part of the app. Let's create a task:
 
-<img src="/misc/readme_resources/doc_tasks_field.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_tasks_field.png" width="350" />
 
 You can select an activity for this task. But **HONESTLY,** I always keep the default **Free Time:**
 
-<img src="/misc/readme_resources/doc_tasks_form.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_tasks_form.png" width="350" />
 
 **Nice!** Now you will not forget to buy fruits:
 
-<img src="/misc/readme_resources/doc_tasks_example1.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_tasks_example1.png" width="350" />
 
 You can tap it to start a stopwatch:
 
-<img src="/misc/readme_resources/doc_tasks_started.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_tasks_started.png" width="350" />
 
 But **HONESTLY,** I never tap on tasks. I prefer to complete the task first, then just delete it by swiping left:
 
-<img src="/misc/readme_resources/doc_tasks_delete.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_tasks_delete.png" width="350" />
 
 # Task Folders
 
-<img src="/misc/readme_resources/doc_folders_example.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_folders_example.png" width="350" />
 
 **TODAY:** Tasks you need to do today.
 
@@ -345,11 +345,11 @@ But **HONESTLY,** I never tap on tasks. I prefer to complete the task first, the
 
 Let's schedule a call with Ann for tomorrow. Just tap the folder and add the task:
 
-<img src="/misc/readme_resources/doc_folders_tomorrow.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_folders_tomorrow.png" width="350" />
 
 If you want to move it to another folder, like **TODAY,** swipe right and tap the folder you need:
 
-<img src="/misc/readme_resources/doc_folders_swipe.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_folders_swipe.png" width="350" />
 
 **CUSTOM FOLDERS:** I use a few folders:
 - tasks and ideas for **timeto.me;**
@@ -367,7 +367,7 @@ I want to give you **TWO TIPS** dealing with **TASKS** that are extremely import
 
 # Notes
 
-<img src="/misc/readme_resources/doc_notes_button.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_notes_button.png" width="350" />
 
 I use notes to keep interesting quotes from **books** I've read.
 
@@ -388,29 +388,29 @@ You can create any kind of repeating task:
 
 Let's create a birthday reminder:
 
-<img src="/misc/readme_resources/doc_repeating_form_1.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_repeating_form_1.png" width="350" />
 
 Now, on **MARCH 30,** this task will appear in **TODAY** folder, so you can't miss it.
 
 One more example: paying for internet service at the **END OF THE MONTH.**
 
-<img src="/misc/readme_resources/doc_repeating_form_2.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_repeating_form_2.png" width="350" />
 
 Also, these tasks will appear on the **CALENDAR.**
 
 # Calendar
 
-<img src="/misc/readme_resources/doc_calendar_button.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_calendar_button.png" width="350" />
 
 A regular calendar where you can schedule tasks. As I mentioned, repeating tasks are also here.
 
-<img src="/misc/readme_resources/doc_calendar_screen.png" width="350" />
+<img src="/misc/readme_resources_v01/doc_calendar_screen.png" width="350" />
 
 # Widgets
 
 <p float="left">
-  <img src="/misc/readme_resources/doc_widget_android.png" height="750" />
-  <img src="/misc/readme_resources/doc_widget_ios.png" height="750" />
+  <img src="/misc/readme_resources_v01/doc_widget_android.png" height="750" />
+  <img src="/misc/readme_resources_v01/doc_widget_ios.png" height="750" />
 </p>
 
 ---

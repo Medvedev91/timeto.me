@@ -44,34 +44,31 @@ private struct DocFullScreenInner: View {
         
         List {
             
-            if forceRead {
+            PView {
                 
-                PView {
+                VStack {
                     
-                    VStack {
-                        
-                        Text("I force you to read this guide.")
-                            .forceText()
-                            .textAlign(.leading)
-                            .padding(.top, 16)
-                        
-                        Text("Please DO NOT SKIP!")
-                            .forceText()
-                            .textAlign(.leading)
-                            .padding(.top, 16)
-                        
-                        Text("I did my best to help you get started.")
-                            .forceText()
-                            .textAlign(.leading)
-                            .padding(.top, 16)
-                    }
+                    Text("I force you to read this guide.")
+                        .forceText()
+                        .textAlign(.leading)
+                        .padding(.top, 16)
+                    
+                    Text("Please DO NOT SKIP!")
+                        .forceText()
+                        .textAlign(.leading)
+                        .padding(.top, 16)
+                    
+                    Text("I did my best to help you get started.")
+                        .forceText()
+                        .textAlign(.leading)
+                        .padding(.top, 16)
                 }
-                
-                Divider()
-                    .fillMaxWidth()
-                    .frame(height: 1)
-                    .background(.separator)
             }
+            
+            Divider()
+                .fillMaxWidth()
+                .frame(height: 1)
+                .background(.separator)
             
             PView {
                 Text("I built this app to manage my productivity.")
