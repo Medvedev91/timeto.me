@@ -13,8 +13,8 @@ android {
         applicationId = "me.timeto.app"
         minSdk = 31
         targetSdk = 37
-        versionCode = 627
-        versionName = "2026.12.01"
+        versionCode = 628
+        versionName = "2026.12.10"
     }
 
     buildTypes {
@@ -36,12 +36,6 @@ android {
             this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
             outputFileName = "$name.apk"
         }
-    }
-
-    // https://github.com/Medvedev91/timeto.me/issues/84
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = false
     }
 
     // https://f-droid.org/en/docs/Reproducible_Builds/#png-crushcrunch
