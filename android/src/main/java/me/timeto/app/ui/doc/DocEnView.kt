@@ -261,7 +261,7 @@ fun LazyListScope.DocEnView(
         DocTextView(
             buildAnnotatedString {
                 append("My way to read a lot: ")
-                docAppendGreenSemiBold("TWICE A DAY,")
+                docAppendGreenSemiBold("2 TIMES A DAY,")
                 append(" I take a book and read ")
                 docAppendGreenSemiBold("AS LONG AS I WANT!")
                 append(" It might be one sentence, or even an hour.")
