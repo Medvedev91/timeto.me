@@ -356,7 +356,7 @@ fun LazyListScope.DocEnView(
 
         DocTextView(
             buildAnnotatedString {
-                append("Since during the day I try to mark all activities as completed, it’s really frustrating that one of them will always remain uncompleted. So ")
+                append("During the day I try to complete all activities, it’s frustrating if one of them always remains uncompleted. So ")
                 docAppendGreenSemiBold("Sleep always completed.")
             }
         )
