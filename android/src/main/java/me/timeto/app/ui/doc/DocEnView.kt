@@ -294,7 +294,7 @@ fun LazyListScope.DocEnView(
                 append("I was looking for a way to exercise every day. ")
                 append("The most difficult is getting started. I just tap ")
                 docAppendGreenSemiBold("Workout")
-                append(" (feels like I've done the first step), commute, workout, come back, take a shower, have dinner.")
+                append(" (feels like I've done the first step), commute, workout, come back, shower, dinner.")
             }
         )
 
