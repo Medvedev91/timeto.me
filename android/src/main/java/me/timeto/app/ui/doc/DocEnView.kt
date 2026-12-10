@@ -350,7 +350,7 @@ fun LazyListScope.DocEnView(
             buildAnnotatedString {
                 append("Before I go to bed, I press ")
                 docAppendGreenSemiBold("Sleep.")
-                append(" In the morning, I see how much time has passed.")
+                append(" In the morning, I see how much time I spent.")
             }
         )
 
