@@ -4,7 +4,18 @@ import shared
 
 struct DocFullScreen: View {
     
-    let forceRead: Bool
+    private let forceRead: Bool
+    private let docLanguage: DocLanguage
+    
+    init(forceRead: Bool) {
+        self.forceRead = forceRead
+        // Language
+        self.docLanguage = {
+            let languageRaw: String = Locale.preferredLanguages[0]
+            if languageRaw.starts(with: "ru-") { return .ru }
+            return .en
+        }()
+    }
     
     var body: some View {
         VmView({
@@ -15,6 +26,7 @@ struct DocFullScreen: View {
                 vm: vm,
                 state: state,
                 forceRead: forceRead,
+                docLanguage: docLanguage,
             )
         }
         .onAppear {
@@ -32,6 +44,7 @@ private struct DocFullScreenInner: View {
     let state: DocVm.State
     
     let forceRead: Bool
+    let docLanguage: DocLanguage
     
     ///
     
@@ -1237,4 +1250,9 @@ private struct DocFullScreenInner: View {
             }
         }
     }
+}
+
+private enum DocLanguage {
+    case ru
+    case en
 }
