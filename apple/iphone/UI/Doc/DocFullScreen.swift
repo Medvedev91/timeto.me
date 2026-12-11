@@ -44,7 +44,7 @@ private struct DocFullScreenInner: View {
         
         List {
             
-            PView {
+            DocTextView {
                 
                 VStack {
                     
@@ -70,18 +70,18 @@ private struct DocFullScreenInner: View {
                 .frame(height: 1)
                 .background(.separator)
             
-            PView {
+            DocTextView {
                 Text("I built this app to manage my productivity.")
             }
             
-            PView {
+            DocTextView {
                 Text("Here, I will ") +
                 Text("SHARE")
                     .greenSemiBold() +
                 Text(" my productivity system and how I use the app.")
             }
             
-            PView {
+            DocTextView {
                 Text("My system ") +
                 Text("IS NOT")
                     .redSemiBold() +
@@ -94,7 +94,7 @@ private struct DocFullScreenInner: View {
                 Text(" about reducing wasted time.")
             }
             
-            PView {
+            DocTextView {
                 Text("My system ") +
                 Text("IS ALL ABOUT")
                     .greenSemiBold() +
@@ -104,7 +104,7 @@ private struct DocFullScreenInner: View {
                 Text(" goals.")
             }
             
-            PView {
+            DocTextView {
                 Text("For example, ") +
                 Text("I DO NOT")
                     .redSemiBold() +
@@ -123,7 +123,7 @@ private struct DocFullScreenInner: View {
                 Text(" if I constantly follow my long-term goals.")
             }
             
-            PView {
+            DocTextView {
                 Text("Now I will show ") +
                 Text("MY PERSONAL")
                     .greenSemiBold() +
@@ -133,7 +133,7 @@ private struct DocFullScreenInner: View {
                 Text(" scenarios.")
             }
             
-            PView {
+            DocTextView {
                 Text("IMPORTANT!")
                     .blueSemiBold() +
                 Text(" Life is hard, life is tricky. No way to have a perfect app or system.") +
@@ -145,13 +145,13 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Activities")
             
-            PView {
+            DocTextView {
                 Text("The first thing you have to do is ") +
                 Text("SET UP ACTIVITIES.")
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("This is how ") +
                 Text("MY ACTIVITIES")
                     .greenSemiBold() +
@@ -160,13 +160,13 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_activities_morning", width: .infinity)
             
-            PView {
+            DocTextView {
                 Text("During the day, I have to turn it into this:")
             }
             
             DocScreenshotView("doc_activities_evening", width: .infinity)
             
-            PView {
+            DocTextView {
                 Text("I ") +
                 Text("ONLY")
                     .greenSemiBold() +
@@ -179,7 +179,7 @@ private struct DocFullScreenInner: View {
                 Text(" create activities just to track, like commute, eating, etc.")
             }
             
-            PView {
+            DocTextView {
                 Text("Every activity has ") +
                 Text("PRACTICAL")
                     .greenSemiBold() +
@@ -188,7 +188,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Morning")
             
-            PView {
+            DocTextView {
                 Text("Right after waking up, I tap the ") +
                 Text("Morning")
                     .greenSemiBold() +
@@ -197,7 +197,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_morning_start")
             
-            PView {
+            DocTextView {
                 Text("Two important things: ")  +
                 Text("TIMER")
                     .greenSemiBold() +
@@ -206,19 +206,19 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("TIMER")
                     .greenSemiBold() +
                 Text(" helps me limit my morning routine time. I set 2 hours, it's enough to do everything smoothly, but I don't have to spend more time.")
             }
             
-            PView {
+            DocTextView {
                 Text("CHECKLIST")
                     .greenSemiBold() +
                 Text(" helps me make sure I don't forget anything. I'm just doing step by step.")
             }
             
-            PView {
+            DocTextView {
                 Text("Once I finish the checklist, ") +
                 Text("Morning")
                     .greenSemiBold() +
@@ -227,7 +227,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_morning_completed")
             
-            PView {
+            DocTextView {
                 Text("To make ") +
                 Text("Morning")
                     .greenSemiBold() +
@@ -238,7 +238,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Workout")
             
-            PView {
+            DocTextView {
                 Text("Workout")
                     .greenSemiBold() +
                 Text(" works absolutely ") +
@@ -252,7 +252,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_workout_start")
             
-            PView {
+            DocTextView {
                 Text("Two differences:") +
                 Text("\n1. Workout")
                     .greenSemiBold() +
@@ -273,7 +273,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("Why it works this way? As I said, I focus on ") +
                 Text("PRACTICAL")
                     .greenSemiBold() +
@@ -283,7 +283,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("We know, the most difficult thing is getting started. ") +
                 Text("I just tap ") +
                 Text("Workout")
@@ -291,7 +291,7 @@ private struct DocFullScreenInner: View {
                 Text(" (feels like I've done the first step), then commute to the place, do my workout, come back, take a shower, and have dinner.")
             }
             
-            PView {
+            DocTextView {
                 Text("Usually, it takes up to 4 hours. ") +
                 Text("I DO NOT")
                     .redSemiBold() +
@@ -301,7 +301,7 @@ private struct DocFullScreenInner: View {
                 Text(" I do workout every day.")
             }
             
-            PView {
+            DocTextView {
                 Text("I DO NOT FORCE MYSELF")
                     .redSemiBold() +
                 Text(" completing checklists, setting timer, etc.") +
@@ -310,7 +310,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("Let's see the ") +
                 Text("Workout's")
                     .greenSemiBold() +
@@ -321,7 +321,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Small Tasks")
             
-            PView {
+            DocTextView {
                 Text("We all have plenty of non-urgent tasks that we constantly postpone.") +
                 Text(" It could be personal matters, housework, etc.") +
                 Text(" Every day, ") +
@@ -330,7 +330,7 @@ private struct DocFullScreenInner: View {
                 Text(" to spend 30 minutes for that.")
             }
             
-            PView {
+            DocTextView {
                 Text("I just tap ") +
                 Text("Small Tasks")
                     .greenSemiBold() +
@@ -340,7 +340,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_small_tasks_progress")
             
-            PView {
+            DocTextView {
                 Text("Settings:")
             }
             
@@ -348,7 +348,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("timeto.me")
             
-            PView {
+            DocTextView {
                 Text("As a ") +
                 Text("timeto.me")
                     .greenSemiBold() +
@@ -356,7 +356,7 @@ private struct DocFullScreenInner: View {
                 Text(" Here's how I manage that.")
             }
             
-            PView {
+            DocTextView {
                 Text("Tapping the ") +
                 Text("timeto.me,")
                     .greenSemiBold() +
@@ -365,7 +365,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_timetome_start")
             
-            PView {
+            DocTextView {
                 Text("We see") +
                 Text(" TIMER, CHECKLIST,")
                     .greenSemiBold() +
@@ -374,7 +374,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("I will talk about ") +
                 Text("TASKS")
                     .greenSemiBold() +
@@ -387,7 +387,7 @@ private struct DocFullScreenInner: View {
                 Text(" for now.")
             }
             
-            PView {
+            DocTextView {
                 Text("CHECKLIST.")
                     .greenSemiBold() +
                 Text(" Every day, I start by answering user questions.") +
@@ -397,7 +397,7 @@ private struct DocFullScreenInner: View {
                 Text(" And only then start working.")
             }
             
-            PView {
+            DocTextView {
                 Text("It may seem ") +
                 Text("ILLOGICAL")
                     .redSemiBold() +
@@ -410,16 +410,16 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("It works because, I don't know how much work I'll be able to get done today,") +
                 Text(" and it's really frustrating that one of the activities will always remain uncompleted.")
             }
             
-            PView {
+            DocTextView {
                 Text("I don't forget the essential tasks thanks the checklist, then I work whatever hours I can.")
             }
             
-            PView {
+            DocTextView {
                 Text("This way, I can constantly follow my long-term plans as a ") +
                 Text("timeto.me")
                     .greenSemiBold() +
@@ -429,7 +429,7 @@ private struct DocFullScreenInner: View {
                 Text(" overwhelming by \"Task Management\" rituals.")
             }
             
-            PView {
+            DocTextView {
                 Text("TIMER.")
                     .greenSemiBold() +
                 Text(" I use a ") +
@@ -438,13 +438,13 @@ private struct DocFullScreenInner: View {
                 Text(" technique. I set the timer for 45 minutes, then take a break, and set the timer again.")
             }
             
-            PView {
+            DocTextView {
                 Text("After the timer ends, it turns red and display the overdue time:")
             }
             
             DocScreenshotView("doc_timetome_overdue")
             
-            PView {
+            DocTextView {
                 Text("It ") +
                 Text("DOES NOT")
                     .redSemiBold() +
@@ -457,7 +457,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("You can tap the timer to start a ") +
                 Text("BREAK")
                     .greenSemiBold() +
@@ -466,7 +466,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_timetome_break")
             
-            PView {
+            DocTextView {
                 Text("But ") +
                 Text("HONESTLY,")
                     .greenSemiBold() +
@@ -476,7 +476,7 @@ private struct DocFullScreenInner: View {
                 Text(" again to start a new 45 min timer.")
             }
             
-            PView {
+            DocTextView {
                 Text("Settings:")
             }
             
@@ -484,7 +484,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Option1")
             
-            PView {
+            DocTextView {
                 Text("[option1.io](https://option1.io)")
                     .underline()
                     .blueSemiBold() +
@@ -492,7 +492,7 @@ private struct DocFullScreenInner: View {
                 Text(" Here, I'm building a pragmatic window manager for macOS.")
             }
             
-            PView {
+            DocTextView {
                 Text("Settings are the same as for ") +
                 Text("timeto.me.")
                     .greenSemiBold()
@@ -500,20 +500,20 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Work")
             
-            PView {
+            DocTextView {
                 Text("Work")
                     .greenSemiBold() +
                 Text(" is a special case.") +
                 Text(" Working as a developer, I have to track my working hours, there are a set of features for that.")
             }
             
-            PView {
+            DocTextView {
                 Text("Let's see the settings:")
             }
             
             DocScreenshotView("doc_work_form")
             
-            PView {
+            DocTextView {
                 Text("Total Stopwatch")
                     .greenSemiBold() +
                 Text(" makes the timer display ") +
@@ -524,7 +524,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("In other words, it's a regular stopwatch ") +
                 Text("(COUNT UP),")
                     .greenSemiBold() +
@@ -537,27 +537,27 @@ private struct DocFullScreenInner: View {
                 Text(" it continues for the activity.")
             }
             
-            PView {
+            DocTextView {
                 Text("This way, I can always see how much time I've spent on work today.")
             }
             
-            PView {
+            DocTextView {
                 Text("Another feature is adding notes to the current task:")
             }
             
             DocScreenshotView("doc_work_note")
             
-            PView {
+            DocTextView {
                 Text("Tap the edit icon to make a note about the task you're working on.")
             }
             
-            PView {
+            DocTextView {
                 Text("Then, in the history, you can see how much time you spent on each task:")
             }
             
             DocScreenshotView("doc_work_history")
             
-            PView {
+            DocTextView {
                 Text("If you're a ") +
                 Text("NIGHT OWL")
                     .greenSemiBold() +
@@ -573,20 +573,20 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Reading")
             
-            PView {
+            DocTextView {
                 Text("I don't know how it works, but I see that constant reading ") +
                 Text("MAKES PEOPLE BETTER.")
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("Some people set a goal to read for a hour a day. It ") +
                 Text("DOES NOT")
                     .redSemiBold() +
                 Text(" work for me.")
             }
             
-            PView {
+            DocTextView {
                 Text("I like to read a fixed number of chapters per day. In the book I'm reading now, I read ") +
                 Text("FIVE")
                     .greenSemiBold() +
@@ -595,20 +595,20 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_reading_progress")
             
-            PView {
+            DocTextView {
                 Text("Technically, it works like a counter. In practice, I tap ") +
                 Text("Reading")
                     .greenSemiBold() +
                 Text(" and start reading. Then I count how many chapters I've read.")
             }
             
-            PView {
+            DocTextView {
                 Text("Settings:")
             }
             
             DocScreenshotView("doc_reading_form")
             
-            PView {
+            DocTextView {
                 Text("Timer ") +
                 Text("DOES NOT")
                     .redSemiBold() +
@@ -617,7 +617,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Music")
             
-            PView {
+            DocTextView {
                 Text("Music")
                     .greenSemiBold() +
                 Text(" is my hobby. I try to play the piano twice a day.")
@@ -625,7 +625,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_music_progress")
             
-            PView {
+            DocTextView {
                 Text("Settings are very similar to ") +
                 Text("Reading:")
                     .greenSemiBold()
@@ -633,7 +633,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_music_form")
             
-            PView {
+            DocTextView {
                 Text("Timer ") +
                 Text("DOES NOT")
                     .redSemiBold() +
@@ -642,14 +642,14 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Free Time")
             
-            PView {
+            DocTextView {
                 Text("I use ") +
                 Text("Free Time")
                     .greenSemiBold() +
                 Text(" for activities I don't need to track, like eating, walking, meeting, etc.")
             }
             
-            PView {
+            DocTextView {
                 Text("I would like to highlight ") +
                 Text("THREE")
                     .greenSemiBold() +
@@ -658,20 +658,20 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_free_time_start")
             
-            PView {
+            DocTextView {
                 Text("1. ALWAYS COMPLETED.")
                     .greenSemiBold() +
                 Text(" No sense in setting goals.")
             }
             
-            PView {
+            DocTextView {
                 Text("2. STOPWATCH (COUNT UP FROM 00:00).")
                     .greenSemiBold() +
                 Text(" Helps me control the time I spend on different tasks.") +
                 Text(" Sometimes it's useful to notice that I spend too much time on something.")
             }
             
-            PView {
+            DocTextView {
                 Text("3. NESTED CHECKLISTS.")
                     .greenSemiBold() +
                 Text(" The ") +
@@ -684,7 +684,7 @@ private struct DocFullScreenInner: View {
                 Text(" item contains a nested checklist with a list of goods I have to buy.")
             }
             
-            PView {
+            DocTextView {
                 Text("Settings:")
             }
             
@@ -692,7 +692,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Sleep")
             
-            PView {
+            DocTextView {
                 Text("Sleep")
                     .greenSemiBold() +
                 Text(" is another special case:")
@@ -700,32 +700,32 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_sleep_start")
             
-            PView {
+            DocTextView {
                 Text("1. ALWAYS COMPLETED.")
                     .greenSemiBold() +
                 Text(" Since during the day I try to mark all activities as completed, it’s really frustrating that one of them will always remain uncompleted.")
             }
             
-            PView {
+            DocTextView {
                 Text("That is why, despite the checklist, it's better when ") +
                 Text("Sleep")
                     .greenSemiBold() +
                 Text(" is always completed.")
             }
             
-            PView {
+            DocTextView {
                 Text("2. STOPWATCH (COUNT UP FROM 00:00).")
                     .greenSemiBold() +
                 Text(" Some people prefer to set a timer for sleep, for example, for 7 hours.") +
                 Text(" That doesn't work for me.")
             }
             
-            PView {
+            DocTextView {
                 Text("I sleep as much as I feel I need to today.") +
                 Text(" I prefer to use a stopwatch to check in the morning how long I slept.")
             }
             
-            PView {
+            DocTextView {
                 Text("Settings:")
             }
             
@@ -733,14 +733,14 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Conclusion")
             
-            PView {
+            DocTextView {
                 Text("That is all the activities I use.") +
                 Text(" By default, the app comes with almost the same activities and settings.") +
                 Text(" You can use this setup.")
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("I want to give you ") +
                 Text("THREE TIPS")
                     .greenSemiBold() +
@@ -756,48 +756,48 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Procrastination")
             
-            PView {
+            DocTextView {
                 Text("All of us have been there - when it's crystal clear what we should do, but we just don't do it.")
             }
             
-            PView {
+            DocTextView {
                 Text("I solve it simply: I open the app, see uncompleted activity, and tap on it without thinking.")
             }
             
-            PView {
+            DocTextView {
                 Text("DO NOT THINK!")
                     .redSemiBold() +
                 Text(" JUST TAP THE ACTIVITY IMMEDIATELY!")
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("ONCE AGAIN:")
                     .blueSemiBold() +
                 Text(" OPEN THE APP AND TAP ON UNCOMPLETED ACTIVITY WITHOUT THINKING!")
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("The most difficult is to get started.") +
                 Text(" Tapping the activity feels like you've made the first step.") +
                 Text(" If you start thinking, you will continue procrastinating.")
             }
             
-            PView {
+            DocTextView {
                 Text("It always works for me. For example, I open the app, see an uncompleted ") +
                 Text("Piano,")
                     .greenSemiBold() +
                 Text(" tap it immediately, make some tea, and start practicing.")
             }
             
-            PView {
+            DocTextView {
                 Text("I hope you get the idea. Just tap ") +
                 Text("WITHOUT THINKING.")
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("IMPORTANT:")
                     .blueSemiBold() +
                 Text(" You should trust your activities. Only important things should be here. Otherwise, you will be overwhelmed and fail.")
@@ -805,14 +805,14 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Priorities")
             
-            PView {
+            DocTextView {
                 Text("We usually start the day with the most urgent tasks and ") +
                 Text("SACRIFICE")
                     .redSemiBold() +
                 Text(" long-term goals, because long-term goals are not usually urgent.")
             }
             
-            PView {
+            DocTextView {
                 Text("NO MATTER")
                     .greenSemiBold() +
                 Text(" what happens, I try to start my day focusing only on what really ") +
@@ -820,15 +820,15 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("My perfect day: after the morning routine, I read, then practice the piano, then work on my personal projects, and only then I get to work.")
             }
             
-            PView {
+            DocTextView {
                 Text("Only this way I'm able to keep developing this app for years.")
             }
             
-            PView {
+            DocTextView {
                 Text("It's very difficult, but you have to remember what is really ") +
                 Text("IMPORTANT TO YOU.")
                     .greenSemiBold()
@@ -836,7 +836,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Flexibility")
             
-            PView {
+            DocTextView {
                 Text("Unexpected things happen every day. We have to accept this fact.") +
                 Text(" It's ") +
                 Text("ABSOLUTELY OKAY")
@@ -844,7 +844,7 @@ private struct DocFullScreenInner: View {
                 Text(" if we can't do some activity today.")
             }
             
-            PView {
+            DocTextView {
                 Text("For example, I have a meeting today, so I don't have time to ") +
                 Text("Workout.")
                     .greenSemiBold() +
@@ -854,7 +854,7 @@ private struct DocFullScreenInner: View {
                 Text(" and move to other activities.")
             }
             
-            PView {
+            DocTextView {
                 Text("It may seem strange that I mark ") +
                 Text("Workout")
                     .greenSemiBold() +
@@ -864,7 +864,7 @@ private struct DocFullScreenInner: View {
                 Text(" done it, but I just don't want to get distracted by uncompleted activity.")
             }
             
-            PView {
+            DocTextView {
                 Text("NOTE: ")
                     .blueSemiBold() +
                 Text("I have the same activities for every day, even if ") +
@@ -884,7 +884,7 @@ private struct DocFullScreenInner: View {
                 Text(" as complete and focus on the remaining activities.")
             }
             
-            PView {
+            DocTextView {
                 Text("KEEP IN MIND:")
                     .blueSemiBold() +
                 Text(" the most important is ") +
@@ -897,18 +897,18 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("DO NOT RUSH")
             
-            PView {
+            DocTextView {
                 Text("I believe we do more when we don't rush.")
             }
             
-            PView {
+            DocTextView {
                 Text("In the ") +
                 Text("Procrastination")
                     .greenSemiBold() +
                 Text(" section, I suggest to start an activity without thinking, it's right, but it doesn't mean you have to immediately jump into action.")
             }
             
-            PView {
+            DocTextView {
                 Text("For example, I open the app, see an uncompleted ") +
                 Text("Reading,")
                     .greenSemiBold() +
@@ -916,7 +916,7 @@ private struct DocFullScreenInner: View {
                 Text(" Then I go to the park with a book and start reading there.")
             }
             
-            PView {
+            DocTextView {
                 Text("Stay calm and start slowly.")
                     .greenSemiBold()
             }
@@ -926,7 +926,7 @@ private struct DocFullScreenInner: View {
                 .frame(height: 1)
                 .background(.separator)
             
-            PView {
+            DocTextView {
                 Text("That's all for ") +
                 Text("Activities.")
                     .greenSemiBold() +
@@ -935,11 +935,11 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Timer")
             
-            PView {
+            DocTextView {
                 Text("You may notice that every screenshot has a timer.")
             }
             
-            PView {
+            DocTextView {
                 Text("Timer is running ") +
                 Text("ALL THE TIME.")
                     .greenSemiBold() +
@@ -949,7 +949,7 @@ private struct DocFullScreenInner: View {
                 Text(" To stop the current activity, you have to start the next one.")
             }
             
-            PView {
+            DocTextView {
                 Text("This way I always remember what I have to do. Also, it provides 24/7 data on how long everything takes:")
             }
             
@@ -957,7 +957,7 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Tasks")
             
-            PView {
+            DocTextView {
                 Text("TASKS")
                     .greenSemiBold() +
                 Text(" is a big part of the app.") +
@@ -966,7 +966,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_tasks_field")
             
-            PView {
+            DocTextView {
                 Text("You can select an activity for this task.") +
                 Text(" But ") +
                 Text("HONESTLY,")
@@ -978,7 +978,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_tasks_form")
             
-            PView {
+            DocTextView {
                 Text("Nice!")
                     .greenSemiBold() +
                 Text(" Now you will not forget to buy fruits:")
@@ -986,13 +986,13 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_tasks_example1")
             
-            PView {
+            DocTextView {
                 Text("You can tap it to start a stopwatch:")
             }
             
             DocScreenshotView("doc_tasks_started")
             
-            PView {
+            DocTextView {
                 Text("But ") +
                 Text("HONESTLY,")
                     .greenSemiBold() +
@@ -1006,13 +1006,13 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_folders_example")
             
-            PView {
+            DocTextView {
                 Text("TODAY:")
                     .greenSemiBold() +
                 Text(" Tasks you need to do today.")
             }
             
-            PView {
+            DocTextView {
                 Text("TOMORROW:")
                     .greenSemiBold() +
                 Text(" Tasks that will be moved to ") +
@@ -1021,14 +1021,14 @@ private struct DocFullScreenInner: View {
                 Text(" folder tomorrow.")
             }
             
-            PView {
+            DocTextView {
                 Text("Let's schedule a call with Ann for tomorrow.") +
                 Text(" Just tap the folder and add the task:")
             }
             
             DocScreenshotView("doc_folders_tomorrow")
             
-            PView {
+            DocTextView {
                 Text("If you want to move it to another folder, like ") +
                 Text("TODAY,")
                     .greenSemiBold() +
@@ -1037,7 +1037,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_folders_swipe")
             
-            PView {
+            DocTextView {
                 Text("CUSTOM FOLDERS:")
                     .greenSemiBold() +
                 Text(" I use a few folders:") +
@@ -1048,13 +1048,13 @@ private struct DocFullScreenInner: View {
                 
             }
             
-            PView {
+            DocTextView {
                 Text("Sometimes I create temporary folders. For example, while I was writing this guide, I created a folder to store the ideas.")
             }
             
             DocHeaderView("Conclusion")
             
-            PView {
+            DocTextView {
                 Text("I want to give you ") +
                 Text("TWO TIPS")
                     .greenSemiBold() +
@@ -1064,7 +1064,7 @@ private struct DocFullScreenInner: View {
                 Text(" that are extremely important to me:")
             }
             
-            PView {
+            DocTextView {
                 Text("NEVER KEEP ANYTHING IN MIND!")
                     .redSemiBold() +
                 Text(" As soon as a task or idea comes to mind, leave it to the list.") +
@@ -1077,7 +1077,7 @@ private struct DocFullScreenInner: View {
                 Text(" in the task list.")
             }
             
-            PView {
+            DocTextView {
                 Text("ADD NEW TASKS ONLY TO THE TOMORROW FOLDER.")
                     .greenSemiBold() +
                 Text(" If I add this to ") +
@@ -1090,31 +1090,31 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_notes_button")
             
-            PView {
+            DocTextView {
                 Text("I use notes to keep interesting quotes from ") +
                 Text("books")
                     .greenSemiBold() +
                 Text(" I've read.")
             }
             
-            PView {
+            DocTextView {
                 Text("You can create as many note folders as you like.")
             }
             
             DocHeaderView("Repeating Tasks")
             
-            PView {
+            DocTextView {
                 Text("There are many repeating tasks or events that we have to remember.") +
                 Text(" Like birthdays, recurring payments, special dates, etc.")
             }
             
-            PView {
+            DocTextView {
                 Text("I have about 30, and have no idea how to keep them all in mind. ") +
                 Text("EVERYTHING IN THE APP.")
                     .greenSemiBold()
             }
             
-            PView {
+            DocTextView {
                 Text("You can create any kind of repeating task:") +
                 Text("\n- Every Day;") +
                 Text("\n- Every N Days;") +
@@ -1123,13 +1123,13 @@ private struct DocFullScreenInner: View {
                 Text("\n- Days of the Year.")
             }
             
-            PView {
+            DocTextView {
                 Text("Let's create a birthday reminder:")
             }
             
             DocScreenshotView("doc_repeating_form_1")
             
-            PView {
+            DocTextView {
                 Text("Now, on ") +
                 Text("MARCH 30,")
                     .greenSemiBold() +
@@ -1139,7 +1139,7 @@ private struct DocFullScreenInner: View {
                 Text(" folder, so you can't miss it.")
             }
             
-            PView {
+            DocTextView {
                 Text("One more example: paying for internet service at the ") +
                 Text("END OF THE MONTH.")
                     .greenSemiBold()
@@ -1147,7 +1147,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_repeating_form_2")
             
-            PView {
+            DocTextView {
                 Text("Also, these tasks will appear on the ") +
                 Text("CALENDAR.")
                     .greenSemiBold()
@@ -1157,7 +1157,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_calendar_button")
             
-            PView {
+            DocTextView {
                 Text("A regular calendar where you can schedule tasks. As I mentioned, repeating tasks are also here.")
             }
             
@@ -1174,11 +1174,11 @@ private struct DocFullScreenInner: View {
             
             DocHeaderView("Let's Go")
             
-            PView {
+            DocTextView {
                 Text("I hope my app will lead you to what matters the most in your life.")
             }
             
-            PView {
+            DocTextView {
                 Text("Please feel free to ask me any questions - ") +
                 // U+00A0 to prevent line break.
                 // mailto:.. is a fallback.
@@ -1201,7 +1201,7 @@ private struct DocFullScreenInner: View {
                     .cornerRadius(30)
                     .frame(width: 60, height: 60)
                 
-                PView {
+                DocTextView {
                     Text("Wish you all the best,\n") +
                     Text("[Ivan](https://github.com/Medvedev91)")
                         .underline()
@@ -1236,20 +1236,6 @@ private struct DocFullScreenInner: View {
                 }
             }
         }
-    }
-}
-
-private struct PView<Content: View>: View {
-    
-    @ViewBuilder private let content: () -> Content
-    
-    init(_ content: @escaping () -> Content) {
-        self.content = content
-    }
-    
-    var body: some View {
-        content()
-            .listRowSeparator(.hidden)
     }
 }
 
