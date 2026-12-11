@@ -166,7 +166,27 @@ struct DocEnView: View {
             }
             
             DocScreenshotView("doc_small_tasks_form")
-
+            
+            DocHeaderView("Reading")
+            
+            DocTextView {
+                Text("My way to read a lot: ") +
+                Text("2 TIMES A DAY,")
+                    .docTextGreenSemiBold() +
+                Text(" I take a book and read ") +
+                Text("AS LONG AS I WANT!")
+                    .docTextGreenSemiBold() +
+                Text(" It might be one sentence, or even an hour.")
+            }
+            
+            DocScreenshotView("doc_reading_progress")
+            
+            DocTextView {
+                Text("Settings:")
+            }
+            
+            DocScreenshotView("doc_reading_form")
+            
             DocHeaderView("Workout")
             
             DocTextView {
@@ -400,50 +420,6 @@ struct DocEnView: View {
                 Text("Settings are the same as for ") +
                 Text("timeto.me.")
                     .docTextGreenSemiBold()
-            }
-            
-            DocHeaderView("Reading")
-            
-            DocTextView {
-                Text("I don't know how it works, but I see that constant reading ") +
-                Text("MAKES PEOPLE BETTER.")
-                    .docTextGreenSemiBold()
-            }
-            
-            DocTextView {
-                Text("Some people set a goal to read for a hour a day. It ") +
-                Text("DOES NOT")
-                    .docTextRedSemiBold() +
-                Text(" work for me.")
-            }
-            
-            DocTextView {
-                Text("I like to read a fixed number of chapters per day. In the book I'm reading now, I read ") +
-                Text("FIVE")
-                    .docTextGreenSemiBold() +
-                Text(" chapters a day.")
-            }
-            
-            DocScreenshotView("doc_reading_progress")
-            
-            DocTextView {
-                Text("Technically, it works like a counter. In practice, I tap ") +
-                Text("Reading")
-                    .docTextGreenSemiBold() +
-                Text(" and start reading. Then I count how many chapters I've read.")
-            }
-            
-            DocTextView {
-                Text("Settings:")
-            }
-            
-            DocScreenshotView("doc_reading_form")
-            
-            DocTextView {
-                Text("Timer ") +
-                Text("DOES NOT")
-                    .docTextRedSemiBold() +
-                Text(" matter.")
             }
             
             DocHeaderView("Music")
