@@ -9,7 +9,6 @@ struct DocFullScreen: View {
     
     init(forceRead: Bool) {
         self.forceRead = forceRead
-        // Language
         self.docLanguage = {
             let languageRaw: String = Locale.preferredLanguages[0]
             if languageRaw.starts(with: "ru-") { return .ru }
