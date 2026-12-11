@@ -259,46 +259,7 @@ struct DocEnView: View {
                 Text(" for activities I don't need to track, like eating, walking, meeting, etc.")
             }
             
-            DocTextView {
-                Text("I would like to highlight ") +
-                Text("THREE")
-                    .docTextGreenSemiBold() +
-                Text(" key points:")
-            }
-            
             DocScreenshotView("doc_free_time_start")
-            
-            DocTextView {
-                Text("1. ALWAYS COMPLETED.")
-                    .docTextGreenSemiBold() +
-                Text(" No sense in setting goals.")
-            }
-            
-            DocTextView {
-                Text("2. STOPWATCH (COUNT UP FROM 00:00).")
-                    .docTextGreenSemiBold() +
-                Text(" Helps me control the time I spend on different tasks.") +
-                Text(" Sometimes it's useful to notice that I spend too much time on something.")
-            }
-            
-            DocTextView {
-                Text("3. NESTED CHECKLISTS.")
-                    .docTextGreenSemiBold() +
-                Text(" The ") +
-                Text("Free Time")
-                    .docTextGreenSemiBold() +
-                Text(" checklist contains all sorts of things.") +
-                Text(" For example, the ") +
-                Text("Shopping")
-                    .docTextGreenSemiBold() +
-                Text(" item contains a nested checklist with a list of goods I have to buy.")
-            }
-            
-            DocTextView {
-                Text("Settings:")
-            }
-            
-            DocScreenshotView("doc_free_time_form")
             
             DocHeaderView("Conclusion")
             
