@@ -145,6 +145,28 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_work_form")
             
+            DocHeaderView("Small Tasks")
+            
+            DocTextView {
+                Text("Every day, I spend 30 minutes on small tasks. Like personal matters, housework, etc.")
+            }
+            
+            DocTextView {
+                Text("I just tap ") +
+                Text("Small Tasks")
+                    .docTextGreenSemiBold() +
+                Text(" and do these tasks.") +
+                Text(" After 30 minutes, the activity will be complete.")
+            }
+            
+            DocScreenshotView("doc_small_tasks_progress")
+            
+            DocTextView {
+                Text("Settings:")
+            }
+            
+            DocScreenshotView("doc_small_tasks_form")
+
             DocHeaderView("Workout")
             
             DocTextView {
@@ -227,33 +249,6 @@ struct DocEnView: View {
             }
             
             DocScreenshotView("doc_workout_form")
-            
-            DocHeaderView("Small Tasks")
-            
-            DocTextView {
-                Text("We all have plenty of non-urgent tasks that we constantly postpone.") +
-                Text(" It could be personal matters, housework, etc.") +
-                Text(" Every day, ") +
-                Text("I FORCE MYSELF")
-                    .docTextGreenSemiBold() +
-                Text(" to spend 30 minutes for that.")
-            }
-            
-            DocTextView {
-                Text("I just tap ") +
-                Text("Small Tasks")
-                    .docTextGreenSemiBold() +
-                Text(" and do these tasks.") +
-                Text(" After 30 minutes, the activity will be marked as complete.")
-            }
-            
-            DocScreenshotView("doc_small_tasks_progress")
-            
-            DocTextView {
-                Text("Settings:")
-            }
-            
-            DocScreenshotView("doc_small_tasks_form")
             
             DocHeaderView("timeto.me")
             
