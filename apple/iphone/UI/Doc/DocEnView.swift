@@ -143,7 +143,9 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_work_completed")
             
-            DocScreenshotView("doc_work_form")
+            DocCollapseView("Settings") {
+                DocScreenshotView("doc_work_form")
+            }
             
             DocHeaderView("Small Tasks")
             
