@@ -286,16 +286,56 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_timer_summary")
             
+            DocHeaderView("Conclusion")
+            
+            DocTextView {
+                Text("During the day, you have to complete all activities so they look like this:")
+            }
+            
+            DocScreenshotView("doc_activities_evening")
+            
+            DocTextView {
+                Text("The app comes with the same activities and settings.") +
+                Text(" You can use this setup.")
+                    .docTextGreenSemiBold()
+            }
+            
+            DocTextView {
+                Text("My advice:")
+                    .docTextBlueSemiBold()
+            }
+            
+            DocTextView {
+                Text("1. Self-improvement is an endless series of disappointments. ") +
+                Text("Please accept this.")
+                    .docTextGreenSemiBold()
+            }
+            
+            DocTextView {
+                Text("2. Unexpected things happen every day. ") +
+                Text("IT'S OKAY")
+                    .docTextGreenSemiBold() +
+                Text(" if you can't do some activity today.") +
+                Text(" For example, if I can't do my workout today, I mark it ") +
+                Text("AS COMPLETED")
+                    .docTextGreenSemiBold() +
+                Text(" and move on.")
+            }
+            
+            DocTextView {
+                Text("3. Create activities only for what is ") +
+                Text("important to you:")
+                    .docTextGreenSemiBold() +
+                Text(" sport, reading, music, etc. ") +
+                Text("DO NOT")
+                    .docTextRedSemiBold() +
+                Text(" create activities for commute, eating, etc.")
+            }
+            
             Divider()
                 .fillMaxWidth()
                 .frame(height: 1)
                 .background(.separator)
-            
-            DocHeaderView("Let's Go")
-            
-            DocTextView {
-                Text("I hope my app will lead you to what matters the most in your life.")
-            }
             
             DocTextView {
                 Text("Please feel free to ask me any questions - ") +
