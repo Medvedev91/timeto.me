@@ -158,13 +158,13 @@ private struct DocFullScreenInner: View {
                 Text(" look in the morning, right after I wake up:")
             }
             
-            ScreenshotView("doc_activities_morning", width: .infinity)
+            DocScreenshotView("doc_activities_morning", width: .infinity)
             
             PView {
                 Text("During the day, I have to turn it into this:")
             }
             
-            ScreenshotView("doc_activities_evening", width: .infinity)
+            DocScreenshotView("doc_activities_evening", width: .infinity)
             
             PView {
                 Text("I ") +
@@ -195,7 +195,7 @@ private struct DocFullScreenInner: View {
                 Text(" activity. This is what I see:")
             }
             
-            ScreenshotView("doc_morning_start")
+            DocScreenshotView("doc_morning_start")
             
             PView {
                 Text("Two important things: ")  +
@@ -225,7 +225,7 @@ private struct DocFullScreenInner: View {
                 Text(" will be marked as complete:")
             }
             
-            ScreenshotView("doc_morning_completed")
+            DocScreenshotView("doc_morning_completed")
             
             PView {
                 Text("To make ") +
@@ -234,7 +234,7 @@ private struct DocFullScreenInner: View {
                 Text(" works this way, you have to set up two options:")
             }
             
-            ScreenshotView("doc_morning_form")
+            DocScreenshotView("doc_morning_form")
             
             HeaderView("Workout")
             
@@ -250,7 +250,7 @@ private struct DocFullScreenInner: View {
                 Text(" I see this:")
             }
             
-            ScreenshotView("doc_workout_start")
+            DocScreenshotView("doc_workout_start")
             
             PView {
                 Text("Two differences:") +
@@ -317,7 +317,7 @@ private struct DocFullScreenInner: View {
                 Text(" settings:")
             }
             
-            ScreenshotView("doc_workout_form")
+            DocScreenshotView("doc_workout_form")
             
             HeaderView("Small Tasks")
             
@@ -338,13 +338,13 @@ private struct DocFullScreenInner: View {
                 Text(" After 30 minutes, the activity will be marked as complete.")
             }
             
-            ScreenshotView("doc_small_tasks_progress")
+            DocScreenshotView("doc_small_tasks_progress")
             
             PView {
                 Text("Settings:")
             }
             
-            ScreenshotView("doc_small_tasks_form")
+            DocScreenshotView("doc_small_tasks_form")
             
             HeaderView("timeto.me")
             
@@ -363,7 +363,7 @@ private struct DocFullScreenInner: View {
                 Text(" I see this:")
             }
             
-            ScreenshotView("doc_timetome_start")
+            DocScreenshotView("doc_timetome_start")
             
             PView {
                 Text("We see") +
@@ -442,7 +442,7 @@ private struct DocFullScreenInner: View {
                 Text("After the timer ends, it turns red and display the overdue time:")
             }
             
-            ScreenshotView("doc_timetome_overdue")
+            DocScreenshotView("doc_timetome_overdue")
             
             PView {
                 Text("It ") +
@@ -464,7 +464,7 @@ private struct DocFullScreenInner: View {
                 Text(" timer:")
             }
             
-            ScreenshotView("doc_timetome_break")
+            DocScreenshotView("doc_timetome_break")
             
             PView {
                 Text("But ") +
@@ -480,7 +480,7 @@ private struct DocFullScreenInner: View {
                 Text("Settings:")
             }
             
-            ScreenshotView("doc_timetome_form")
+            DocScreenshotView("doc_timetome_form")
             
             HeaderView("Option1")
             
@@ -511,7 +511,7 @@ private struct DocFullScreenInner: View {
                 Text("Let's see the settings:")
             }
             
-            ScreenshotView("doc_work_form")
+            DocScreenshotView("doc_work_form")
             
             PView {
                 Text("Total Stopwatch")
@@ -545,7 +545,7 @@ private struct DocFullScreenInner: View {
                 Text("Another feature is adding notes to the current task:")
             }
             
-            ScreenshotView("doc_work_note")
+            DocScreenshotView("doc_work_note")
             
             PView {
                 Text("Tap the edit icon to make a note about the task you're working on.")
@@ -555,7 +555,7 @@ private struct DocFullScreenInner: View {
                 Text("Then, in the history, you can see how much time you spent on each task:")
             }
             
-            ScreenshotView("doc_work_history")
+            DocScreenshotView("doc_work_history")
             
             PView {
                 Text("If you're a ") +
@@ -593,7 +593,7 @@ private struct DocFullScreenInner: View {
                 Text(" chapters a day.")
             }
             
-            ScreenshotView("doc_reading_progress")
+            DocScreenshotView("doc_reading_progress")
             
             PView {
                 Text("Technically, it works like a counter. In practice, I tap ") +
@@ -606,7 +606,7 @@ private struct DocFullScreenInner: View {
                 Text("Settings:")
             }
             
-            ScreenshotView("doc_reading_form")
+            DocScreenshotView("doc_reading_form")
             
             PView {
                 Text("Timer ") +
@@ -623,7 +623,7 @@ private struct DocFullScreenInner: View {
                 Text(" is my hobby. I try to play the piano twice a day.")
             }
             
-            ScreenshotView("doc_music_progress")
+            DocScreenshotView("doc_music_progress")
             
             PView {
                 Text("Settings are very similar to ") +
@@ -631,7 +631,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            ScreenshotView("doc_music_form")
+            DocScreenshotView("doc_music_form")
             
             PView {
                 Text("Timer ") +
@@ -656,7 +656,7 @@ private struct DocFullScreenInner: View {
                 Text(" key points:")
             }
             
-            ScreenshotView("doc_free_time_start")
+            DocScreenshotView("doc_free_time_start")
             
             PView {
                 Text("1. ALWAYS COMPLETED.")
@@ -688,7 +688,7 @@ private struct DocFullScreenInner: View {
                 Text("Settings:")
             }
             
-            ScreenshotView("doc_free_time_form")
+            DocScreenshotView("doc_free_time_form")
             
             HeaderView("Sleep")
             
@@ -698,7 +698,7 @@ private struct DocFullScreenInner: View {
                 Text(" is another special case:")
             }
             
-            ScreenshotView("doc_sleep_start")
+            DocScreenshotView("doc_sleep_start")
             
             PView {
                 Text("1. ALWAYS COMPLETED.")
@@ -729,7 +729,7 @@ private struct DocFullScreenInner: View {
                 Text("Settings:")
             }
             
-            ScreenshotView("doc_sleep_form")
+            DocScreenshotView("doc_sleep_form")
             
             HeaderView("Conclusion")
             
@@ -953,7 +953,7 @@ private struct DocFullScreenInner: View {
                 Text("This way I always remember what I have to do. Also, it provides 24/7 data on how long everything takes:")
             }
             
-            ScreenshotView("doc_timer_summary")
+            DocScreenshotView("doc_timer_summary")
             
             HeaderView("Tasks")
             
@@ -964,7 +964,7 @@ private struct DocFullScreenInner: View {
                 Text(" Let's create a task:")
             }
             
-            ScreenshotView("doc_tasks_field")
+            DocScreenshotView("doc_tasks_field")
             
             PView {
                 Text("You can select an activity for this task.") +
@@ -976,7 +976,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            ScreenshotView("doc_tasks_form")
+            DocScreenshotView("doc_tasks_form")
             
             PView {
                 Text("Nice!")
@@ -984,13 +984,13 @@ private struct DocFullScreenInner: View {
                 Text(" Now you will not forget to buy fruits:")
             }
             
-            ScreenshotView("doc_tasks_example1")
+            DocScreenshotView("doc_tasks_example1")
             
             PView {
                 Text("You can tap it to start a stopwatch:")
             }
             
-            ScreenshotView("doc_tasks_started")
+            DocScreenshotView("doc_tasks_started")
             
             PView {
                 Text("But ") +
@@ -1000,11 +1000,11 @@ private struct DocFullScreenInner: View {
                 Text(" I prefer to complete the task first, then just delete it by swiping left:")
             }
             
-            ScreenshotView("doc_tasks_delete")
+            DocScreenshotView("doc_tasks_delete")
             
             HeaderView("Task Folders")
             
-            ScreenshotView("doc_folders_example")
+            DocScreenshotView("doc_folders_example")
             
             PView {
                 Text("TODAY:")
@@ -1026,7 +1026,7 @@ private struct DocFullScreenInner: View {
                 Text(" Just tap the folder and add the task:")
             }
             
-            ScreenshotView("doc_folders_tomorrow")
+            DocScreenshotView("doc_folders_tomorrow")
             
             PView {
                 Text("If you want to move it to another folder, like ") +
@@ -1035,7 +1035,7 @@ private struct DocFullScreenInner: View {
                 Text(" swipe right and tap the folder you need:")
             }
             
-            ScreenshotView("doc_folders_swipe")
+            DocScreenshotView("doc_folders_swipe")
             
             PView {
                 Text("CUSTOM FOLDERS:")
@@ -1088,7 +1088,7 @@ private struct DocFullScreenInner: View {
             
             HeaderView("Notes")
             
-            ScreenshotView("doc_notes_button")
+            DocScreenshotView("doc_notes_button")
             
             PView {
                 Text("I use notes to keep interesting quotes from ") +
@@ -1127,7 +1127,7 @@ private struct DocFullScreenInner: View {
                 Text("Let's create a birthday reminder:")
             }
             
-            ScreenshotView("doc_repeating_form_1")
+            DocScreenshotView("doc_repeating_form_1")
             
             PView {
                 Text("Now, on ") +
@@ -1145,7 +1145,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            ScreenshotView("doc_repeating_form_2")
+            DocScreenshotView("doc_repeating_form_2")
             
             PView {
                 Text("Also, these tasks will appear on the ") +
@@ -1155,17 +1155,17 @@ private struct DocFullScreenInner: View {
             
             HeaderView("Calendar")
             
-            ScreenshotView("doc_calendar_button")
+            DocScreenshotView("doc_calendar_button")
             
             PView {
                 Text("A regular calendar where you can schedule tasks. As I mentioned, repeating tasks are also here.")
             }
             
-            ScreenshotView("doc_calendar_screen")
+            DocScreenshotView("doc_calendar_screen")
             
             HeaderView("Widgets")
             
-            ScreenshotView("doc_widget_ios")
+            DocScreenshotView("doc_widget_ios")
             
             Divider()
                 .fillMaxWidth()
@@ -1266,32 +1266,6 @@ private struct HeaderView: View {
             .font(.system(size: 30, weight: .bold))
             .listRowSeparator(.hidden)
             .padding(.top, 32)
-    }
-}
-
-private struct ScreenshotView: View {
-    
-    private let name: String
-    private let width: CGFloat
-    
-    init(
-        _ name: String,
-        width: CGFloat = 240.0,
-    ) {
-        self.name = name
-        self.width = width
-    }
-    
-    var body: some View {
-        Image(name)
-            .resizable()
-            .aspectRatio(contentMode: .fit)
-            .cornerRadius(16)
-            .frame(width: width)
-            .shadow(color: .primary, radius: onePx)
-            .padding(.vertical, 4) // Paddings for shadow radius
-            .listRowSeparator(.hidden)
-            .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
     }
 }
 
