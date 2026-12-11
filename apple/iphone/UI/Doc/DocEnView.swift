@@ -163,11 +163,9 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_small_tasks_progress")
             
-            DocTextView {
-                Text("Settings:")
+            DocCollapseView("Settings") {
+                DocScreenshotView("doc_small_tasks_form")
             }
-            
-            DocScreenshotView("doc_small_tasks_form")
             
             DocHeaderView("Reading")
             
@@ -183,11 +181,9 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_reading_progress")
             
-            DocTextView {
-                Text("Settings:")
+            DocCollapseView("Settings") {
+                DocScreenshotView("doc_reading_form")
             }
-            
-            DocScreenshotView("doc_reading_form")
             
             DocHeaderView("Workout")
             
@@ -216,11 +212,9 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_workout_start")
             
-            DocTextView {
-                Text("Settings:")
+            DocCollapseView("Settings") {
+                DocScreenshotView("doc_workout_form")
             }
-            
-            DocScreenshotView("doc_workout_form")
             
             DocHeaderView("Sleep")
             
@@ -246,11 +240,9 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_sleep_start")
             
-            DocTextView {
-                Text("Settings:")
+            DocCollapseView("Settings") {
+                DocScreenshotView("doc_sleep_form")
             }
-            
-            DocScreenshotView("doc_sleep_form")
             
             DocHeaderView("Free Time")
             
