@@ -220,6 +220,36 @@ struct DocEnView: View {
             
             DocScreenshotView("doc_workout_form")
             
+            DocHeaderView("Sleep")
+            
+            DocTextView {
+                Text("I'm curious to know how much time ") +
+                Text("I actually")
+                    .docTextGreenSemiBold() +
+                Text(" spend sleeping.")
+            }
+            
+            DocTextView {
+                Text("Before I go to bed, I press ") +
+                Text("Sleep.")
+                    .docTextGreenSemiBold() +
+                Text(" In the morning, I see how much time I spent.")
+            }
+            
+            DocTextView {
+                Text("During the day I try to complete all activities, it’s frustrating if one of them always remains uncompleted. So ") +
+                Text("Sleep always completed.")
+                    .docTextGreenSemiBold()
+            }
+            
+            DocScreenshotView("doc_sleep_start")
+            
+            DocTextView {
+                Text("Settings:")
+            }
+            
+            DocScreenshotView("doc_sleep_form")
+            
             DocHeaderView("Free Time")
             
             DocTextView {
@@ -269,47 +299,6 @@ struct DocEnView: View {
             }
             
             DocScreenshotView("doc_free_time_form")
-            
-            DocHeaderView("Sleep")
-            
-            DocTextView {
-                Text("Sleep")
-                    .docTextGreenSemiBold() +
-                Text(" is another special case:")
-            }
-            
-            DocScreenshotView("doc_sleep_start")
-            
-            DocTextView {
-                Text("1. ALWAYS COMPLETED.")
-                    .docTextGreenSemiBold() +
-                Text(" Since during the day I try to mark all activities as completed, it’s really frustrating that one of them will always remain uncompleted.")
-            }
-            
-            DocTextView {
-                Text("That is why, despite the checklist, it's better when ") +
-                Text("Sleep")
-                    .docTextGreenSemiBold() +
-                Text(" is always completed.")
-            }
-            
-            DocTextView {
-                Text("2. STOPWATCH (COUNT UP FROM 00:00).")
-                    .docTextGreenSemiBold() +
-                Text(" Some people prefer to set a timer for sleep, for example, for 7 hours.") +
-                Text(" That doesn't work for me.")
-            }
-            
-            DocTextView {
-                Text("I sleep as much as I feel I need to today.") +
-                Text(" I prefer to use a stopwatch to check in the morning how long I slept.")
-            }
-            
-            DocTextView {
-                Text("Settings:")
-            }
-            
-            DocScreenshotView("doc_sleep_form")
             
             DocHeaderView("Conclusion")
             
