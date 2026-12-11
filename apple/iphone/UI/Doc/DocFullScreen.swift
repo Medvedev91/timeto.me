@@ -53,7 +53,7 @@ private struct DocFullScreenInner: View {
         ZStack {
             switch docLanguage {
             case .ru:
-                DocEnView(
+                DocRuView(
                     vm: vm,
                     state: state,
                 )
