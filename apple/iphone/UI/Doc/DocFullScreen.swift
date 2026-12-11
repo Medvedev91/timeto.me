@@ -143,7 +143,7 @@ private struct DocFullScreenInner: View {
                 Text(" goals.")
             }
             
-            HeaderView("Activities")
+            DocHeaderView("Activities")
             
             PView {
                 Text("The first thing you have to do is ") +
@@ -186,7 +186,7 @@ private struct DocFullScreenInner: View {
                 Text(" value. Now I'll show how I use each activity.")
             }
             
-            HeaderView("Morning")
+            DocHeaderView("Morning")
             
             PView {
                 Text("Right after waking up, I tap the ") +
@@ -236,7 +236,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_morning_form")
             
-            HeaderView("Workout")
+            DocHeaderView("Workout")
             
             PView {
                 Text("Workout")
@@ -319,7 +319,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_workout_form")
             
-            HeaderView("Small Tasks")
+            DocHeaderView("Small Tasks")
             
             PView {
                 Text("We all have plenty of non-urgent tasks that we constantly postpone.") +
@@ -346,7 +346,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_small_tasks_form")
             
-            HeaderView("timeto.me")
+            DocHeaderView("timeto.me")
             
             PView {
                 Text("As a ") +
@@ -482,7 +482,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_timetome_form")
             
-            HeaderView("Option1")
+            DocHeaderView("Option1")
             
             PView {
                 Text("[option1.io](https://option1.io)")
@@ -498,7 +498,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            HeaderView("Work")
+            DocHeaderView("Work")
             
             PView {
                 Text("Work")
@@ -571,7 +571,7 @@ private struct DocFullScreenInner: View {
                 Text(" I suggest set it for 2 hours before you wake up to refresh activities while you sleep.")
             }
             
-            HeaderView("Reading")
+            DocHeaderView("Reading")
             
             PView {
                 Text("I don't know how it works, but I see that constant reading ") +
@@ -615,7 +615,7 @@ private struct DocFullScreenInner: View {
                 Text(" matter.")
             }
             
-            HeaderView("Music")
+            DocHeaderView("Music")
             
             PView {
                 Text("Music")
@@ -640,7 +640,7 @@ private struct DocFullScreenInner: View {
                 Text(" matter.")
             }
             
-            HeaderView("Free Time")
+            DocHeaderView("Free Time")
             
             PView {
                 Text("I use ") +
@@ -690,7 +690,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_free_time_form")
             
-            HeaderView("Sleep")
+            DocHeaderView("Sleep")
             
             PView {
                 Text("Sleep")
@@ -731,7 +731,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_sleep_form")
             
-            HeaderView("Conclusion")
+            DocHeaderView("Conclusion")
             
             PView {
                 Text("That is all the activities I use.") +
@@ -754,7 +754,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            HeaderView("Procrastination")
+            DocHeaderView("Procrastination")
             
             PView {
                 Text("All of us have been there - when it's crystal clear what we should do, but we just don't do it.")
@@ -803,7 +803,7 @@ private struct DocFullScreenInner: View {
                 Text(" You should trust your activities. Only important things should be here. Otherwise, you will be overwhelmed and fail.")
             }
             
-            HeaderView("Priorities")
+            DocHeaderView("Priorities")
             
             PView {
                 Text("We usually start the day with the most urgent tasks and ") +
@@ -834,7 +834,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            HeaderView("Flexibility")
+            DocHeaderView("Flexibility")
             
             PView {
                 Text("Unexpected things happen every day. We have to accept this fact.") +
@@ -895,7 +895,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            HeaderView("DO NOT RUSH")
+            DocHeaderView("DO NOT RUSH")
             
             PView {
                 Text("I believe we do more when we don't rush.")
@@ -933,7 +933,7 @@ private struct DocFullScreenInner: View {
                 Text(" Let's move to other features.")
             }
             
-            HeaderView("Timer")
+            DocHeaderView("Timer")
             
             PView {
                 Text("You may notice that every screenshot has a timer.")
@@ -955,7 +955,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_timer_summary")
             
-            HeaderView("Tasks")
+            DocHeaderView("Tasks")
             
             PView {
                 Text("TASKS")
@@ -1002,7 +1002,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_tasks_delete")
             
-            HeaderView("Task Folders")
+            DocHeaderView("Task Folders")
             
             DocScreenshotView("doc_folders_example")
             
@@ -1052,7 +1052,7 @@ private struct DocFullScreenInner: View {
                 Text("Sometimes I create temporary folders. For example, while I was writing this guide, I created a folder to store the ideas.")
             }
             
-            HeaderView("Conclusion")
+            DocHeaderView("Conclusion")
             
             PView {
                 Text("I want to give you ") +
@@ -1086,7 +1086,7 @@ private struct DocFullScreenInner: View {
                 Text(" it breaks my plans and overwhelms me.")
             }
             
-            HeaderView("Notes")
+            DocHeaderView("Notes")
             
             DocScreenshotView("doc_notes_button")
             
@@ -1101,7 +1101,7 @@ private struct DocFullScreenInner: View {
                 Text("You can create as many note folders as you like.")
             }
             
-            HeaderView("Repeating Tasks")
+            DocHeaderView("Repeating Tasks")
             
             PView {
                 Text("There are many repeating tasks or events that we have to remember.") +
@@ -1153,7 +1153,7 @@ private struct DocFullScreenInner: View {
                     .greenSemiBold()
             }
             
-            HeaderView("Calendar")
+            DocHeaderView("Calendar")
             
             DocScreenshotView("doc_calendar_button")
             
@@ -1163,7 +1163,7 @@ private struct DocFullScreenInner: View {
             
             DocScreenshotView("doc_calendar_screen")
             
-            HeaderView("Widgets")
+            DocHeaderView("Widgets")
             
             DocScreenshotView("doc_widget_ios")
             
@@ -1172,7 +1172,7 @@ private struct DocFullScreenInner: View {
                 .frame(height: 1)
                 .background(.separator)
             
-            HeaderView("Let's Go")
+            DocHeaderView("Let's Go")
             
             PView {
                 Text("I hope my app will lead you to what matters the most in your life.")
@@ -1250,22 +1250,6 @@ private struct PView<Content: View>: View {
     var body: some View {
         content()
             .listRowSeparator(.hidden)
-    }
-}
-
-private struct HeaderView: View {
-    
-    private let text: String
-    
-    init(_ text: String) {
-        self.text = text
-    }
-    
-    var body: some View {
-        Text(text)
-            .font(.system(size: 30, weight: .bold))
-            .listRowSeparator(.hidden)
-            .padding(.top, 32)
     }
 }
 
