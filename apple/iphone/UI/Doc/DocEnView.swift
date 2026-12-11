@@ -22,17 +22,17 @@ struct DocEnView: View {
                 
                 VStack {
                     
-                    Text("I force you to read this guide.")
+                    Text("Please, READ THIS!")
                         .docTextForceText()
                         .textAlign(.leading)
                         .padding(.top, 16)
                     
-                    Text("Please DO NOT SKIP!")
+                    Text("Only THE MOST IMPORTANT here!")
                         .docTextForceText()
                         .textAlign(.leading)
                         .padding(.top, 16)
                     
-                    Text("I did my best to help you get started.")
+                    Text("Will take 5 minutes!")
                         .docTextForceText()
                         .textAlign(.leading)
                         .padding(.top, 16)
@@ -45,91 +45,26 @@ struct DocEnView: View {
                 .background(.separator)
             
             DocTextView {
-                Text("I built this app to manage my productivity.")
+                Text("I built this app to help myself follow my goals.")
             }
             
             DocTextView {
-                Text("Here, I will ") +
-                Text("SHARE")
+                Text("Examples:\n")
                     .docTextGreenSemiBold() +
-                Text(" my productivity system and how I use the app.")
+                Text("- read every day,\n") +
+                Text("- exercise every day,\n") +
+                Text("- not to forget anything,\n") +
+                Text("- follow my long-term goals.")
             }
             
             DocTextView {
-                Text("My system ") +
-                Text("IS NOT")
-                    .docTextRedSemiBold() +
-                Text(" about time tracking, ") +
-                Text("IS NOT")
-                    .docTextRedSemiBold() +
-                Text(" about getting nice activity charts, ") +
-                Text("IS NOT")
-                    .docTextRedSemiBold() +
-                Text(" about reducing wasted time.")
-            }
-            
-            DocTextView {
-                Text("My system ") +
-                Text("IS ALL ABOUT")
-                    .docTextGreenSemiBold() +
-                Text(" achieving my ") +
-                Text("REAL-LIFE")
-                    .docTextGreenSemiBold() +
-                Text(" goals.")
-            }
-            
-            DocTextView {
-                Text("For example, ") +
-                Text("I DO NOT")
-                    .docTextRedSemiBold() +
-                Text(" care how much time I waste, but ") +
-                Text("I CARE")
-                    .docTextGreenSemiBold() +
-                Text(" if I read a book every day, ") +
-                Text("I CARE")
-                    .docTextGreenSemiBold() +
-                Text(" if I exercise every day, ") +
-                Text("I CARE")
-                    .docTextGreenSemiBold() +
-                Text(" if I don't forget anything, ") +
-                Text("I CARE")
-                    .docTextGreenSemiBold() +
-                Text(" if I constantly follow my long-term goals.")
-            }
-            
-            DocTextView {
-                Text("Now I will show ") +
-                Text("MY PERSONAL")
-                    .docTextGreenSemiBold() +
-                Text(" app setup with ") +
-                Text("REAL-LIFE")
-                    .docTextGreenSemiBold() +
-                Text(" scenarios.")
-            }
-            
-            DocTextView {
-                Text("IMPORTANT!")
-                    .docTextBlueSemiBold() +
-                Text(" Life is hard, life is tricky. No way to have a perfect app or system.") +
-                Text(" Some solutions seem strange, but they work, they help me achieve my ") +
-                Text("REAL-LIFE")
-                    .docTextGreenSemiBold() +
-                Text(" goals.")
+                Text("Let me show how it works.")
             }
             
             DocHeaderView("Activities")
             
             DocTextView {
-                Text("The first thing you have to do is ") +
-                Text("SET UP ACTIVITIES.")
-                    .docTextGreenSemiBold()
-            }
-            
-            DocTextView {
-                Text("This is how ") +
-                Text("MY ACTIVITIES")
-                    .docTextGreenSemiBold() +
-                Text(" look in the morning, right after I wake up:")
+                Text("In the morning, the app looks like this:")
             }
             
             DocScreenshotView("doc_activities_morning", width: .infinity)
@@ -141,23 +76,9 @@ struct DocEnView: View {
             DocScreenshotView("doc_activities_evening", width: .infinity)
             
             DocTextView {
-                Text("I ") +
-                Text("ONLY")
-                    .docTextGreenSemiBold() +
-                Text(" create activities to follow my ") +
-                Text("REAL-LIFE")
-                    .docTextGreenSemiBold() +
-                Text(" goals. I ") +
-                Text("DO NOT")
-                    .docTextRedSemiBold() +
-                Text(" create activities just to track, like commute, eating, etc.")
-            }
-            
-            DocTextView {
-                Text("Every activity has ") +
-                Text("PRACTICAL")
-                    .docTextGreenSemiBold() +
-                Text(" value. Now I'll show how I use each activity.")
+                Text("Let's look at every ") +
+                Text("ACTIVITY:")
+                    .docTextGreenSemiBold()
             }
             
             DocHeaderView("Morning")
@@ -166,34 +87,28 @@ struct DocEnView: View {
                 Text("Right after waking up, I tap the ") +
                 Text("Morning")
                     .docTextGreenSemiBold() +
-                Text(" activity. This is what I see:")
+                Text(" activity. I see ") +
+                Text("TIMER")
+                    .docTextGreenSemiBold() +
+                Text(" and ") +
+                Text("CHECKLIST:")
+                    .docTextGreenSemiBold()
             }
             
             DocScreenshotView("doc_morning_start")
             
             DocTextView {
-                Text("Two important things: ")  +
-                Text("TIMER")
+                Text("I need two hours for morning routine. ") +
+                Text("Timer")
                     .docTextGreenSemiBold() +
-                Text(" and ") +
-                Text("CHECKLIST.")
-                    .docTextGreenSemiBold()
+                Text(" helps me limit the time, ") +
+                Text("checklist")
+                    .docTextGreenSemiBold() +
+                Text(" - don't forget anything.")
             }
             
             DocTextView {
-                Text("TIMER")
-                    .docTextGreenSemiBold() +
-                Text(" helps me limit my morning routine time. I set 2 hours, it's enough to do everything smoothly, but I don't have to spend more time.")
-            }
-            
-            DocTextView {
-                Text("CHECKLIST")
-                    .docTextGreenSemiBold() +
-                Text(" helps me make sure I don't forget anything. I'm just doing step by step.")
-            }
-            
-            DocTextView {
-                Text("Once I finish the checklist, ") +
+                Text("Once I finish, ") +
                 Text("Morning")
                     .docTextGreenSemiBold() +
                 Text(" will be marked as complete:")
@@ -209,6 +124,26 @@ struct DocEnView: View {
             }
             
             DocScreenshotView("doc_morning_form")
+            
+            DocHeaderView("Work")
+            
+            DocTextView {
+                Text("At work, I have to track my working hours, so instead of a countdown, the timer shows the ") +
+                Text("TOTAL TIME")
+                    .docTextGreenSemiBold() +
+                Text(" I've worked today.")
+            }
+            
+            DocTextView {
+                Text("At the end of the workday, I track my time and mark ") +
+                Text("Work")
+                    .docTextGreenSemiBold() +
+                Text(" as completed.")
+            }
+            
+            DocScreenshotView("doc_work_completed")
+            
+            DocScreenshotView("doc_work_form")
             
             DocHeaderView("Workout")
             
@@ -470,79 +405,6 @@ struct DocEnView: View {
                 Text("Settings are the same as for ") +
                 Text("timeto.me.")
                     .docTextGreenSemiBold()
-            }
-            
-            DocHeaderView("Work")
-            
-            DocTextView {
-                Text("Work")
-                    .docTextGreenSemiBold() +
-                Text(" is a special case.") +
-                Text(" Working as a developer, I have to track my working hours, there are a set of features for that.")
-            }
-            
-            DocTextView {
-                Text("Let's see the settings:")
-            }
-            
-            DocScreenshotView("doc_work_form")
-            
-            DocTextView {
-                Text("Total Stopwatch")
-                    .docTextGreenSemiBold() +
-                Text(" makes the timer display ") +
-                Text("TOTAL TIME")
-                    .docTextGreenSemiBold() +
-                Text(" spent on work ") +
-                Text("FOR TODAY.")
-                    .docTextGreenSemiBold()
-            }
-            
-            DocTextView {
-                Text("In other words, it's a regular stopwatch ") +
-                Text("(COUNT UP),")
-                    .docTextGreenSemiBold() +
-                Text(" but it ") +
-                Text("DOES NOT")
-                    .docTextRedSemiBold() +
-                Text(" start from ") +
-                Text("00:00,")
-                    .docTextRedSemiBold() +
-                Text(" it continues for the activity.")
-            }
-            
-            DocTextView {
-                Text("This way, I can always see how much time I've spent on work today.")
-            }
-            
-            DocTextView {
-                Text("Another feature is adding notes to the current task:")
-            }
-            
-            DocScreenshotView("doc_work_note")
-            
-            DocTextView {
-                Text("Tap the edit icon to make a note about the task you're working on.")
-            }
-            
-            DocTextView {
-                Text("Then, in the history, you can see how much time you spent on each task:")
-            }
-            
-            DocScreenshotView("doc_work_history")
-            
-            DocTextView {
-                Text("If you're a ") +
-                Text("NIGHT OWL")
-                    .docTextGreenSemiBold() +
-                Text(" and work after ") +
-                Text("12:00 AM,")
-                    .docTextGreenSemiBold() +
-                Text(" you can set a ") +
-                Text("DAY START TIME")
-                    .docTextGreenSemiBold() +
-                Text(" setting, to track the working time right.") +
-                Text(" I suggest set it for 2 hours before you wake up to refresh activities while you sleep.")
             }
             
             DocHeaderView("Reading")
