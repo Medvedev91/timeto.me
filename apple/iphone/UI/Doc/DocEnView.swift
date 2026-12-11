@@ -190,60 +190,14 @@ struct DocEnView: View {
             DocHeaderView("Workout")
             
             DocTextView {
+                Text("I was looking for a way to exercise every day. ") +
+                Text("The most difficult is getting started. I just tap ") +
                 Text("Workout")
                     .docTextGreenSemiBold() +
-                Text(" works absolutely ") +
-                Text("DIFFERENT.")
-                    .docTextGreenSemiBold() +
-                Text(" Just after tapping ") +
-                Text("Workout,")
-                    .docTextGreenSemiBold() +
-                Text(" I see this:")
-            }
-            
-            DocScreenshotView("doc_workout_start")
-            
-            DocTextView {
-                Text("Two differences:") +
-                Text("\n1. Workout")
-                    .docTextGreenSemiBold() +
-                Text(" marked ") +
-                Text("AS COMPLETED")
-                    .docTextGreenSemiBold() +
-                Text(" even if a checklist ") +
-                Text("IS NOT")
-                    .docTextRedSemiBold() +
-                Text(" completed;") +
-                Text("\n2.")
-                    .docTextGreenSemiBold() +
-                Text(" Instead of timer ") +
-                Text("(COUNT DOWN)")
-                    .docTextRedSemiBold() +
-                Text(" we see a stopwatch ") +
-                Text("(COUNT UP FROM 00:00).")
-                    .docTextGreenSemiBold()
+                Text(" (feels like I've done the first step), commute, workout, come back, shower, dinner.")
             }
             
             DocTextView {
-                Text("Why it works this way? As I said, I focus on ") +
-                Text("PRACTICAL")
-                    .docTextGreenSemiBold() +
-                Text(" value. I exercise to stay healthy. ") +
-                Text("I have to find a way to exercise ") +
-                Text("EVERY DAY.")
-                    .docTextGreenSemiBold()
-            }
-            
-            DocTextView {
-                Text("We know, the most difficult thing is getting started. ") +
-                Text("I just tap ") +
-                Text("Workout")
-                    .docTextGreenSemiBold() +
-                Text(" (feels like I've done the first step), then commute to the place, do my workout, come back, take a shower, and have dinner.")
-            }
-            
-            DocTextView {
-                Text("Usually, it takes up to 4 hours. ") +
                 Text("I DO NOT")
                     .docTextRedSemiBold() +
                 Text(" care about tracking every single step, but ") +
@@ -255,17 +209,13 @@ struct DocEnView: View {
             DocTextView {
                 Text("I DO NOT FORCE MYSELF")
                     .docTextRedSemiBold() +
-                Text(" completing checklists, setting timer, etc.") +
-                Text(" Only this way works best for me for ") +
-                Text("Workout.")
-                    .docTextGreenSemiBold()
+                Text(" completing checklists, setting timer, etc.")
             }
             
+            DocScreenshotView("doc_workout_start")
+            
             DocTextView {
-                Text("Let's see the ") +
-                Text("Workout's")
-                    .docTextGreenSemiBold() +
-                Text(" settings:")
+                Text("Settings:")
             }
             
             DocScreenshotView("doc_workout_form")
