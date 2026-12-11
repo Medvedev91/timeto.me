@@ -37,21 +37,21 @@ fun DocFs(
     }
 
     val mainActivity = LocalActivity.current as MainActivity
-    val docLang: DocLang = remember {
+    val docLanguage: DocLanguage = remember {
         val tagsLowercase: String =
             mainActivity.resources.configuration.locales.toLanguageTags().lowercase()
         when {
-            tagsLowercase.startsWith("ru-") -> DocLang.ru
-            else -> DocLang.default
+            tagsLowercase.startsWith("ru-") -> DocLanguage.ru
+            else -> DocLanguage.default
         }
     }
 
     Screen {
 
         Header(
-            title = when (docLang) {
-                DocLang.ru -> "Как использовать приложение"
-                DocLang.default -> "How to Use the App"
+            title = when (docLanguage) {
+                DocLanguage.ru -> "Как использовать приложение"
+                DocLanguage.default -> "How to Use the App"
             },
             scrollState = scrollState,
             actionButton = null,
@@ -73,14 +73,14 @@ fun DocFs(
             modifier = Modifier
                 .weight(1f),
         ) {
-            when (docLang) {
-                DocLang.ru -> {
+            when (docLanguage) {
+                DocLanguage.ru -> {
                     DocRuView(
                         vm = vm,
                         state = state,
                     )
                 }
-                DocLang.default -> {
+                DocLanguage.default -> {
                     DocEnView(
                         vm = vm,
                         state = state,
@@ -91,7 +91,7 @@ fun DocFs(
     }
 }
 
-private enum class DocLang {
+private enum class DocLanguage {
     ru,
     default,
 }
