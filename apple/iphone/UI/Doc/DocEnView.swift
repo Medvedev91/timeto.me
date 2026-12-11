@@ -286,7 +286,7 @@ struct DocEnView: View {
                 Text("During the day, you have to complete all activities so they look like this:")
             }
             
-            DocScreenshotView("doc_activities_evening")
+            DocScreenshotView("doc_activities_evening", width: .infinity)
             
             DocTextView {
                 Text("The app comes with the same activities and settings.") +
