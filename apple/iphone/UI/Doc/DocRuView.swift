@@ -352,7 +352,7 @@ struct DocRuView: View {
                 
                 DocTextView {
                     Text("Всего наилучшего,\n") +
-                    Text("[Ivan](https://github.com/Medvedev91)")
+                    Text("[Иван](https://github.com/Medvedev91)")
                         .underline()
                         .docTextBlueSemiBold()
                 }
