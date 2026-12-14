@@ -1,33 +1,31 @@
 plugins {
     kotlin("multiplatform")
     id("com.android.library")
-    id("app.cash.sqldelight").version("2.4.0")
+    id("app.cash.sqldelight").version("2.4.1")
 }
 
 kotlin {
 
     androidTarget()
 
-    listOf(
-        // iOS
-        iosArm64(),
-        iosSimulatorArm64(),
-        // watchOS
-        watchosX64(),
-        watchosArm32(),
-        watchosArm64(),
-        watchosDeviceArm64(),
-        watchosSimulatorArm64(),
-    ).forEach {
-        it.binaries.framework {
-            baseName = "shared"
+    iosArm64()
+    iosSimulatorArm64()
+
+    watchosArm64()
+    watchosDeviceArm64()
+    watchosSimulatorArm64()
+
+    export {
+        swift {
+            moduleName = "shared"
+            xcodeIntegration {}
         }
     }
 
     sourceSets {
 
         val ktor_version = "3.6.0"
-        val sqldelight_version = "2.4.0"
+        val sqldelight_version = "2.4.1"
 
         val commonMain by getting {
             dependencies {
@@ -63,16 +61,16 @@ kotlin {
             iosSimulatorArm64Main.dependsOn(this)
         }
 
-        val watchosX64Main by getting
-        val watchosArm32Main by getting
+        //val watchosX64Main by getting
+        //val watchosArm32Main by getting
         val watchosArm64Main by getting
         val watchosDeviceArm64Main by getting
         val watchosSimulatorArm64Main by getting
         val watchosMain by creating {
             dependsOn(commonMain)
             dependsOn(appleMain)
-            watchosX64Main.dependsOn(this)
-            watchosArm32Main.dependsOn(this)
+            //watchosX64Main.dependsOn(this)
+            //watchosArm32Main.dependsOn(this)
             watchosArm64Main.dependsOn(this)
             watchosDeviceArm64Main.dependsOn(this)
             watchosSimulatorArm64Main.dependsOn(this)
