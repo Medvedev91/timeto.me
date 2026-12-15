@@ -10,7 +10,9 @@ CREATE TABLE ChecklistSQ (
 -- Select
 
 anyChange:
-SELECT id FROM ChecklistSQ LIMIT 1;
+SELECT id
+FROM ChecklistSQ
+LIMIT 1;
 
 selectAsc:
 SELECT *
