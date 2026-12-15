@@ -59,6 +59,8 @@ sealed class Symbol(
             pin("pin"),
             magnifyingglass("magnifyingglass"),
             gear("gear"),
+            checkmark_circle("checkmark_circle"),
+            pointer("pointer"),
             question("question");
 
             fun toIcon(): Icon =
