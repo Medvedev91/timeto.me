@@ -2,6 +2,7 @@ package me.timeto.app.widget.ui.home_bar
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
@@ -23,6 +24,8 @@ import me.timeto.app.widget.ui.myWidgetItemHeight
 import me.timeto.app.widget.ui.myWidgetPrimaryFontSize
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.bar.HomeBarUi
+
+private val defaultButtonColor: Color = c.gray2
 
 @Composable
 fun MyWidgetHomeBarView(
@@ -70,7 +73,7 @@ fun MyWidgetHomeBarView(
             MyWidgetHomeBarTaskFolderButton(
                 taskFolderUi = taskFolderUi,
                 color = when {
-                    taskFolderUi.taskFolderDb.id != activeFolderId -> c.gray2
+                    taskFolderUi.taskFolderDb.id != activeFolderId -> defaultButtonColor
                     else -> taskFolderUi.colorRgba.toColor()
                 },
                 glanceModifier = GlanceModifier,
@@ -89,7 +92,7 @@ fun MyWidgetHomeBarView(
             MyWidgetHomeBarNoteFolderButton(
                 noteFolderUi = noteFolderUi,
                 color = when {
-                    noteFolderUi.noteFolderDb.id != activeFolderId -> c.gray2
+                    noteFolderUi.noteFolderDb.id != activeFolderId -> defaultButtonColor
                     else -> c.blue
                 },
                 onClickAction = MyWidgetOpenApp.buildAction(
@@ -102,7 +105,7 @@ fun MyWidgetHomeBarView(
         }
 
         MyWidgetHomeBarCalendarButton(
-            color = c.gray2,
+            color = defaultButtonColor,
             onClickAction = MyWidgetOpenApp.buildAction(
                 context = context,
                 appAction = MyWidgetOpenApp.AppAction.OpenCalendar,
