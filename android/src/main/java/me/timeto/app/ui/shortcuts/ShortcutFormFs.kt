@@ -51,7 +51,7 @@ fun ShortcutFormFs(
     val navigationLayer = LocalNavigationLayer.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         ShortcutFormVm(
             shortcutDb = shortcutDb,
         )
