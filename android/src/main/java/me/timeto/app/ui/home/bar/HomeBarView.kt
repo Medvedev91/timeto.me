@@ -9,6 +9,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.motionEventSpy
 import androidx.compose.ui.unit.dp
 import me.timeto.app.toColor
@@ -27,6 +28,8 @@ import me.timeto.shared.NoteFolderUi
 import me.timeto.shared.TaskFolderUi
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.bar.HomeBarUi
+
+private val defaultButtonColor: Color = c.gray2
 
 @Composable
 fun HomeBarView(
@@ -90,7 +93,7 @@ fun HomeBarView(
             HomeBarTaskFolderButton(
                 taskFolderUi = taskFolderUi,
                 color = when {
-                    taskFolderUi.taskFolderDb.id != activeFolderId -> c.gray2
+                    taskFolderUi.taskFolderDb.id != activeFolderId -> defaultButtonColor
                     else -> taskFolderUi.colorRgba.toColor()
                 },
                 modifier = Modifier,
@@ -106,7 +109,7 @@ fun HomeBarView(
             HomeBarNoteFolderButton(
                 noteFolderUi = noteFolderUi,
                 color = when {
-                    noteFolderUi.noteFolderDb.id != activeFolderId -> c.gray2
+                    noteFolderUi.noteFolderDb.id != activeFolderId -> defaultButtonColor
                     else -> c.blue
                 },
                 onClick = {
@@ -116,7 +119,7 @@ fun HomeBarView(
         }
 
         HomeBarCalendarButton(
-            color = c.gray2,
+            color = defaultButtonColor,
             onClick = {
                 navigationFs.push {
                     Screen {
