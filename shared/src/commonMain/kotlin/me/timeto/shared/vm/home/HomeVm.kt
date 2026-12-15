@@ -44,6 +44,8 @@ class HomeVm : Vm<HomeVm.State>() {
         val donationsMessage: String?,
         val allRepeatingsDb: List<RepeatingDb>,
         val allEventsDb: List<EventDb>,
+        val allChecklistsDb: List<ChecklistDb>,
+        val allShortcutsDb: List<ShortcutDb>,
         val allTaskFoldersUi: List<TaskFolderUi>,
         val homeNoteFoldersUi: List<NoteFolderUi>,
         val homeModePrototype: HomeModePrototype,
@@ -114,6 +116,8 @@ class HomeVm : Vm<HomeVm.State>() {
             homeMode = homeMode,
             taskFoldersUi = allTaskFoldersUi.homeTasksFoldersSorted(),
             noteFoldersUi = homeNoteFoldersUi,
+            checklistsDb = allChecklistsDb.filter { it.onHome },
+            shortcutsDb = allShortcutsDb.filter { it.onHome },
         )
 
         val listsSizes: ListsSizes = run {
@@ -183,6 +187,8 @@ class HomeVm : Vm<HomeVm.State>() {
             donationsMessage = null, // todo init data
             allRepeatingsDb = Cache.repeatingsDb,
             allEventsDb = Cache.eventsDb,
+            allChecklistsDb = Cache.checklistsDb,
+            allShortcutsDb = Cache.shortcutsDb,
             allTaskFoldersUi = Cache.taskFoldersDbSorted.map {
                 TaskFolderUi(it, it.selectActivityDbOrNullCached())
             },
@@ -207,6 +213,8 @@ class HomeVm : Vm<HomeVm.State>() {
             NotificationsPermission.flow,
             RepeatingDb.selectAscFlow(),
             EventDb.selectAscByTimeFlow(),
+            ChecklistDb.selectAscFlow(),
+            ShortcutDb.selectAscFlow(),
             TaskDb.selectAscFlow(),
             TaskFolderDb.selectAllSortedFlow(),
             NoteFolderDb.selectAllSortedFlow(),
@@ -217,6 +225,8 @@ class HomeVm : Vm<HomeVm.State>() {
             notificationsPermission,
             allRepeatingsDb,
             allEventsDb,
+            allChecklistsDb,
+            allShortcutsDb,
             allTasksDb,
             allTaskFoldersDb,
             allNoteFoldersDb ->
@@ -255,6 +265,8 @@ class HomeVm : Vm<HomeVm.State>() {
                     notificationsPermissionUi = notificationsPermissionUi,
                     allRepeatingsDb = allRepeatingsDb,
                     allEventsDb = allEventsDb,
+                    allChecklistsDb = allChecklistsDb,
+                    allShortcutsDb = allShortcutsDb,
                     allTasksUi = allTasksDb.map { it.toUi() },
                     allTaskFoldersUi = allTaskFoldersDb.map { taskFolderDb ->
                         TaskFolderUi(
@@ -467,7 +479,12 @@ class HomeVm : Vm<HomeVm.State>() {
                     val existingChecklistDb: ChecklistDb? =
                         ChecklistDb.selectAsc().firstOrNull { it.name.textFeatures().textNoFeatures == checklistName }
                     val actualChecklistDb: ChecklistDb =
-                        existingChecklistDb ?: ChecklistDb.insertWithValidation(checklistName, isResetOnDayStarts = true)
+                        existingChecklistDb ?: ChecklistDb.insertWithValidation(
+                            name = checklistName,
+                            symbol = ChecklistDb.defaultSymbol,
+                            isResetOnDayStarts = true,
+                            onHome = false,
+                        )
                     val newGoalTf: TextFeatures =
                         oldGoalTf.copy(checklistsDb = (oldGoalTf.checklistsDb + actualChecklistDb))
                     activityDb.updateNameWithValidation(newGoalTf.textWithFeatures())
