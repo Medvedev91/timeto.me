@@ -241,7 +241,12 @@ private val everyDayActivityPeriod: ActivityDb.Period =
 
 private suspend fun addMorningActivityAndStartInterval(): Pair<ActivityDb, IntervalDb> {
     // Checklist
-    val checklistDb = ChecklistDb.insertWithValidation("Morning", isResetOnDayStarts = true)
+    val checklistDb = ChecklistDb.insertWithValidation(
+        name = "Morning",
+        isResetOnDayStarts = true,
+        onHome = false,
+        symbol = ChecklistDb.defaultSymbol,
+    )
     ChecklistItemDb.insertWithValidation("Glass of Water", checklistDb, true)
     ChecklistItemDb.insertWithValidation("Shower", checklistDb, true)
     ChecklistItemDb.insertWithValidation("Breakfast", checklistDb, true)
@@ -272,7 +277,12 @@ private suspend fun addMorningActivityAndStartInterval(): Pair<ActivityDb, Inter
 
 private suspend fun addWorkActivity(): ActivityDb {
     // Checklist
-    val checklistDb = ChecklistDb.insertWithValidation("Work", isResetOnDayStarts = true)
+    val checklistDb = ChecklistDb.insertWithValidation(
+        name = "Work",
+        isResetOnDayStarts = true,
+        onHome = false,
+        symbol = ChecklistDb.defaultSymbol,
+    )
     ChecklistItemDb.insertWithValidation("Track Working Hours", checklistDb, false)
     // Activity
     val activityTitle = "Work".textFeatures()
@@ -335,7 +345,12 @@ private suspend fun addReadingActivity(): ActivityDb {
 
 private suspend fun addWorkoutActivity(): ActivityDb {
     // Checklist
-    val checklistDb = ChecklistDb.insertWithValidation("Workout", isResetOnDayStarts = true)
+    val checklistDb = ChecklistDb.insertWithValidation(
+        name = "Workout",
+        isResetOnDayStarts = true,
+        onHome = false,
+        symbol = ChecklistDb.defaultSymbol,
+    )
     ChecklistItemDb.insertWithValidation("Smart Watch", checklistDb, false)
     ChecklistItemDb.insertWithValidation("Bottle of Water", checklistDb, false)
     // Activity
@@ -381,7 +396,12 @@ private suspend fun addFreeTimeActivity(): ActivityDb {
 
 private suspend fun addSleepActivity(): ActivityDb {
     // Checklist
-    val checklistDb = ChecklistDb.insertWithValidation("Sleep", isResetOnDayStarts = true)
+    val checklistDb = ChecklistDb.insertWithValidation(
+        name = "Sleep",
+        isResetOnDayStarts = true,
+        onHome = false,
+        symbol = ChecklistDb.defaultSymbol,
+    )
     ChecklistItemDb.insertWithValidation("Glass of Water", checklistDb, true)
     ChecklistItemDb.insertWithValidation("Check Tomorrow", checklistDb, false)
     // Activity
