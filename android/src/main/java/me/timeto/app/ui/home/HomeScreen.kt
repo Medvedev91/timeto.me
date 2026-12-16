@@ -30,6 +30,7 @@ import me.timeto.app.ui.Padding
 import me.timeto.app.ui.Screen
 import me.timeto.app.ui.SpacerW1
 import me.timeto.app.ui.calendar.CalendarTabsView
+import me.timeto.app.ui.checklists.ChecklistScreen
 import me.timeto.app.ui.doc.DocFs
 import me.timeto.app.ui.donations.DonationsFs
 import me.timeto.app.ui.home.bar.HomeBarView
@@ -40,6 +41,9 @@ import me.timeto.app.ui.privacy.PrivacyFs
 import me.timeto.app.ui.task_form.TaskFormFs
 import me.timeto.app.ui.whats_new.WhatsNewFs
 import me.timeto.app.widget.MyWidgetOpenApp
+import me.timeto.shared.db.ChecklistDb
+import me.timeto.shared.db.ShortcutDb
+import me.timeto.shared.performUi
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.HomeVm
 
@@ -251,6 +255,23 @@ fun HomeScreen() {
                     }
                     is MyWidgetOpenApp.AppAction.OpenNoteFolder -> {
                         vm.updateNoteFolderById(appAction.noteFolderId)
+                    }
+                    is MyWidgetOpenApp.AppAction.OpenChecklist -> {
+                        val checklistDb: ChecklistDb? = ChecklistDb.selectAsc()
+                            .firstOrNull { it.id == appAction.checklistId }
+                        if (checklistDb != null) {
+                            navigationFs.push {
+                                ChecklistScreen(
+                                    checklistDb = checklistDb,
+                                    withNavigationPadding = true,
+                                )
+                            }
+                        }
+                    }
+                    is MyWidgetOpenApp.AppAction.OpenShortcut -> {
+                        val shortcutDb: ShortcutDb? = ShortcutDb.selectAsc()
+                            .firstOrNull { it.id == appAction.shortcutId }
+                        shortcutDb?.performUi()
                     }
                 }
                 MyWidgetOpenApp.emitFlow(null)
