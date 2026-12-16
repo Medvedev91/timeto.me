@@ -45,6 +45,22 @@ enum WidgetLink {
             }
             return .NoteFolder(noteFolderId: noteFolderId)
         }
+        if host == "checklist" {
+            guard let rawChecklistId: String = getParameter(url: url.absoluteString, param: "checklist_id"),
+                  let checklistId: Int = Int(rawChecklistId) else {
+                reportApi("WidgetLink.parse() checklist id nil in \(url)")
+                return nil
+            }
+            return .Checklist(checklistId: checklistId)
+        }
+        if host == "shortcut" {
+            guard let rawShortcutId: String = getParameter(url: url.absoluteString, param: "shortcut_id"),
+                  let shortcutId: Int = Int(rawShortcutId) else {
+                reportApi("WidgetLink.parse() shortcut id nil in \(url)")
+                return nil
+            }
+            return .Shortcut(shortcutId: shortcutId)
+        }
         if host == "calendar" {
             return .Calendar
         }
@@ -66,6 +82,10 @@ enum WidgetLink {
             "task_folder?task_folder_id=\(taskFolderId)"
         case .NoteFolder(let noteFolderId):
             "note_folder?note_folder_id=\(noteFolderId)"
+        case .Checklist(let checklistId):
+            "checklist?checklist_id=\(checklistId)"
+        case .Shortcut(let shortcutId):
+            "shortcut?shortcut_id=\(shortcutId)"
         case .Calendar:
             "calendar"
         }
@@ -80,6 +100,8 @@ enum WidgetLink {
     case NewTask
     case TaskFolder(taskFolderId: Int)
     case NoteFolder(noteFolderId: Int)
+    case Checklist(checklistId: Int)
+    case Shortcut(shortcutId: Int)
     case Calendar
 }
 
