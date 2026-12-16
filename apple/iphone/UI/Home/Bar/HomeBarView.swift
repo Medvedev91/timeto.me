@@ -77,6 +77,46 @@ struct HomeBarView: View {
                 )
             }
             
+            ForEach(homeBarUi.checklistsDb, id: \.self) { checklistDb in
+                HomeBarIconButton(
+                    onClick: {
+                        navigation.push(
+                            .checklist(
+                                checklistDb: checklistDb,
+                                maxLines: 999,
+                                onDelete: {},
+                            )
+                        )
+                    },
+                    content: {
+                        SymbolView(
+                            symbol: checklistDb.symbolOrDefault(),
+                            color: defaultColor,
+                            letterSize: homeBarLetterSize,
+                            iconSize: homeBarIconSize,
+                            emojiSize: homeBarLetterSize,
+                        )
+                    }
+                )
+            }
+            
+            ForEach(homeBarUi.shortcutsDb, id: \.self) { shortcutDb in
+                HomeBarIconButton(
+                    onClick: {
+                        shortcutDb.performUi()
+                    },
+                    content: {
+                        SymbolView(
+                            symbol: shortcutDb.symbolOrDefault(),
+                            color: defaultColor,
+                            letterSize: homeBarLetterSize,
+                            iconSize: homeBarIconSize,
+                            emojiSize: homeBarLetterSize,
+                        )
+                    }
+                )
+            }
+            
             HomeBarCalendarButton(
                 color: defaultColor,
                 onClick: {
