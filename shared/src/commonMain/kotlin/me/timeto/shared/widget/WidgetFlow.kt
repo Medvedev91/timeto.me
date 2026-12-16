@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import me.timeto.shared.db.ChecklistDb
 import me.timeto.shared.db.ChecklistItemDb
 import me.timeto.shared.db.IntervalDb
 import me.timeto.shared.db.TaskDb
@@ -24,10 +25,11 @@ object WidgetFlow {
         job = ioScope().launch {
             try {
                 combine(
+                    ChecklistDb.anyChangeFlow(),
                     ChecklistItemDb.anyChangeFlow(),
                     IntervalDb.anyChangeFlow(),
                     TaskDb.anyChangeFlow(),
-                ) { _, _, _ ->
+                ) { _, _, _, _ ->
                     flow.emit(Uuid.random().toHexString())
                 }.collect()
             } catch (_: Exception) {
