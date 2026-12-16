@@ -33,7 +33,6 @@ struct WidgetFullBarView: View {
                     Spacer()
                 }
                 .fillMaxHeight()
-                .background(.black) // Clickable area
                 .padding(.trailing, 8)
             }
             
