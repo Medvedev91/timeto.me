@@ -1,6 +1,8 @@
 import SwiftUI
 import shared
 
+private let defaultColor = Color(.systemGray2)
+
 struct HomeBarView: View {
     
     let homeBarUi: HomeBarUi
@@ -57,7 +59,7 @@ struct HomeBarView: View {
                 let activeFolderId: Int32? = (homeBarUi.homeMode as? HomeMode.TaskFolder)?.taskFolderDb.id
                 HomeBarTaskFolderButton(
                     taskFolderUi: taskFolderUi,
-                    color: taskFolderUi.taskFolderDb.id != activeFolderId ? Color(.systemGray2) : taskFolderUi.colorRgba.toColor(),
+                    color: taskFolderUi.taskFolderDb.id != activeFolderId ? defaultColor : taskFolderUi.colorRgba.toColor(),
                     onClick: {
                         changeTaskFolder(taskFolderUi)
                     },
@@ -68,15 +70,55 @@ struct HomeBarView: View {
                 let activeFolderId: Int32? = (homeBarUi.homeMode as? HomeMode.NoteFolder)?.noteFolderDb.id
                 HomeBarNoteFolderButton(
                     noteFolderUi: noteFolderUi,
-                    color: noteFolderUi.noteFolderDb.id != activeFolderId ? Color(.systemGray2) : .blue,
+                    color: noteFolderUi.noteFolderDb.id != activeFolderId ? defaultColor : .blue,
                     onClick: {
                         changeNoteFolder(noteFolderUi)
                     },
                 )
             }
             
+            ForEach(homeBarUi.checklistsDb, id: \.self) { checklistDb in
+                HomeBarIconButton(
+                    onClick: {
+                        navigation.push(
+                            .checklist(
+                                checklistDb: checklistDb,
+                                maxLines: 999,
+                                onDelete: {},
+                            )
+                        )
+                    },
+                    content: {
+                        SymbolView(
+                            symbol: checklistDb.symbolOrDefault(),
+                            color: defaultColor,
+                            letterSize: homeBarLetterSize,
+                            iconSize: homeBarIconSize,
+                            emojiSize: homeBarLetterSize,
+                        )
+                    }
+                )
+            }
+            
+            ForEach(homeBarUi.shortcutsDb, id: \.self) { shortcutDb in
+                HomeBarIconButton(
+                    onClick: {
+                        shortcutDb.performUi()
+                    },
+                    content: {
+                        SymbolView(
+                            symbol: shortcutDb.symbolOrDefault(),
+                            color: defaultColor,
+                            letterSize: homeBarLetterSize,
+                            iconSize: homeBarIconSize,
+                            emojiSize: homeBarLetterSize,
+                        )
+                    }
+                )
+            }
+            
             HomeBarCalendarButton(
-                color: Color(.systemGray2),
+                color: defaultColor,
                 onClick: {
                     navigation.fullScreen {
                         CalendarTabsView()

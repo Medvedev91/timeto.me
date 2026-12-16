@@ -12,7 +12,7 @@ struct NoteFolderFormSheet: View {
             NoteFolderFormVm(noteFolderDb: noteFolderDb)
         }) { vm, state in
             let state = vm.state.value as! NoteFolderFormVm.State
-            NoteFolderFormSheetInner(
+            NoteFolderFormSheetLocal(
                 vm: vm,
                 state: state,
                 name: state.name,
@@ -23,7 +23,7 @@ struct NoteFolderFormSheet: View {
     }
 }
 
-private struct NoteFolderFormSheetInner: View {
+private struct NoteFolderFormSheetLocal: View {
     
     let vm: NoteFolderFormVm
     let state: NoteFolderFormVm.State

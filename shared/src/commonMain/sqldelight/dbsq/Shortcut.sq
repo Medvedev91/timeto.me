@@ -3,7 +3,9 @@ import kotlin.Int;
 CREATE TABLE ShortcutSQ (
     id INTEGER AS Int NOT NULL PRIMARY KEY,
     name TEXT NOT NULL,
-    uri TEXT NOT NULL
+    uri TEXT NOT NULL,
+    on_home INTEGER AS Int NOT NULL,
+    symbol_raw TEXT NOT NULL
 );
 
 --
@@ -35,7 +37,7 @@ VALUES ?;
 
 updateById:
 UPDATE ShortcutSQ
-SET name=?, uri=?
+SET name=?, uri=?, on_home=?, symbol_raw=?
 WHERE id=?;
 
 --

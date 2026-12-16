@@ -1,0 +1,7 @@
+import kotlin.Int;
+
+ALTER TABLE ChecklistSQ ADD on_home INTEGER AS Int NOT NULL DEFAULT 0;
+ALTER TABLE ShortcutSQ ADD on_home INTEGER AS Int NOT NULL DEFAULT 0;
+
+ALTER TABLE ChecklistSQ ADD symbol_raw TEXT NOT NULL DEFAULT "";
+ALTER TABLE ShortcutSQ ADD symbol_raw TEXT NOT NULL DEFAULT "";

@@ -45,5 +45,8 @@ fun Symbol.Icon.symbolIconResId(): Int = when (iconEnum) {
     Symbol.Icon.IconEnum.pin -> R.drawable.ms_keep_fill
     Symbol.Icon.IconEnum.magnifyingglass -> R.drawable.ms_search_fill
     Symbol.Icon.IconEnum.gear -> R.drawable.ms_settings_fill
+    Symbol.Icon.IconEnum.checkmark_circle -> R.drawable.ms_check_circle
+    Symbol.Icon.IconEnum.pointer -> R.drawable.ms_arrow_selector_tool_fill
+    Symbol.Icon.IconEnum.basket -> R.drawable.ms_shopping_basket_fill
     Symbol.Icon.IconEnum.question -> R.drawable.ms_question_mark
 }

@@ -98,7 +98,7 @@ fun HomeSettingsButtonsFs() {
     val screenWidthPx: Int =
         windowInfo.containerSize.width
 
-    val (vm, state) = rememberVm(screenWidthPx) {
+    val [vm, state] = rememberVm(screenWidthPx) {
         HomeSettingsButtonsVm(
             spacing = spacing.value,
             rowHeight = rowHeight.value,

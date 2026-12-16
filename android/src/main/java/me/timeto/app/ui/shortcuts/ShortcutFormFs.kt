@@ -30,15 +30,19 @@ import me.timeto.app.ui.Screen
 import me.timeto.app.ui.form.button.FormButton
 import me.timeto.app.ui.form.FormHeader
 import me.timeto.app.ui.form.FormInput
+import me.timeto.app.ui.form.FormSwitch
+import me.timeto.app.ui.form.button.FormButtonSymbol
 import me.timeto.app.ui.form.padding.FormPaddingTop
 import me.timeto.app.ui.form.padding.FormPaddingSectionHeader
 import me.timeto.app.ui.form.button.FormButtonView
+import me.timeto.app.ui.form.padding.FormPaddingSectionSection
 import me.timeto.app.ui.header.Header
 import me.timeto.app.ui.header.HeaderActionButton
 import me.timeto.app.ui.header.HeaderCancelButton
 import me.timeto.app.ui.navigation.LocalNavigationFs
 import me.timeto.app.ui.navigation.LocalNavigationLayer
 import me.timeto.app.ui.shortcuts.apps.ShortcutAppsFs
+import me.timeto.app.ui.symbol.SymbolPickerFs
 import me.timeto.shared.db.ShortcutDb
 import me.timeto.shared.vm.shortcuts.ShortcutFormVm
 
@@ -51,7 +55,7 @@ fun ShortcutFormFs(
     val navigationLayer = LocalNavigationLayer.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         ShortcutFormVm(
             shortcutDb = shortcutDb,
         )
@@ -126,6 +130,37 @@ fun ShortcutFormFs(
                     isAutoFocus = false,
                     imeAction = ImeAction.Done,
                     triggerReinit = triggerReinit.value,
+                )
+
+                FormPaddingSectionSection()
+
+                FormButtonSymbol(
+                    title = state.iconTitle,
+                    symbol = state.symbol,
+                    color = c.secondaryText,
+                    withArrow = true,
+                    isFirst = true,
+                    isLast = false,
+                    onClick = {
+                        navigationFs.push {
+                            SymbolPickerFs(
+                                onPick = { symbol ->
+                                    vm.setSymbol(symbol)
+                                },
+                            )
+                        }
+                    },
+                )
+
+                FormSwitch(
+                    title = state.onHomeTitle,
+                    isEnabled = state.onHome,
+                    isFirst = false,
+                    isLast = true,
+                    modifier = Modifier,
+                    onChange = { newValue ->
+                        vm.setOnHome(newValue)
+                    },
                 )
 
                 //

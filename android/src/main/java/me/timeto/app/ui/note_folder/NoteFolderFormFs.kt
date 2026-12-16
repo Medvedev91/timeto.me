@@ -36,7 +36,7 @@ fun NoteFolderFormFs(
     val navigationFs = LocalNavigationFs.current
     val navigationLayer = LocalNavigationLayer.current
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         NoteFolderFormVm(
             noteFolderDb = noteFolderDb,
         )

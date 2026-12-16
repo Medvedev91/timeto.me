@@ -13,24 +13,27 @@ struct ShortcutFormSheet: View {
             )
         }) { vm, state in
             let state = vm.state.value as! ShortcutFormVm.State
-            ShortcutFormSheetInner(
+            ShortcutFormSheetLocal(
                 vm: vm,
                 state: state,
                 name: state.name,
                 uri: state.uri,
+                onHome: state.onHome,
                 onSave: onSave
             )
         }
     }
 }
 
-private struct ShortcutFormSheetInner: View {
+private struct ShortcutFormSheetLocal: View {
     
     let vm: ShortcutFormVm
     let state: ShortcutFormVm.State
     
     @State var name: String
     @State var uri: String
+    
+    @State var onHome: Bool
     
     let onSave: (ShortcutDb) -> Void
     
@@ -50,6 +53,38 @@ private struct ShortcutFormSheetInner: View {
                 )
                 .onChange(of: name) { _, new in
                     vm.setName(name: new)
+                }
+            }
+            
+            Section {
+                
+                NavigationLinkSheet(
+                    label: {
+                        HStack {
+                            Text(state.iconTitle)
+                                .foregroundColor(.primary)
+                            Spacer()
+                            FormButtonSymbolView(
+                                symbol: state.symbol,
+                                color: .secondary,
+                            )
+                        }
+                    },
+                    sheet: {
+                        SymbolPickerSheet(
+                            onPick: { symbol in
+                                vm.setSymbol(symbol: symbol)
+                            }
+                        )
+                    },
+                )
+                
+                Toggle(
+                    state.onHomeTitle,
+                    isOn: $onHome,
+                )
+                .onChange(of: onHome) { _, newValue in
+                    vm.setOnHome(onHome: newValue)
                 }
             }
             

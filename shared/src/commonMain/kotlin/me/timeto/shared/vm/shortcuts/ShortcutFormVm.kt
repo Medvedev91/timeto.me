@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.update
 import me.timeto.shared.db.ShortcutDb
 import me.timeto.shared.launchExIo
 import me.timeto.shared.DialogsManager
+import me.timeto.shared.Symbol
 import me.timeto.shared.UiException
 import me.timeto.shared.vm.Vm
 
@@ -15,7 +16,9 @@ class ShortcutFormVm(
     data class State(
         val shortcutDb: ShortcutDb?,
         val name: String,
+        val symbol: Symbol,
         val uri: String,
+        val onHome: Boolean,
     ) {
 
         val title: String =
@@ -29,6 +32,9 @@ class ShortcutFormVm(
 
         val deleteText = "Delete Shortcut"
 
+        val iconTitle = "Icon"
+        val onHomeTitle = "Display on Home Screen"
+
         val nameHeader = "SHORTCUT NAME"
         val namePlaceholder = "Name"
 
@@ -40,7 +46,9 @@ class ShortcutFormVm(
         State(
             shortcutDb = shortcutDb,
             name = shortcutDb?.name ?: "",
+            symbol = shortcutDb?.symbolOrDefault() ?: ShortcutDb.defaultSymbol,
             uri = shortcutDb?.uri ?: "",
+            onHome = shortcutDb?.onHome ?: false,
         )
     )
 
@@ -48,8 +56,16 @@ class ShortcutFormVm(
         state.update { it.copy(name = name) }
     }
 
+    fun setSymbol(symbol: Symbol) {
+        state.update { it.copy(symbol = symbol) }
+    }
+
     fun setUri(uri: String) {
         state.update { it.copy(uri = uri) }
+    }
+
+    fun setOnHome(onHome: Boolean) {
+        state.update { it.copy(onHome = onHome) }
     }
 
     fun prepUriForAndroidPackage(androidPackage: String): String {
@@ -62,12 +78,24 @@ class ShortcutFormVm(
     ): Unit = launchExIo {
         try {
             val name: String = state.value.name
+            val symbol: Symbol = state.value.symbol
             val uri: String = state.value.uri
+            val onHome: Boolean = state.value.onHome
             val oldShortcutDb: ShortcutDb? = state.value.shortcutDb
             val newShortcutDb: ShortcutDb = if (oldShortcutDb != null)
-                oldShortcutDb.updateWithValidation(name = name, uri = uri)
+                oldShortcutDb.updateWithValidation(
+                    name = name,
+                    symbol = symbol,
+                    uri = uri,
+                    onHome = onHome,
+                )
             else
-                ShortcutDb.insertWithValidation(name = name, uri = uri)
+                ShortcutDb.insertWithValidation(
+                    name = name,
+                    symbol = symbol,
+                    uri = uri,
+                    onHome = onHome,
+                )
             onUi { onSuccess(newShortcutDb) }
         } catch (e: UiException) {
             dialogsManager.alert(e.uiMessage)

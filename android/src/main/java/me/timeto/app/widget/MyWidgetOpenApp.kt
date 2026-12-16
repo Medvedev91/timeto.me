@@ -51,6 +51,12 @@ object MyWidgetOpenApp {
                 raw.startsWith("open-note-folder:") -> OpenNoteFolder(
                     noteFolderId = raw.split(":")[1].toInt(),
                 )
+                raw.startsWith("open-checklist:") -> OpenChecklist(
+                    checklistId = raw.split(":")[1].toInt(),
+                )
+                raw.startsWith("open-shortcut:") -> OpenShortcut(
+                    shortcutId = raw.split(":")[1].toInt(),
+                )
                 else -> {
                     reportApi("MyWidgetOpenApp.AppAction.parse(): Invalid App Action $raw")
                     return null
@@ -71,5 +77,13 @@ object MyWidgetOpenApp {
         data class OpenNoteFolder(
             val noteFolderId: Int,
         ) : AppAction("open-note-folder:$noteFolderId")
+
+        data class OpenChecklist(
+            val checklistId: Int,
+        ) : AppAction("open-checklist:$checklistId")
+
+        data class OpenShortcut(
+            val shortcutId: Int,
+        ) : AppAction("open-shortcut:$shortcutId")
     }
 }

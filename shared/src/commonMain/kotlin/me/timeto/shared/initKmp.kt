@@ -45,6 +45,7 @@ internal fun initKmp(
         ChecklistSQAdapter = ChecklistSQ.Adapter(
             IntColumnAdapter,
             IntColumnAdapter,
+            IntColumnAdapter,
         ),
         EventSQAdapter = EventSQ.Adapter(
             IntColumnAdapter,
@@ -69,6 +70,7 @@ internal fun initKmp(
             IntColumnAdapter,
         ),
         ShortcutSQAdapter = ShortcutSQ.Adapter(
+            IntColumnAdapter,
             IntColumnAdapter,
         ),
         TaskFolderSqAdapter = TaskFolderSq.Adapter(

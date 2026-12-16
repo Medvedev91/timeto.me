@@ -17,10 +17,15 @@ import kotlin.coroutines.cancellation.CancellationException
 data class ChecklistDb(
     val id: Int,
     val name: String,
+    val symbol_raw: String,
     val reset_day: Int,
+    val on_home: Int,
 ) : Backupable__Item {
 
     companion object : Backupable__Holder {
+
+        val defaultSymbol: Symbol =
+            Symbol.Icon.IconEnum.checkmark_circle.toIcon()
 
         fun anyChangeFlow(): Flow<*> =
             db.checklistQueries.anyChange().asFlow()
@@ -35,7 +40,9 @@ data class ChecklistDb(
         @Throws(UiException::class, CancellationException::class)
         suspend fun insertWithValidation(
             name: String,
+            symbol: Symbol,
             isResetOnDayStarts: Boolean,
+            onHome: Boolean,
         ): ChecklistDb = dbIo {
             val todayDso: Int = DayStartOffsetUtils.getToday()
             db.transactionWithResult {
@@ -49,7 +56,9 @@ data class ChecklistDb(
                 val sqModel = ChecklistSQ(
                     id = nextId,
                     name = nameValidated,
+                    symbol_raw = symbol.raw,
                     reset_day = if (isResetOnDayStarts) todayDso else 0,
+                    on_home = onHome.toInt10(),
                 )
                 db.checklistQueries.insert(sqModel)
                 sqModel.toDb()
@@ -69,13 +78,21 @@ data class ChecklistDb(
                     id = j.getInt(0),
                     name = j.getString(1),
                     reset_day = j.getInt(2),
+                    on_home = j.getInt(3),
+                    symbol_raw = j.getString(4),
                 )
             )
         }
     }
 
+    fun symbolOrDefault(): Symbol =
+        Symbol.fromRawOrNull(symbol_raw) ?: defaultSymbol
+
     val isResetOnDayStarts: Boolean =
         reset_day > 0
+
+    val onHome: Boolean =
+        on_home.toBoolean10()
 
     suspend fun resetIfNeeded(todayWithDayStartOffset: Int) {
         if (!isResetOnDayStarts)
@@ -95,7 +112,9 @@ data class ChecklistDb(
     @Throws(UiException::class, CancellationException::class)
     suspend fun updateWithValidation(
         name: String,
+        symbol: Symbol,
         isResetOnDayStarts: Boolean,
+        onHome: Boolean,
     ): ChecklistDb = dbIo {
         val todayDso: Int = DayStartOffsetUtils.getToday()
         db.transactionWithResult {
@@ -106,7 +125,9 @@ data class ChecklistDb(
             db.checklistQueries.updateById(
                 id = id,
                 name = nameValidated,
+                symbol_raw = symbol.raw,
                 reset_day = resetDay,
+                on_home = onHome.toInt10(),
             )
             db.checklistQueries.selectAsc()
                 .asList { toDb() }
@@ -126,7 +147,7 @@ data class ChecklistDb(
         id.toString()
 
     override fun backupable__backup(): JsonElement = listOf(
-        id, name, reset_day,
+        id, name, reset_day, on_home, symbol_raw,
     ).toJsonArray()
 
     override fun backupable__update(json: JsonElement) {
@@ -135,6 +156,8 @@ data class ChecklistDb(
             id = j.getInt(0),
             name = j.getString(1),
             reset_day = j.getInt(2),
+            on_home = j.getInt(3),
+            symbol_raw = j.getString(4),
         )
     }
 
@@ -169,5 +192,9 @@ private fun validateNameRaw(
 ///
 
 private fun ChecklistSQ.toDb() = ChecklistDb(
-    id = id, name = name, reset_day = reset_day,
+    id = id,
+    name = name,
+    symbol_raw = symbol_raw,
+    reset_day = reset_day,
+    on_home = on_home,
 )

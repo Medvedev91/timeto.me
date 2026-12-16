@@ -57,6 +57,9 @@ private extension Symbol.Icon {
         case .pin: "pin.fill"
         case .magnifyingglass: "magnifyingglass"
         case .gear: "gear"
+        case .checkmarkCircle: "checkmark.circle"
+        case .pointer: "pointer.arrow"
+        case .basket: "basket.fill"
         case .question: "questionmark"
         default: "questionmark"
         }

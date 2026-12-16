@@ -13,10 +13,11 @@ struct ChecklistFormSheet: View {
             ChecklistFormVm(checklistDb: checklistDb)
         }) { vm, state in
             let state = vm.state.value as! ChecklistFormVm.State
-            ChecklistFormSheetInner(
+            ChecklistFormSheetLocal(
                 vm: vm,
                 state: state,
                 name: state.name,
+                onHome: state.onHome,
                 isResetOnDayStarts: state.isResetOnDayStarts,
                 onSave: onSave,
                 onDelete: onDelete,
@@ -25,12 +26,13 @@ struct ChecklistFormSheet: View {
     }
 }
 
-private struct ChecklistFormSheetInner: View {
+private struct ChecklistFormSheetLocal: View {
     
     let vm: ChecklistFormVm
     let state: ChecklistFormVm.State
     
     @State var name: String
+    @State var onHome: Bool
     @State var isResetOnDayStarts: Bool
     
     let onSave: (ChecklistDb) -> Void
@@ -56,6 +58,36 @@ private struct ChecklistFormSheetInner: View {
             }
             
             Section {
+                
+                NavigationLinkSheet(
+                    label: {
+                        HStack {
+                            Text(state.iconTitle)
+                                .foregroundColor(.primary)
+                            Spacer()
+                            FormButtonSymbolView(
+                                symbol: state.symbol,
+                                color: .secondary,
+                            )
+                        }
+                    },
+                    sheet: {
+                        SymbolPickerSheet(
+                            onPick: { symbol in
+                                vm.setSymbol(symbol: symbol)
+                            }
+                        )
+                    },
+                )
+                
+                Toggle(
+                    state.onHomeTitle,
+                    isOn: $onHome,
+                )
+                .onChange(of: onHome) { _, newValue in
+                    vm.setOnHome(onHome: newValue)
+                }
+                
                 Toggle(
                     "Reset at Start of Day",
                     isOn: $isResetOnDayStarts,

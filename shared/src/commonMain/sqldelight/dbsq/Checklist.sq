@@ -3,14 +3,18 @@ import kotlin.Int;
 CREATE TABLE ChecklistSQ (
     id INTEGER AS Int NOT NULL PRIMARY KEY,
     name TEXT NOT NULL,
-    reset_day INTEGER AS Int NOT NULL
+    reset_day INTEGER AS Int NOT NULL,
+    on_home INTEGER AS Int NOT NULL,
+    symbol_raw TEXT NOT NULL
 );
 
 --
 -- Select
 
 anyChange:
-SELECT id FROM ChecklistSQ LIMIT 1;
+SELECT id
+FROM ChecklistSQ
+LIMIT 1;
 
 selectAsc:
 SELECT *
@@ -29,7 +33,7 @@ VALUES ?;
 
 updateById:
 UPDATE ChecklistSQ
-SET name=?, reset_day=?
+SET name=?, reset_day=?, on_home=?, symbol_raw=?
 WHERE id=?;
 
 updateResetDayById:

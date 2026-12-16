@@ -5,23 +5,31 @@ import dbsq.ShortcutSQ
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
+import me.timeto.shared.Symbol
 import me.timeto.shared.backups.Backupable__Holder
 import me.timeto.shared.backups.Backupable__Item
 import me.timeto.shared.getInt
 import me.timeto.shared.getString
 import me.timeto.shared.toJsonArray
 import me.timeto.shared.UiException
+import me.timeto.shared.toBoolean10
+import me.timeto.shared.toInt10
 import kotlin.coroutines.cancellation.CancellationException
 
 data class ShortcutDb(
     val id: Int,
     val name: String,
+    val symbol_raw: String,
     val uri: String,
+    val on_home: Int,
 ) : Backupable__Item {
 
     companion object : Backupable__Holder {
 
         const val ANDROID_PACKAGE_PREFIX = "app://"
+
+        val defaultSymbol: Symbol =
+            Symbol.Icon.IconEnum.pointer.toIcon()
 
         fun anyChangeFlow(): Flow<*> =
             db.shortcutQueries.anyChange().asFlow()
@@ -40,7 +48,9 @@ data class ShortcutDb(
         @Throws(UiException::class, CancellationException::class)
         suspend fun insertWithValidation(
             name: String,
+            symbol: Symbol,
             uri: String,
+            onHome: Boolean,
         ): ShortcutDb = dbIo {
             db.transactionWithResult {
                 val newId: Int =
@@ -48,7 +58,9 @@ data class ShortcutDb(
                 val sqModel = ShortcutSQ(
                     id = newId,
                     name = validateNameRaw(name, exIds = setOf()),
+                    symbol_raw = symbol.raw,
                     uri = validateUriRaw(uri),
+                    on_home = onHome.toInt10(),
                 )
                 db.shortcutQueries.insert(sqModel)
                 sqModel.toDb()
@@ -68,15 +80,25 @@ data class ShortcutDb(
                     id = j.getInt(0),
                     name = j.getString(1),
                     uri = j.getString(2),
+                    on_home = j.getInt(3),
+                    symbol_raw = j.getString(4),
                 )
             )
         }
     }
 
+    fun symbolOrDefault(): Symbol =
+        Symbol.fromRawOrNull(symbol_raw) ?: defaultSymbol
+
+    val onHome: Boolean =
+        on_home.toBoolean10()
+
     @Throws(UiException::class, CancellationException::class)
     suspend fun updateWithValidation(
         name: String,
+        symbol: Symbol,
         uri: String,
+        onHome: Boolean,
     ): ShortcutDb = dbIo {
         db.transactionWithResult {
             val validatedName: String =
@@ -86,11 +108,15 @@ data class ShortcutDb(
             db.shortcutQueries.updateById(
                 id = id,
                 name = validatedName,
+                symbol_raw = symbol.raw,
                 uri = validatedUri,
+                on_home = onHome.toInt10(),
             )
             this@ShortcutDb.copy(
                 name = validatedName,
+                symbol_raw = symbol.raw,
                 uri = validatedUri,
+                on_home = onHome.toInt10(),
             )
         }
     }
@@ -102,10 +128,11 @@ data class ShortcutDb(
     //
     // Backupable Item
 
-    override fun backupable__getId(): String = id.toString()
+    override fun backupable__getId(): String =
+        id.toString()
 
     override fun backupable__backup(): JsonElement = listOf(
-        id, name, uri
+        id, name, uri, on_home, symbol_raw,
     ).toJsonArray()
 
     override fun backupable__update(json: JsonElement) {
@@ -114,6 +141,8 @@ data class ShortcutDb(
             id = j.getInt(0),
             name = j.getString(1),
             uri = j.getString(2),
+            on_home = j.getInt(3),
+            symbol_raw = j.getString(4),
         )
     }
 
@@ -156,5 +185,9 @@ private fun validateUriRaw(uri: String): String {
 ///
 
 private fun ShortcutSQ.toDb() = ShortcutDb(
-    id = id, name = name, uri = uri,
+    id = id,
+    name = name,
+    symbol_raw = symbol_raw,
+    uri = uri,
+    on_home = on_home,
 )

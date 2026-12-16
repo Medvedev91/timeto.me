@@ -12,6 +12,7 @@ import me.timeto.shared.db.ChecklistItemDb
 import me.timeto.shared.db.EventDb
 import me.timeto.shared.db.NoteFolderDb
 import me.timeto.shared.db.RepeatingDb
+import me.timeto.shared.db.ShortcutDb
 import me.timeto.shared.db.TaskDb
 import me.timeto.shared.db.TaskFolderDb
 import me.timeto.shared.vm.home.HomeMode
@@ -60,6 +61,8 @@ data class WidgetUi(
             val allTaskFoldersUi: List<TaskFolderUi> = TaskFolderDb.selectAllSorted().map {
                 TaskFolderUi(it, it.selectActivityDbOrNullCached())
             }
+            val allChecklistsDb: List<ChecklistDb> = ChecklistDb.selectAsc()
+            val allShortcutsDb: List<ShortcutDb> = ShortcutDb.selectAsc()
             val homeNoteFoldersUi: List<NoteFolderUi> = NoteFolderDb.selectAllSorted()
                 .filter { it.onHome }
                 .map { NoteFolderUi(it) }
@@ -113,6 +116,8 @@ data class WidgetUi(
                     homeMode = homeMode,
                     taskFoldersUi = allTaskFoldersUi.homeTasksFoldersSorted(),
                     noteFoldersUi = homeNoteFoldersUi,
+                    checklistsDb = allChecklistsDb.filter { it.onHome },
+                    shortcutsDb = allShortcutsDb.filter { it.onHome },
                 ),
                 widgetChecklistUi = widgetChecklistUi,
                 homeButtonsUi = homeButtonsUi,

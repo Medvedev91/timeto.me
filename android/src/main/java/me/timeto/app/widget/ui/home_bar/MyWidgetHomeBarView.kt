@@ -2,6 +2,8 @@ package me.timeto.app.widget.ui.home_bar
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
@@ -21,8 +23,11 @@ import me.timeto.app.widget.MyWidgetOpenApp
 import me.timeto.app.widget.ui.myWidgetHPadding
 import me.timeto.app.widget.ui.myWidgetItemHeight
 import me.timeto.app.widget.ui.myWidgetPrimaryFontSize
+import me.timeto.app.widget.ui.symbol.MyWidgetSymbolView
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.bar.HomeBarUi
+
+private val defaultButtonColor: Color = c.gray2
 
 @Composable
 fun MyWidgetHomeBarView(
@@ -70,7 +75,7 @@ fun MyWidgetHomeBarView(
             MyWidgetHomeBarTaskFolderButton(
                 taskFolderUi = taskFolderUi,
                 color = when {
-                    taskFolderUi.taskFolderDb.id != activeFolderId -> c.gray2
+                    taskFolderUi.taskFolderDb.id != activeFolderId -> defaultButtonColor
                     else -> taskFolderUi.colorRgba.toColor()
                 },
                 glanceModifier = GlanceModifier,
@@ -89,7 +94,7 @@ fun MyWidgetHomeBarView(
             MyWidgetHomeBarNoteFolderButton(
                 noteFolderUi = noteFolderUi,
                 color = when {
-                    noteFolderUi.noteFolderDb.id != activeFolderId -> c.gray2
+                    noteFolderUi.noteFolderDb.id != activeFolderId -> defaultButtonColor
                     else -> c.blue
                 },
                 onClickAction = MyWidgetOpenApp.buildAction(
@@ -101,8 +106,50 @@ fun MyWidgetHomeBarView(
             )
         }
 
+        homeBarUi.checklistsDb.forEach { checklistDb ->
+            MyWidgetHomeBarIconButton(
+                onClickAction = MyWidgetOpenApp.buildAction(
+                    context = context,
+                    appAction = MyWidgetOpenApp.AppAction.OpenChecklist(
+                        checklistId = checklistDb.id,
+                    ),
+                ),
+                glanceModifier = GlanceModifier,
+            ) {
+                MyWidgetSymbolView(
+                    symbol = remember(checklistDb.symbol_raw) { checklistDb.symbolOrDefault() },
+                    color = defaultButtonColor,
+                    letterSize = myWidgetHomeBarLetterSize,
+                    iconSize = myWidgetHomeBarIconSize,
+                    emojiSize = myWidgetHomeBarLetterSize,
+                    glanceModifier = GlanceModifier,
+                )
+            }
+        }
+
+        homeBarUi.shortcutsDb.forEach { shortcutDb ->
+            MyWidgetHomeBarIconButton(
+                onClickAction = MyWidgetOpenApp.buildAction(
+                    context = context,
+                    appAction = MyWidgetOpenApp.AppAction.OpenShortcut(
+                        shortcutId = shortcutDb.id,
+                    ),
+                ),
+                glanceModifier = GlanceModifier,
+            ) {
+                MyWidgetSymbolView(
+                    symbol = remember { shortcutDb.symbolOrDefault() },
+                    color = defaultButtonColor,
+                    letterSize = myWidgetHomeBarLetterSize,
+                    iconSize = myWidgetHomeBarIconSize,
+                    emojiSize = myWidgetHomeBarLetterSize,
+                    glanceModifier = GlanceModifier,
+                )
+            }
+        }
+
         MyWidgetHomeBarCalendarButton(
-            color = c.gray2,
+            color = defaultButtonColor,
             onClickAction = MyWidgetOpenApp.buildAction(
                 context = context,
                 appAction = MyWidgetOpenApp.AppAction.OpenCalendar,

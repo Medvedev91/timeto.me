@@ -14,6 +14,7 @@ import me.timeto.app.ui.Screen
 import me.timeto.app.ui.form.button.FormButton
 import me.timeto.app.ui.form.FormInput
 import me.timeto.app.ui.form.FormSwitch
+import me.timeto.app.ui.form.button.FormButtonSymbol
 import me.timeto.app.ui.form.padding.FormPaddingTop
 import me.timeto.app.ui.form.padding.FormPaddingSectionSection
 import me.timeto.app.ui.header.Header
@@ -21,6 +22,7 @@ import me.timeto.app.ui.header.HeaderActionButton
 import me.timeto.app.ui.header.HeaderCancelButton
 import me.timeto.app.ui.navigation.LocalNavigationFs
 import me.timeto.app.ui.navigation.LocalNavigationLayer
+import me.timeto.app.ui.symbol.SymbolPickerFs
 import me.timeto.shared.db.ChecklistDb
 import me.timeto.shared.vm.checklists.form.ChecklistFormVm
 
@@ -34,7 +36,7 @@ fun ChecklistFormFs(
     val navigationFs = LocalNavigationFs.current
     val navigationLayer = LocalNavigationLayer.current
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         ChecklistFormVm(
             checklistDb = checklistDb,
         )
@@ -94,11 +96,42 @@ fun ChecklistFormFs(
             }
 
             item {
+
                 FormPaddingSectionSection()
+
+                FormButtonSymbol(
+                    title = state.iconTitle,
+                    symbol = state.symbol,
+                    color = c.secondaryText,
+                    withArrow = true,
+                    isFirst = true,
+                    isLast = false,
+                    onClick = {
+                        navigationFs.push {
+                            SymbolPickerFs(
+                                onPick = { symbol ->
+                                    vm.setSymbol(symbol)
+                                },
+                            )
+                        }
+                    },
+                )
+
+                FormSwitch(
+                    title = state.onHomeTitle,
+                    isEnabled = state.onHome,
+                    isFirst = false,
+                    isLast = false,
+                    modifier = Modifier,
+                    onChange = { newValue ->
+                        vm.setOnHome(newValue)
+                    },
+                )
+
                 FormSwitch(
                     title = "Reset at Start of Day",
                     isEnabled = state.isResetOnDayStarts,
-                    isFirst = true,
+                    isFirst = false,
                     isLast = true,
                     modifier = Modifier,
                     onChange = { newValue ->
