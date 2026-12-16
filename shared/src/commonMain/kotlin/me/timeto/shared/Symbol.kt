@@ -61,6 +61,7 @@ sealed class Symbol(
             gear("gear"),
             checkmark_circle("checkmark_circle"),
             pointer("pointer"),
+            basket("basket"),
             question("question");
 
             fun toIcon(): Icon =
