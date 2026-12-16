@@ -198,6 +198,20 @@ private struct HomeScreenLocal: View {
                 vm.updateTaskFolderById(taskFolderId: taskFolderId.toInt32())
             case .NoteFolder(let noteFolderId):
                 vm.updateNoteFolderById(noteFolderId: noteFolderId.toInt32())
+            case .Checklist(let checklistId):
+                Task {
+                    let checklistDb: ChecklistDb? =
+                    try await ChecklistDb.companion.selectAsc().first { $0.id.toInt() == checklistId }
+                    if let checklistDb = checklistDb {
+                        navigation.push(.checklist(checklistDb: checklistDb, maxLines: 999, onDelete: {}))
+                    }
+                }
+            case .Shortcut(let shortcutId):
+                Task {
+                    let shortcutDb: ShortcutDb? =
+                    try await ShortcutDb.companion.selectAsc().first { $0.id.toInt() == shortcutId }
+                    shortcutDb?.performUi()
+                }
             case .Calendar:
                 navigation.fullScreen {
                     CalendarTabsView()
