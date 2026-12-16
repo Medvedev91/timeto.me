@@ -1,6 +1,8 @@
 import SwiftUI
 import shared
 
+private let defaultColor = Color(.systemGray2)
+
 struct HomeBarView: View {
     
     let homeBarUi: HomeBarUi
@@ -57,7 +59,7 @@ struct HomeBarView: View {
                 let activeFolderId: Int32? = (homeBarUi.homeMode as? HomeMode.TaskFolder)?.taskFolderDb.id
                 HomeBarTaskFolderButton(
                     taskFolderUi: taskFolderUi,
-                    color: taskFolderUi.taskFolderDb.id != activeFolderId ? Color(.systemGray2) : taskFolderUi.colorRgba.toColor(),
+                    color: taskFolderUi.taskFolderDb.id != activeFolderId ? defaultColor : taskFolderUi.colorRgba.toColor(),
                     onClick: {
                         changeTaskFolder(taskFolderUi)
                     },
@@ -68,7 +70,7 @@ struct HomeBarView: View {
                 let activeFolderId: Int32? = (homeBarUi.homeMode as? HomeMode.NoteFolder)?.noteFolderDb.id
                 HomeBarNoteFolderButton(
                     noteFolderUi: noteFolderUi,
-                    color: noteFolderUi.noteFolderDb.id != activeFolderId ? Color(.systemGray2) : .blue,
+                    color: noteFolderUi.noteFolderDb.id != activeFolderId ? defaultColor : .blue,
                     onClick: {
                         changeNoteFolder(noteFolderUi)
                     },
@@ -76,7 +78,7 @@ struct HomeBarView: View {
             }
             
             HomeBarCalendarButton(
-                color: Color(.systemGray2),
+                color: defaultColor,
                 onClick: {
                     navigation.fullScreen {
                         CalendarTabsView()
