@@ -32,6 +32,7 @@ class WhatsNewVm : Vm<WhatsNewVm.State>() {
     companion object {
 
         val historyItemsUi: List<HistoryItemUi> = listOf(
+            HistoryItemUi(20804, "Checklist/Shortcut on Home Screen", text = "Checklist or Shortcut Settings -> Display on Home Screen."),
             HistoryItemUi(20715, "Improvements", text = h20260919Text),
             HistoryItemUi(20699, "Widgets"),
             HistoryItemUi(20665, "Zen Mode", text = "Just rotate the device to enter Zen Mode."),
