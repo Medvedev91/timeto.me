@@ -30,10 +30,12 @@ import me.timeto.app.askAQuestion
 import me.timeto.app.openGooglePlayAppPage
 import me.timeto.app.openNotificationSettings
 import me.timeto.app.showOpenSource
+import me.timeto.app.toColor
 import me.timeto.app.ui.HStack
 import me.timeto.app.ui.LifecycleListener
 import me.timeto.app.ui.Screen
 import me.timeto.app.ui.activity_form.ActivityFormFs
+import me.timeto.app.ui.air.AirFs
 import me.timeto.app.ui.c
 import me.timeto.app.ui.whats_new.WhatsNewFs
 import me.timeto.app.ui.checklists.form.ChecklistFormFs
@@ -100,7 +102,7 @@ fun SettingsScreen(
             isLiveUpdatesSystemEnabled.value = isLiveUpdatesSystemEnabled()
     }
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         SettingsVm()
     }
 
@@ -206,13 +208,29 @@ fun SettingsScreen(
             }
 
             //
-            // Repeatings
+            // On-Air, Repeatings
 
             item {
+
                 FormPaddingSectionSection()
+
+                FormButton(
+                    title = "On-Air",
+                    isFirst = true,
+                    isLast = false,
+                    note = state.onAirNote,
+                    noteColor = state.onAirNoteColor.toColor(),
+                    withArrow = true,
+                    onClick = {
+                        navigationFs.push {
+                            AirFs()
+                        }
+                    },
+                )
+
                 FormButton(
                     title = "Repeating Tasks",
-                    isFirst = true,
+                    isFirst = false,
                     isLast = true,
                     withArrow = true,
                     onClick = {
