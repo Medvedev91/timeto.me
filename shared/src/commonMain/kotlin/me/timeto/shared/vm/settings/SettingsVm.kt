@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.update
 import me.timeto.shared.backups.AutoBackup
 import me.timeto.shared.backups.Backup
 import me.timeto.shared.Cache
+import me.timeto.shared.ColorEnum
 import me.timeto.shared.DayStartOffsetUtils
 import me.timeto.shared.HomeButtonSort
 import me.timeto.shared.SystemInfo
@@ -21,6 +22,7 @@ import me.timeto.shared.reportApi
 import me.timeto.shared.combine
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.KvDb.Companion.isZenModeEnabled
+import me.timeto.shared.db.KvDb.Companion.onAir
 import me.timeto.shared.db.NoteFolderDb
 import me.timeto.shared.textFeatures
 import me.timeto.shared.toTimerHintNote
@@ -45,6 +47,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
         val feedbackSubject: String,
         val autoBackupTimeString: String,
         val privacyEmoji: String?,
+        val onAir: Boolean,
     ) {
 
         val headerTitle = "timeto.me"
@@ -64,6 +67,11 @@ class SettingsVm : Vm<SettingsVm.State>() {
                 note = dayStartSecondsToString(hour * 3_600)
             )
         }
+
+        val onAirNote: String =
+            if (onAir) "On the Air" else "Off"
+        val onAirNoteColor: ColorEnum =
+            if (onAir) ColorEnum.green else ColorEnum.red
 
         val infoText: String = run {
             val systemInfo = SystemInfo.instance
@@ -88,6 +96,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             feedbackSubject = DEFAULT_FEEDBACK_SUBJECT,
             autoBackupTimeString = prepAutoBackupTimeString(AutoBackup.lastTimeCache.value),
             privacyEmoji = KvDb.KEY.IS_SENDING_REPORTS.selectOrNullCached().privacyEmojiOrNull(),
+            onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir()
         )
     )
 
@@ -101,6 +110,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             KvDb.KEY.DAY_START_OFFSET_SECONDS.selectOrNullFlow(),
             KvDb.KEY.IS_SENDING_REPORTS.selectOrNullFlow(),
             AutoBackup.lastTimeCache,
+            KvDb.KEY.ON_AIR.selectOrNullFlow(),
             KvDb.KEY.FEEDBACK_SUBJECT.selectStringOrNullFlow(),
         ) { activitiesDb: List<ActivityDb>,
             checklistsDb: List<ChecklistDb>,
@@ -109,6 +119,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             dayStartOffsetSeconds: KvDb?,
             isSendingReports: KvDb?,
             autoBackupLastTime: UnixTime?,
+            onAir: KvDb?,
             feedbackSubject: String? ->
             state.update {
                 it.copy(
@@ -119,6 +130,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
                     dayStartSeconds = dayStartOffsetSeconds.asDayStartOffsetSeconds(),
                     privacyEmoji = isSendingReports.privacyEmojiOrNull(),
                     autoBackupTimeString = prepAutoBackupTimeString(autoBackupLastTime),
+                    onAir = onAir.onAir(),
                     feedbackSubject = feedbackSubject ?: DEFAULT_FEEDBACK_SUBJECT,
                 )
             }
