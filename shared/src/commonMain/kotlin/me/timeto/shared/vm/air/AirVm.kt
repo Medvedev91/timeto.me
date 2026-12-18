@@ -17,7 +17,9 @@ import me.timeto.shared.ColorEnum
 import me.timeto.shared.db.KvDb
 import me.timeto.shared.db.KvDb.Companion.onAir
 import me.timeto.shared.getString
+import me.timeto.shared.ioScope
 import me.timeto.shared.launchEx
+import me.timeto.shared.onEachExIn
 import me.timeto.shared.reportApi
 import me.timeto.shared.vm.Vm
 
@@ -31,7 +33,7 @@ class AirVm : Vm<AirVm.State>() {
 
         val title = "On-Air"
         val actionButtonText: String =
-            if (onAir) "Off" else "Go On the Air"
+            if (onAir) "Go Off" else "Go On the Air"
         val actionButtonColorEnum: ColorEnum =
             if (onAir) ColorEnum.red else ColorEnum.green
     }
@@ -48,6 +50,9 @@ class AirVm : Vm<AirVm.State>() {
         val scopeVm = scopeVm()
         scopeVm.launchEx {
             syncStreamers()
+        }
+        KvDb.KEY.ON_AIR.selectOrNullFlow().onEachExIn(scopeVm) { kvDb ->
+            state.update { it.copy(onAir = kvDb.onAir()) }
         }
     }
 
