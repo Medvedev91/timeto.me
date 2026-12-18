@@ -60,6 +60,9 @@ data class KvDb(
         fun KvDb?.isZenModeEnabled(): Boolean =
             this?.value?.toBoolean10() ?: true
 
+        fun KvDb?.onAir(): Boolean =
+            this?.value?.toBoolean10() ?: false
+
         suspend fun upsertIsSendingReports(isSendingReports: Boolean) {
             val time: Int = if (isSendingReports) time() else (-time())
             KEY.IS_SENDING_REPORTS.upsertInt(time)
@@ -95,6 +98,7 @@ data class KvDb(
         ZEN_MODE_ENABLED,
         ZEN_MODE_CHECKLISTS_VISIBILITY,
         DOC_FORCE_READ_TIME,
+        ON_AIR,
         IOS_WIDGET_UPDATE_ID;
 
         // selectOrNull..
