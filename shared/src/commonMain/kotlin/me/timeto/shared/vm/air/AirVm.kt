@@ -1,0 +1,98 @@
+package me.timeto.shared.vm.air
+
+import io.ktor.client.HttpClient
+import io.ktor.client.request.get
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import io.ktor.utils.io.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import me.timeto.shared.ColorEnum
+import me.timeto.shared.db.KvDb
+import me.timeto.shared.db.KvDb.Companion.onAir
+import me.timeto.shared.getString
+import me.timeto.shared.launchEx
+import me.timeto.shared.reportApi
+import me.timeto.shared.vm.Vm
+
+class AirVm : Vm<AirVm.State>() {
+
+    data class State(
+        val onAir: Boolean,
+        val streamersUi: List<StreamerUi>,
+        val errorText: String?,
+    ) {
+
+        val title = "On-Air"
+        val actionButtonText: String =
+            if (onAir) "Off" else "Go On the Air"
+        val actionButtonColorEnum: ColorEnum =
+            if (onAir) ColorEnum.red else ColorEnum.green
+    }
+
+    override val state: MutableStateFlow<State> = MutableStateFlow(
+        State(
+            onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
+            streamersUi = emptyList(),
+            errorText = null,
+        )
+    )
+
+    init {
+        val scopeVm = scopeVm()
+        scopeVm.launchEx {
+            syncStreamers()
+        }
+    }
+
+    private suspend fun syncStreamers() {
+        state.update { it.copy(errorText = null) }
+        try {
+            HttpClient().use { client ->
+                val token: String =
+                    KvDb.selectTokenOrNullSafe() ?: ""
+                val httpResponse: HttpResponse =
+                    client.get("https://api.timeto.me/air/getStreamers?token=$token")
+                val rawJson: String =
+                    httpResponse.bodyAsText()
+                val j: JsonObject =
+                    Json.parseToJsonElement(rawJson).jsonObject
+                if (j.getString("status") != "success")
+                    throw Exception("status != success\n$rawJson")
+                val jData: JsonObject =
+                    j.jsonObject["data"]!!.jsonObject
+                val streamersUi: List<StreamerUi> = jData["streamers"]!!.jsonArray
+                    .map { it.jsonObject }
+                    .map { jStreamer ->
+                        StreamerUi(
+                            id = jStreamer["id"]!!.jsonPrimitive.int,
+                            name = jStreamer["name"]!!.jsonPrimitive.content,
+                            note = jStreamer["note"]!!.jsonPrimitive.content,
+                        )
+                    }
+                state.update {
+                    it.copy(streamersUi = streamersUi)
+                }
+            }
+        } catch (e: Throwable) {
+            if (e is CancellationException)
+                return
+            reportApi("AirVm.syncStreamers(): ${e.message}")
+            state.update { it.copy(errorText = "Loading Error") }
+        }
+    }
+
+    ///
+
+    data class StreamerUi(
+        val id: Int,
+        val name: String,
+        val note: String,
+    )
+}
