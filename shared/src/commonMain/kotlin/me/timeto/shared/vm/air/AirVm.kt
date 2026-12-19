@@ -6,6 +6,8 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.utils.io.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -15,11 +17,11 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import me.timeto.shared.ColorEnum
 import me.timeto.shared.db.KvDb
+import me.timeto.shared.db.KvDb.Companion.airName
 import me.timeto.shared.db.KvDb.Companion.onAir
 import me.timeto.shared.getString
 import me.timeto.shared.ioScope
 import me.timeto.shared.launchEx
-import me.timeto.shared.onEachExIn
 import me.timeto.shared.reportApi
 import me.timeto.shared.vm.Vm
 
@@ -47,7 +49,7 @@ class AirVm : Vm<AirVm.State>() {
             onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
             streamersUi = emptyList(),
             errorText = null,
-            nameDialogInitName = KvDb.KEY.AIR_NAME.selectStringOrNullCached() ?: "",
+            nameDialogInitName = KvDb.KEY.AIR_NAME.selectOrNullCached().airName(),
         )
     )
 
@@ -56,9 +58,17 @@ class AirVm : Vm<AirVm.State>() {
         scopeVm.launchEx {
             syncStreamers()
         }
-        KvDb.KEY.ON_AIR.selectOrNullFlow().onEachExIn(scopeVm) { kvDb ->
-            state.update { it.copy(onAir = kvDb.onAir()) }
-        }
+        combine(
+            KvDb.KEY.ON_AIR.selectOrNullFlow(),
+            KvDb.KEY.AIR_NAME.selectOrNullFlow(),
+        ) { onAirKvDb, airNameKvDb ->
+            state.update {
+                it.copy(
+                    onAir = onAirKvDb.onAir(),
+                    nameDialogInitName = airNameKvDb.airName(),
+                )
+            }
+        }.launchIn(scopeVm)
     }
 
     private suspend fun syncStreamers() {
