@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
@@ -39,6 +40,7 @@ fun NavigationDialog(
             .padding(top = statusBarHeight)
             .padding(vertical = 8.dp)
             .systemBarsPadding()
+            .imePadding()
             .fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
