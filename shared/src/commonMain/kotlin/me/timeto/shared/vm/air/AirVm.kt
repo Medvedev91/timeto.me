@@ -85,8 +85,12 @@ class AirVm : Vm<AirVm.State>() {
         state.update { it.copy(isLoading = false) }
     }
 
+    private fun updateError(text: String?) {
+        state.update { it.copy(errorText = text) }
+    }
+
     private suspend fun syncStreamers() {
-        state.update { it.copy(errorText = null) }
+        updateError(null)
         try {
             HttpClient().use { client ->
                 val token: String =
@@ -118,7 +122,7 @@ class AirVm : Vm<AirVm.State>() {
             if (e is CancellationException)
                 return
             reportApi("AirVm.syncStreamers(): ${e.message}")
-            state.update { it.copy(errorText = "Loading Error") }
+            updateError("Loading Error")
         }
     }
 
