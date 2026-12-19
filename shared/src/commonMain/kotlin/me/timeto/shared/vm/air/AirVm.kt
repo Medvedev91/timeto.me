@@ -32,11 +32,15 @@ class AirVm : Vm<AirVm.State>() {
         val streamersUi: List<StreamerUi>,
         val errorText: String?,
         val nameDialogInitName: String,
+        val isLoading: Boolean,
     ) {
 
         val title = "On-Air"
-        val actionButtonText: String =
-            if (onAir) "Go Off" else "Go On the Air"
+        val actionButtonText: String = when {
+            isLoading -> "Loading.."
+            onAir -> "Go Off"
+            else -> "Go On the Air"
+        }
         val actionButtonColorEnum: ColorEnum =
             if (onAir) ColorEnum.red else ColorEnum.green
 
@@ -51,6 +55,7 @@ class AirVm : Vm<AirVm.State>() {
             streamersUi = emptyList(),
             errorText = null,
             nameDialogInitName = KvDb.KEY.AIR_NAME.selectOrNullCached().airName(),
+            isLoading = false,
         )
     )
 
