@@ -42,6 +42,7 @@ class AirVm : Vm<AirVm.State>() {
 
         val nameDialogTitle = "Your Name"
         val nameDialogPlaceholder = "Your Name"
+        val nameDialogEmptyNameErrorText = "Please enter your name"
     }
 
     override val state: MutableStateFlow<State> = MutableStateFlow(
