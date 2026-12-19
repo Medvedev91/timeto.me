@@ -77,6 +77,14 @@ class AirVm : Vm<AirVm.State>() {
         }.launchIn(scopeVm)
     }
 
+    private fun loadingStart() {
+        state.update { it.copy(isLoading = true) }
+    }
+
+    private fun loadingFinish() {
+        state.update { it.copy(isLoading = false) }
+    }
+
     private suspend fun syncStreamers() {
         state.update { it.copy(errorText = null) }
         try {
