@@ -29,6 +29,7 @@ class AirVm : Vm<AirVm.State>() {
         val onAir: Boolean,
         val streamersUi: List<StreamerUi>,
         val errorText: String?,
+        val nameDialogInitName: String,
     ) {
 
         val title = "On-Air"
@@ -36,6 +37,9 @@ class AirVm : Vm<AirVm.State>() {
             if (onAir) "Go Off" else "Go On the Air"
         val actionButtonColorEnum: ColorEnum =
             if (onAir) ColorEnum.red else ColorEnum.green
+
+        val nameDialogTitle = "Your Name"
+        val nameDialogPlaceholder = "Your Name"
     }
 
     override val state: MutableStateFlow<State> = MutableStateFlow(
@@ -43,6 +47,7 @@ class AirVm : Vm<AirVm.State>() {
             onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
             streamersUi = emptyList(),
             errorText = null,
+            nameDialogInitName = KvDb.KEY.AIR_NAME.selectStringOrNullCached() ?: "",
         )
     )
 
