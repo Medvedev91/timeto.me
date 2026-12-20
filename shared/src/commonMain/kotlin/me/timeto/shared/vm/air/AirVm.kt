@@ -16,6 +16,9 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import me.timeto.shared.ColorEnum
+import me.timeto.shared.NotificationsPermission
+import me.timeto.shared.Ping
+import me.timeto.shared.UiException
 import me.timeto.shared.db.KvDb
 import me.timeto.shared.db.KvDb.Companion.airName
 import me.timeto.shared.db.KvDb.Companion.onAir
@@ -133,4 +136,30 @@ class AirVm : Vm<AirVm.State>() {
         val name: String,
         val note: String,
     )
+}
+
+@Throws(UiException::class)
+private suspend fun getTokenOrException(): String {
+    val dbToken: String? =
+        KvDb.selectTokenOrNullSafe()
+    if (dbToken != null)
+        return dbToken
+
+    val notificationsPermission: NotificationsPermission? =
+        NotificationsPermission.flow.value
+    if (notificationsPermission == null) {
+        reportApi("AirVm.kt getTokenOrException() null notificationsPermission")
+        throw UiException(uiMessage = "Internal Error")
+    }
+
+    val result: Ping.Response =
+        Ping.ping(notificationsPermission = notificationsPermission)
+    when (result) {
+        is Ping.Response.Success ->
+            return result.token
+        is Ping.Response.Error -> {
+            reportApi("AirVm.kt getTokenOrException() ping error:${result.error}")
+            throw UiException(uiMessage = "Internet Connection Error")
+        }
+    }
 }
