@@ -159,7 +159,7 @@ class AirVm : Vm<AirVm.State>() {
                 val token: String =
                     KvDb.selectTokenOrNullSafe() ?: ""
                 val httpResponse: HttpResponse =
-                    client.get("https://api.timeto.me/air/get_streams?token=$token")
+                    client.get("https://api.timeto.me/air/get_streams?__token=$token")
                 val rawJson: String =
                     httpResponse.bodyAsText()
                 val j: JsonObject =
