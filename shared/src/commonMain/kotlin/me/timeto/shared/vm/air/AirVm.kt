@@ -80,6 +80,66 @@ class AirVm : Vm<AirVm.State>() {
         }.launchIn(scopeVm)
     }
 
+    fun goOnTheAir(name: String) {
+        loadingStart()
+        ioScope().launchEx {
+            KvDb.KEY.AIR_NAME.upsertString(name)
+        }
+
+        val scopeVm = scopeVm()
+        scopeVm.launchEx {
+            try {
+                val token: String = getTokenOrException()
+                val sendDataResponse: AirUtils.SendDataResponse = AirUtils.sendData(
+                    token = token,
+                    name = name,
+                )
+                when (sendDataResponse) {
+                    is AirUtils.SendDataResponse.Success -> {}
+                    is AirUtils.SendDataResponse.Error ->
+                        throw UiException("Internet Connection Error")
+                }
+                syncStreams()
+                KvDb.KEY.ON_AIR.upsertBoolean(true)
+            } catch (e: UiException) {
+                updateError(e.uiMessage)
+            } catch (_: Throwable) {
+                updateError("Internal Error")
+            }
+            loadingFinish()
+        }
+    }
+
+    fun goOffTheAir() {
+        loadingStart()
+        updateError(null)
+
+        val scopeVm = scopeVm()
+        scopeVm.launchEx {
+            try {
+                HttpClient().use { client ->
+                    val token: String =
+                        KvDb.selectTokenOrNullSafe() ?: throw Exception("Token is null")
+                    val apiUrl = "https://api.timeto.me/air/stop_stream?__token=$token"
+                    val httpResponse: HttpResponse =
+                        client.get(apiUrl)
+                    val plainJson: String =
+                        httpResponse.bodyAsText()
+                    val j: JsonObject =
+                        Json.parseToJsonElement(plainJson).jsonObject
+                    if (j.getString("status") != "success")
+                        throw Exception("status != success\n$plainJson")
+                    syncStreams()
+                    KvDb.KEY.ON_AIR.upsertBoolean(false)
+                }
+            } catch (e: Throwable) {
+                reportApi("AirUtils.goOffTheAir() exception:\n$e")
+                updateError("Internal Error")
+            }
+            loadingFinish()
+        }
+    }
+
     private fun loadingStart() {
         state.update { it.copy(isLoading = true) }
     }
