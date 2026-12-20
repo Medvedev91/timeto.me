@@ -1,7 +1,7 @@
 package me.timeto.shared
 
 import io.ktor.client.HttpClient
-import io.ktor.client.request.get
+import io.ktor.client.request.post
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.CancellationException
@@ -23,7 +23,7 @@ object Ping {
     ): Response = try {
         HttpClient().use { client ->
             val apiUrl = "https://api.timeto.me/ping"
-            val httpResponse: HttpResponse = client.get(apiUrl) {
+            val httpResponse: HttpResponse = client.post(apiUrl) {
                 val token: String? = KvDb.selectTokenOrNullSafe()
                 val password: String = getsertTokenPassword()
                 url {
