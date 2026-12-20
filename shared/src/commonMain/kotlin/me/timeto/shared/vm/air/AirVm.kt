@@ -89,7 +89,8 @@ class AirVm : Vm<AirVm.State>() {
         val scopeVm = scopeVm()
         scopeVm.launchEx {
             try {
-                val token: String = getTokenOrException()
+                val token: String =
+                    getTokenOrException()
                 val sendDataResponse: AirUtils.SendDataResponse = AirUtils.sendData(
                     token = token,
                     name = name,
