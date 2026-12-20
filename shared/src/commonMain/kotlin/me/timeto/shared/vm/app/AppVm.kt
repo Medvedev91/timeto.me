@@ -101,11 +101,11 @@ class AppVm : Vm<AppVm.State>() {
                     .map { it.isSendingReports() }.distinctUntilChanged(),
                 NotificationsPermission.flow.filterNotNull(),
                 TimeFlows.todayFlow,
-                pingTriggerFlow,
+                Ping.triggerFlow,
             ) { isSendingReportsKvDb, notificationsPermission, _, _ ->
                 if (!isSendingReportsKvDb)
                     return@combine
-                ping(notificationsPermission = notificationsPermission)
+                Ping.ping(notificationsPermission = notificationsPermission)
             }.launchIn(this)
 
             NotificationsPermission.flow
