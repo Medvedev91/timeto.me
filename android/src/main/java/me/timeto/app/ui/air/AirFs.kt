@@ -87,14 +87,14 @@ fun AirFs() {
                 FormPaddingTop()
             }
 
-            val streamersUi = state.streamersUi
-            state.streamersUi.forEach { streamerUi ->
+            val streamsUi = state.streamsUi
+            state.streamsUi.forEach { streamUi ->
                 item {
                     FormButton(
-                        title = streamerUi.name,
-                        isFirst = streamersUi.first() == streamerUi,
-                        isLast = streamersUi.last() == streamerUi,
-                        note = streamerUi.note,
+                        title = streamUi.name,
+                        isFirst = streamsUi.first() == streamUi,
+                        isLast = streamsUi.last() == streamUi,
+                        note = streamUi.note,
                         noteColor = c.secondaryText,
                         withArrow = true,
                         onClick = {
