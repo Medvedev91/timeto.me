@@ -32,7 +32,7 @@ class AirVm : Vm<AirVm.State>() {
 
     data class State(
         val onAir: Boolean,
-        val streamersUi: List<StreamerUi>,
+        val streamsUi: List<StreamUi>,
         val errorText: String?,
         val nameDialogInitName: String,
         val isLoading: Boolean,
@@ -55,7 +55,7 @@ class AirVm : Vm<AirVm.State>() {
     override val state: MutableStateFlow<State> = MutableStateFlow(
         State(
             onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
-            streamersUi = emptyList(),
+            streamsUi = emptyList(),
             errorText = null,
             nameDialogInitName = KvDb.KEY.AIR_NAME.selectOrNullCached().airName(),
             isLoading = false,
@@ -65,7 +65,7 @@ class AirVm : Vm<AirVm.State>() {
     init {
         val scopeVm = scopeVm()
         scopeVm.launchEx {
-            syncStreamers()
+            syncStreams()
         }
         combine(
             KvDb.KEY.ON_AIR.selectOrNullFlow(),
@@ -92,14 +92,14 @@ class AirVm : Vm<AirVm.State>() {
         state.update { it.copy(errorText = text) }
     }
 
-    private suspend fun syncStreamers() {
+    private suspend fun syncStreams() {
         updateError(null)
         try {
             HttpClient().use { client ->
                 val token: String =
                     KvDb.selectTokenOrNullSafe() ?: ""
                 val httpResponse: HttpResponse =
-                    client.get("https://api.timeto.me/air/getStreamers?token=$token")
+                    client.get("https://api.timeto.me/air/getStreams?token=$token")
                 val rawJson: String =
                     httpResponse.bodyAsText()
                 val j: JsonObject =
@@ -108,30 +108,30 @@ class AirVm : Vm<AirVm.State>() {
                     throw Exception("status != success\n$rawJson")
                 val jData: JsonObject =
                     j.jsonObject["data"]!!.jsonObject
-                val streamersUi: List<StreamerUi> = jData["streamers"]!!.jsonArray
+                val streamsUi: List<StreamUi> = jData["streams"]!!.jsonArray
                     .map { it.jsonObject }
-                    .map { jStreamer ->
-                        StreamerUi(
-                            id = jStreamer["id"]!!.jsonPrimitive.int,
-                            name = jStreamer["name"]!!.jsonPrimitive.content,
-                            note = jStreamer["note"]!!.jsonPrimitive.content,
+                    .map { jStream ->
+                        StreamUi(
+                            id = jStream["id"]!!.jsonPrimitive.int,
+                            name = jStream["name"]!!.jsonPrimitive.content,
+                            note = jStream["note"]!!.jsonPrimitive.content,
                         )
                     }
                 state.update {
-                    it.copy(streamersUi = streamersUi)
+                    it.copy(streamsUi = streamsUi)
                 }
             }
         } catch (e: Throwable) {
             if (e is CancellationException)
                 return
-            reportApi("AirVm.syncStreamers(): ${e.message}")
+            reportApi("AirVm.syncStreams(): ${e.message}")
             updateError("Loading Error")
         }
     }
 
     ///
 
-    data class StreamerUi(
+    data class StreamUi(
         val id: Int,
         val name: String,
         val note: String,
