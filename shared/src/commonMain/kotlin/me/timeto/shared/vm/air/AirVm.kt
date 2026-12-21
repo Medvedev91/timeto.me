@@ -5,6 +5,7 @@ import io.ktor.client.request.get
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.utils.io.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
@@ -27,6 +28,7 @@ import me.timeto.shared.ioScope
 import me.timeto.shared.launchEx
 import me.timeto.shared.reportApi
 import me.timeto.shared.vm.Vm
+import kotlin.time.Duration.Companion.milliseconds
 
 class AirVm : Vm<AirVm.State>() {
 
@@ -106,6 +108,8 @@ class AirVm : Vm<AirVm.State>() {
                 }
                 syncStreams()
                 KvDb.KEY.ON_AIR.upsertBoolean(true)
+                // Для обновления ON_AIR в UI и только потом loadingFinish()
+                delay(20.milliseconds)
             } catch (e: UiException) {
                 updateError(e.uiMessage)
             } catch (_: Throwable) {
