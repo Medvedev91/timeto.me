@@ -20,6 +20,8 @@ import me.timeto.shared.ColorEnum
 import me.timeto.shared.NotificationsPermission
 import me.timeto.shared.Ping
 import me.timeto.shared.UiException
+import me.timeto.shared.db.ActivityDb
+import me.timeto.shared.db.IntervalDb
 import me.timeto.shared.db.KvDb
 import me.timeto.shared.db.KvDb.Companion.airName
 import me.timeto.shared.db.KvDb.Companion.onAir
@@ -27,6 +29,7 @@ import me.timeto.shared.getString
 import me.timeto.shared.ioScope
 import me.timeto.shared.launchEx
 import me.timeto.shared.reportApi
+import me.timeto.shared.time
 import me.timeto.shared.vm.Vm
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -98,6 +101,12 @@ class AirVm : Vm<AirVm.State>() {
                 val sendDataResponse: AirUtils.SendDataResponse = AirUtils.sendData(
                     token = token,
                     name = name,
+                    allActivitiesDb = ActivityDb.selectAll(),
+                    intervalsDb = IntervalDb.selectBetweenTimeAsc(
+                        timeStart = time() - (24 * 3_600),
+                        timeFinish = Int.MAX_VALUE,
+                        limit = Int.MAX_VALUE,
+                    ),
                 )
                 when (sendDataResponse) {
                     is AirUtils.SendDataResponse.Success -> {}
