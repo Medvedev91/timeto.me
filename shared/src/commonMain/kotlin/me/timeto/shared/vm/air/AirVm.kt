@@ -82,6 +82,8 @@ class AirVm : Vm<AirVm.State>() {
 
     fun goOnTheAir(name: String) {
         loadingStart()
+        updateError(null)
+
         ioScope().launchEx {
             KvDb.KEY.AIR_NAME.upsertString(name)
         }
