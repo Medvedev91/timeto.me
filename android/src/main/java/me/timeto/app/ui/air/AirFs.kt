@@ -9,9 +9,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import me.timeto.app.toColor
+import me.timeto.app.ui.H_PADDING
 import me.timeto.app.ui.Screen
 import me.timeto.app.ui.c
 import me.timeto.app.ui.form.button.FormButton
@@ -20,6 +23,7 @@ import me.timeto.app.ui.header.Header
 import me.timeto.app.ui.header.HeaderActionButton
 import me.timeto.app.ui.navigation.LocalNavigationFs
 import me.timeto.app.ui.rememberVm
+import me.timeto.app.ui.squircleShape
 import me.timeto.shared.vm.air.AirVm
 
 @Composable
@@ -70,10 +74,14 @@ fun AirFs() {
                 text = errorText,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = H_PADDING)
+                    .padding(top = 12.dp)
+                    .clip(squircleShape)
                     .background(c.red)
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = 6.dp),
                 color = c.white,
                 textAlign = TextAlign.Center,
+                fontWeight = FontWeight.SemiBold,
             )
         }
 
