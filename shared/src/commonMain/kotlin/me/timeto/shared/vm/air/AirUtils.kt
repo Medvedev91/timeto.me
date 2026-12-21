@@ -15,6 +15,7 @@ import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.IntervalDb
 import me.timeto.shared.getString
 import me.timeto.shared.reportApi
+import me.timeto.shared.textFeatures
 
 object AirUtils {
 
@@ -72,21 +73,21 @@ private fun buildSendDataJson(
         mapOf(
             "name" to JsonPrimitive(name),
             "activities" to JsonArray(
-                allActivitiesDb.map {
+                allActivitiesDb.map { activityDb ->
                     JsonObject(
                         mapOf(
-                            "id" to JsonPrimitive(it.id),
-                            "name" to JsonPrimitive(it.name),
+                            "id" to JsonPrimitive(activityDb.id),
+                            "name" to JsonPrimitive(activityDb.name.textFeatures().textNoFeatures),
                         )
                     )
                 }
             ),
             "intervals" to JsonArray(
-                intervalsDb.map {
+                intervalsDb.map { intervalDb ->
                     JsonObject(
                         mapOf(
-                            "time" to JsonPrimitive(it.time),
-                            "activity_id" to JsonPrimitive(it.activityId),
+                            "time" to JsonPrimitive(intervalDb.time),
+                            "activity_id" to JsonPrimitive(intervalDb.activityId),
                         )
                     )
                 }
