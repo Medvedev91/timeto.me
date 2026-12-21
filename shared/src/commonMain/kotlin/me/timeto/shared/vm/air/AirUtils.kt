@@ -1,0 +1,96 @@
+package me.timeto.shared.vm.air
+
+import io.ktor.client.HttpClient
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+import me.timeto.shared.db.ActivityDb
+import me.timeto.shared.db.IntervalDb
+import me.timeto.shared.getString
+import me.timeto.shared.reportApi
+
+object AirUtils {
+
+    suspend fun sendData(
+        token: String,
+        name: String,
+        allActivitiesDb: List<ActivityDb>,
+        intervalsDb: List<IntervalDb>,
+    ): SendDataResponse = try {
+        HttpClient().use { client ->
+            val apiUrl = "https://api.timeto.me/air/update_stream?__token=$token"
+            val json: JsonElement = buildSendDataJson(
+                name = name,
+                allActivitiesDb = allActivitiesDb,
+                intervalsDb = intervalsDb,
+            )
+            val httpResponse: HttpResponse = client.post(apiUrl) {
+                setBody(json.toString())
+            }
+            val plainJson: String =
+                httpResponse.bodyAsText()
+            val j: JsonObject =
+                Json.parseToJsonElement(plainJson).jsonObject
+            if (j.getString("status") == "error")
+                return SendDataResponse.ServerError(uiMessage = j.getString("message"))
+            SendDataResponse.Success
+        }
+    } catch (e: Throwable) {
+        reportApi("AirUtils.sendData() exception:\n$e")
+        SendDataResponse.UnknownError(error = e)
+    }
+
+    ///
+
+    sealed class SendDataResponse {
+
+        object Success : SendDataResponse()
+
+        class ServerError(
+            val uiMessage: String,
+        ) : SendDataResponse()
+
+        class UnknownError(
+            val error: Throwable,
+        ) : SendDataResponse()
+    }
+}
+
+private fun buildSendDataJson(
+    name: String,
+    allActivitiesDb: List<ActivityDb>,
+    intervalsDb: List<IntervalDb>,
+): JsonElement {
+    return JsonObject(
+        mapOf(
+            "name" to JsonPrimitive(name),
+            "activities" to JsonArray(
+                allActivitiesDb.map {
+                    JsonObject(
+                        mapOf(
+                            "id" to JsonPrimitive(it.id),
+                            "name" to JsonPrimitive(it.name),
+                        )
+                    )
+                }
+            ),
+            "intervals" to JsonArray(
+                intervalsDb.map {
+                    JsonObject(
+                        mapOf(
+                            "time" to JsonPrimitive(it.time),
+                            "activity_id" to JsonPrimitive(it.activityId),
+                        )
+                    )
+                }
+            ),
+        )
+    )
+}
