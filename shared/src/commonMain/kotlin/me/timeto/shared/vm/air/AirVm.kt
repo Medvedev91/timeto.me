@@ -97,7 +97,9 @@ class AirVm : Vm<AirVm.State>() {
                 )
                 when (sendDataResponse) {
                     is AirUtils.SendDataResponse.Success -> {}
-                    is AirUtils.SendDataResponse.Error ->
+                    is AirUtils.SendDataResponse.ServerError ->
+                        throw UiException(sendDataResponse.uiMessage)
+                    is AirUtils.SendDataResponse.UnknownError ->
                         throw UiException("Internet Connection Error")
                 }
                 syncStreams()
