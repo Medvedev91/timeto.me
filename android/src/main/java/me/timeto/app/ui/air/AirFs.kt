@@ -106,6 +106,11 @@ fun AirFs() {
                         noteColor = c.secondaryText,
                         withArrow = true,
                         onClick = {
+                            navigationFs.push {
+                                AirStreamFs(
+                                    streamId = streamUi.id,
+                                )
+                            }
                         },
                     )
                 }
