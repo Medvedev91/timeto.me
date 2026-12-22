@@ -57,7 +57,7 @@ class AirVm : Vm<AirVm.State>() {
         val nameDialogEmptyNameErrorText = "Please enter your name"
     }
 
-    override val state: MutableStateFlow<State> = MutableStateFlow(
+    override val state = MutableStateFlow(
         State(
             onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
             streamsUi = emptyList(),
