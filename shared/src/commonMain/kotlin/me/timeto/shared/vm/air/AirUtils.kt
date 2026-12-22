@@ -5,6 +5,7 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
+import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -16,6 +17,7 @@ import me.timeto.shared.db.IntervalDb
 import me.timeto.shared.getString
 import me.timeto.shared.reportApi
 import me.timeto.shared.textFeatures
+import me.timeto.shared.time
 
 object AirUtils {
 
@@ -47,6 +49,25 @@ object AirUtils {
         reportApi("AirUtils.sendData() exception:\n$e")
         SendDataResponse.UnknownError(error = e)
     }
+
+    suspend fun selectIntervalsDbToSend(): List<IntervalDb> {
+        return IntervalDb.selectBetweenTimeAsc(
+            timeStart = timeStartForIntervals(),
+            timeFinish = Int.MAX_VALUE,
+            limit = Int.MAX_VALUE,
+        )
+    }
+
+    fun selectIntervalsDbToSendFlow(): Flow<List<IntervalDb>> {
+        return IntervalDb.selectBetweenTimeAscFlow(
+            timeStart = timeStartForIntervals(),
+            timeFinish = Int.MAX_VALUE,
+            limit = Int.MAX_VALUE,
+        )
+    }
+
+    private fun timeStartForIntervals(): Int =
+        time() - (24 * 3_600)
 
     ///
 
