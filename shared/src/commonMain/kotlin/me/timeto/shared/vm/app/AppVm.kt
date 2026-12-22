@@ -123,12 +123,19 @@ class AppVm : Vm<AppVm.State>() {
                     reportApi("AppVm.kt AirUtils.sendData() token is null")
                     return@combine
                 }
-                AirUtils.sendData(
+                val response: AirUtils.SendDataResponse = AirUtils.sendData(
                     token = token,
                     name = KvDb.KEY.AIR_NAME.selectOrNull().airName(),
                     allActivitiesDb = activitiesDb,
                     intervalsDb = intervalsDb,
                 )
+                when (response) {
+                    is AirUtils.SendDataResponse.Success -> {}
+                    is AirUtils.SendDataResponse.ServerError ->
+                        reportApi("AppVm.kt AirUtils.sendData() ServerError:${response.uiMessage}")
+                    is AirUtils.SendDataResponse.UnknownError ->
+                        reportApi("AppVm.kt AirUtils.sendData() UnknownError:${response.error}")
+                }
             }.launchIn(this)
 
             NotificationsPermission.flow
