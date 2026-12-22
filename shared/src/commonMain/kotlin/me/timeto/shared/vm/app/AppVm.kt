@@ -6,10 +6,13 @@ import me.timeto.shared.*
 import me.timeto.shared.db.*
 import me.timeto.shared.time
 import me.timeto.shared.ShortcutPerformer
+import me.timeto.shared.db.KvDb.Companion.airName
 import me.timeto.shared.db.KvDb.Companion.isSendingReports
 import me.timeto.shared.db.KvDb.Companion.isZenModeEnabled
+import me.timeto.shared.db.KvDb.Companion.onAir
 import me.timeto.shared.vm.whats_new.WhatsNewVm
 import me.timeto.shared.vm.Vm
+import me.timeto.shared.vm.air.AirUtils
 import me.timeto.shared.widget.WidgetFlow
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -106,6 +109,26 @@ class AppVm : Vm<AppVm.State>() {
                 if (!isSendingReportsKvDb)
                     return@combine
                 Ping.ping(notificationsPermission = notificationsPermission)
+            }.launchIn(this)
+
+            combine(
+                ActivityDb.selectAllFlow(),
+                AirUtils.selectIntervalsDbToSendFlow().distinctUntilChanged(),
+            ) { activitiesDb, intervalsDb ->
+                if (!KvDb.KEY.ON_AIR.selectOrNull().onAir())
+                    return@combine
+                val token: String? =
+                    KvDb.selectTokenOrNullSafe()
+                if (token == null) {
+                    reportApi("AppVm.kt AirUtils.sendData() token is null")
+                    return@combine
+                }
+                AirUtils.sendData(
+                    token = token,
+                    name = KvDb.KEY.AIR_NAME.selectOrNull().airName(),
+                    allActivitiesDb = activitiesDb,
+                    intervalsDb = intervalsDb,
+                )
             }.launchIn(this)
 
             NotificationsPermission.flow
