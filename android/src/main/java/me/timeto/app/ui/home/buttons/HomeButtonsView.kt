@@ -33,7 +33,7 @@ fun HomeButtonsView() {
     val screenWidthPx: Int =
         windowInfo.containerSize.width
 
-    val (_, state) = rememberVm(screenWidthPx) {
+    val [_, state] = rememberVm(screenWidthPx) {
         HomeButtonsVm(
             width = (pxToDp(screenWidthPx).dp.value - (buttonsHPadding.value * 2)),
             rowHeight = rowHeight.value,
