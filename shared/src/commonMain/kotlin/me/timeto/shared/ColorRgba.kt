@@ -1,8 +1,10 @@
 package me.timeto.shared
 
 data class ColorRgba(
-    val r: Int, val g: Int,
-    val b: Int, val a: Int = 255,
+    val r: Int,
+    val g: Int,
+    val b: Int,
+    val a: Int = 255,
 ) {
 
     companion object {
