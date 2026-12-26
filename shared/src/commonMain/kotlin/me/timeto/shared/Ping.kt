@@ -1,51 +1,75 @@
 package me.timeto.shared
 
 import io.ktor.client.HttpClient
-import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import me.timeto.shared.db.KvDb
 import kotlin.time.Duration.Companion.minutes
 
-val pingTriggerFlow = MutableStateFlow(0)
+object Ping {
 
-suspend fun ping(
-    notificationsPermission: NotificationsPermission,
-) {
-    try {
+    val triggerFlow = MutableStateFlow(0)
+
+    suspend fun ping(
+        notificationsPermission: NotificationsPermission,
+    ): Response = try {
         HttpClient().use { client ->
-            val httpResponse = client.get("https://api.timeto.me/ping") {
-                val token = KvDb.selectTokenOrNullSafe()
-                val password = getsertTokenPassword()
+            val apiUrl = "https://api.timeto.me/ping"
+            val httpResponse: HttpResponse = client.post(apiUrl) {
+                val token: String? = KvDb.selectTokenOrNullSafe()
+                val password: String = getsertTokenPassword()
                 url {
                     parameters.append("password", password)
                     parameters.append("notifications_permission", notificationsPermission.toUrlParam())
                     urlAppendSystemInfo(token)
                 }
             }
-            val plainJson = httpResponse.bodyAsText()
-            val j = Json.parseToJsonElement(plainJson).jsonObject
+            val plainJson: String =
+                httpResponse.bodyAsText()
+            val j: JsonObject =
+                Json.parseToJsonElement(plainJson).jsonObject
             if (j.getString("status") != "success")
                 throw Exception("status != success\n$plainJson")
-            val jData = j.jsonObject["data"]!!.jsonObject
-            KvDb.KEY.TOKEN.upsertString(jData.getString("token"))
+            val jData: JsonObject =
+                j.jsonObject["data"]!!.jsonObject
+            val token: String =
+                jData.getString("token")
+            KvDb.KEY.TOKEN.upsertString(token)
             KvDb.KEY.FEEDBACK_SUBJECT.upsertString(jData.getString("feedback_subject"))
+            Response.Success(token = token)
         }
     } catch (e: Throwable) {
         reportApi("ping() exception:\n$e")
         ioScope().launch {
             try {
                 delay(10.minutes)
-                pingTriggerFlow.emit(pingTriggerFlow.value + 1)
+                triggerFlow.emit(triggerFlow.value + 1)
             } catch (_: CancellationException) {
                 // On app close
             }
         }
+        Response.Error(error = e)
+    }
+
+    ///
+
+    sealed class Response {
+
+        class Success(
+            val token: String,
+        ) : Response()
+
+        class Error(
+            val error: Throwable,
+        ) : Response()
     }
 }
 
