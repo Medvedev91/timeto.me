@@ -7,16 +7,13 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.IntervalDb
 import me.timeto.shared.getString
 import me.timeto.shared.reportApi
-import me.timeto.shared.textFeatures
 import me.timeto.shared.time
 
 object AirUtils {
@@ -29,11 +26,11 @@ object AirUtils {
     ): SendDataResponse = try {
         HttpClient().use { client ->
             val apiUrl = "https://api.timeto.me/air/update_stream?__token=$token"
-            val json: JsonElement = buildSendDataJson(
+            val json: JsonElement = AirStreamData.build(
                 name = name,
                 allActivitiesDb = allActivitiesDb,
                 intervalsDb = intervalsDb,
-            )
+            ).toJsonElement()
             val httpResponse: HttpResponse = client.post(apiUrl) {
                 setBody(json.toString())
             }
@@ -83,36 +80,4 @@ object AirUtils {
             val error: Throwable,
         ) : SendDataResponse()
     }
-}
-
-private fun buildSendDataJson(
-    name: String,
-    allActivitiesDb: List<ActivityDb>,
-    intervalsDb: List<IntervalDb>,
-): JsonElement {
-    return JsonObject(
-        mapOf(
-            "name" to JsonPrimitive(name),
-            "activities" to JsonArray(
-                allActivitiesDb.map { activityDb ->
-                    JsonObject(
-                        mapOf(
-                            "id" to JsonPrimitive(activityDb.id),
-                            "name" to JsonPrimitive(activityDb.name.textFeatures().textNoFeatures),
-                        )
-                    )
-                }
-            ),
-            "intervals" to JsonArray(
-                intervalsDb.map { intervalDb ->
-                    JsonObject(
-                        mapOf(
-                            "time" to JsonPrimitive(intervalDb.time),
-                            "activity_id" to JsonPrimitive(intervalDb.activityId),
-                        )
-                    )
-                }
-            ),
-        )
-    )
 }
