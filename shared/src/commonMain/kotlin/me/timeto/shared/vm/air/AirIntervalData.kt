@@ -4,13 +4,16 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import me.timeto.shared.db.IntervalDb
+import me.timeto.shared.getBoolean
 import me.timeto.shared.getInt
 import me.timeto.shared.getString
+import me.timeto.shared.textFeatures
 
 class AirIntervalData(
     val time: Int,
     val airActivityData: AirActivityData,
     val timerType: TimerType,
+    val isPause: Boolean,
 ) {
 
     companion object {
@@ -24,6 +27,11 @@ class AirIntervalData(
             timerType = TimerType.build(
                 timerType = intervalDb.buildTimerType(),
             ),
+            isPause = run {
+                if (!airActivityData.isOther)
+                    return@run false
+                intervalDb.note?.textFeatures()?.pause != null
+            },
         )
 
         fun parse(
@@ -34,7 +42,8 @@ class AirIntervalData(
             airActivityData = airActivityData,
             timerType = TimerType.parse(
                 raw = j.getString("timer"),
-            )
+            ),
+            isPause = j.getBoolean("is_pause"),
         )
     }
 
@@ -43,6 +52,7 @@ class AirIntervalData(
             "time" to JsonPrimitive(time),
             "activity_id" to JsonPrimitive(airActivityData.id),
             "timer" to JsonPrimitive(timerType.raw),
+            "is_pause" to JsonPrimitive(isPause),
         )
     )
 
