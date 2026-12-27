@@ -5,7 +5,6 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,17 +29,14 @@ fun AirStreamTimerView(
         )
     }
 
-    val timerColor: Color =
-        remember(state.timerColor) { state.timerColor.toColor() }
-
     Text(
-        text = lastAirIntervalData.airActivityData.name,
+        text = state.noteText,
         modifier = Modifier
             .padding(bottom = 4.dp)
             .padding(horizontal = H_PADDING),
         fontSize = 18.sp,
         fontWeight = FontWeight.Bold,
-        color = timerColor,
+        color = remember(state.noteColor) { state.noteColor.toColor() },
         textAlign = TextAlign.Center,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -63,6 +59,6 @@ fun AirStreamTimerView(
             .padding(vertical = 4.dp),
         fontSize = timerFontSize,
         fontFamily = timerFont,
-        color = timerColor,
+        color = remember(state.timerColor) { state.timerColor.toColor() },
     )
 }
