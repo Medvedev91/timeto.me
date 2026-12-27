@@ -7,7 +7,6 @@ import me.timeto.shared.TextFeatures
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.ChecklistItemDb
 import me.timeto.shared.launchExIo
-import me.timeto.shared.limitMax
 import me.timeto.shared.textFeatures
 import me.timeto.shared.timeMls
 import me.timeto.shared.toHms
@@ -63,53 +62,43 @@ sealed class HomeButtonType {
         }
 
         init {
-            val note: String = activityTf.textNoFeatures
-            fullText = "$note ${prepTimerStringFor1hPlus(elapsedSeconds)}"
-            leftText = run {
-                if (elapsedSeconds <= 0)
-                    return@run note
-                if (sort.size <= 2)
-                    return@run note
-                if (elapsedSeconds < 60)
-                    return@run "$note ${elapsedSeconds}${if (sort.size >= 4) " sec" else "s"}"
-                if (elapsedSeconds < 3_600)
-                    return@run "$note ${elapsedSeconds / 60}${if (sort.size >= 4) " min" else "m"}"
-                fullText
-            }
+            val buttonData1: ButtonData1 = ButtonData1.build(
+                text = activityTf.textNoFeatures,
+                elapsedSeconds = elapsedSeconds,
+                sort = sort,
+            )
+            fullText = buttonData1.fullText
+            leftText = buttonData1.leftText
 
-            when (goalType) {
-                is ActivityDb.GoalType.Timer -> {
-                    val secondsLeft: Int = goalType.seconds - elapsedSeconds
-                    isCompleted = secondsLeft <= 0
-                    progressRatio =
-                        if (isCompleted) 1f
-                        else elapsedSeconds.limitMax(goalType.seconds).toFloat() / goalType.seconds
-                    rightText =
-                        if (isCompleted) ""
-                        else buildGoalTimerText(seconds = secondsLeft, sort = sort)
-                }
-                is ActivityDb.GoalType.Counter -> {
-                    val goalCount: Int = goalType.count
-                    val actualCount: Int = barsActivityStats.barsCount
-                    isCompleted = actualCount >= goalCount
-                    progressRatio = if (isCompleted) 1f else actualCount.toFloat() / goalCount
-                    rightText = if (isCompleted || (sort.size > 1 && goalCount == 1)) "" else "$actualCount/$goalCount"
-                }
-                ActivityDb.GoalType.Checklist -> {
+            val buttonData2: ButtonData2 = when (goalType) {
+                is ActivityDb.GoalType.Timer -> ButtonData2.buildForTimer(
+                    goalSeconds = goalType.seconds,
+                    elapsedSeconds = elapsedSeconds,
+                    sort = sort,
+                )
+                is ActivityDb.GoalType.Counter -> ButtonData2.buildForCounter(
+                    goalCount = goalType.count,
+                    completedCount = barsActivityStats.barsCount,
+                    sort = sort,
+                )
+                is ActivityDb.GoalType.Checklist -> {
                     val checklistItemsDb: List<ChecklistItemDb> =
                         activityTf.checklistsDb.flatMap { it.getItemsCached() }
-                    val totalCount: Int = checklistItemsDb.size
-                    val completedCount: Int = checklistItemsDb.count { it.isChecked }
-                    isCompleted = totalCount == completedCount
-                    progressRatio = if (isCompleted) 1f else completedCount.toFloat() / totalCount
-                    rightText = if (isCompleted) "" else "$completedCount/$totalCount"
+                    val totalCount: Int =
+                        checklistItemsDb.size
+                    val completedCount: Int =
+                        checklistItemsDb.count { it.isChecked }
+                    ButtonData2.buildForChecklist(
+                        totalCount = totalCount,
+                        completedCount = completedCount,
+                    )
                 }
-                null -> {
-                    isCompleted = true
-                    progressRatio = 1f
-                    rightText = ""
-                }
+                null -> ButtonData2.buildForNull()
             }
+
+            isCompleted = buttonData2.isCompleted
+            progressRatio = buttonData2.progressRatio
+            rightText = buttonData2.rightText
         }
 
         fun recalculateUiIfNeeded(): Activity? {
@@ -143,6 +132,117 @@ sealed class HomeButtonType {
         }
 
         ///
+
+        data class ButtonData1(
+            val fullText: String,
+            val leftText: String,
+        ) {
+            companion object {
+
+                fun build(
+                    text: String,
+                    elapsedSeconds: Int,
+                    sort: HomeButtonSort,
+                ): ButtonData1 {
+                    val fullText =
+                        "$text ${prepTimerStringFor1hPlus(elapsedSeconds)}"
+                    val leftText: String = run {
+                        if (elapsedSeconds <= 0)
+                            return@run text
+                        if (sort.size <= 2)
+                            return@run text
+                        if (elapsedSeconds < 60)
+                            return@run "$text ${elapsedSeconds}${if (sort.size >= 4) " sec" else "s"}"
+                        if (elapsedSeconds < 3_600)
+                            return@run "$text ${elapsedSeconds / 60}${if (sort.size >= 4) " min" else "m"}"
+                        fullText
+                    }
+                    return ButtonData1(
+                        fullText = fullText,
+                        leftText = leftText,
+                    )
+                }
+            }
+        }
+
+        data class ButtonData2(
+            val isCompleted: Boolean,
+            val progressRatio: Float,
+            val rightText: String,
+        ) {
+
+            companion object {
+
+                fun buildForTimer(
+                    goalSeconds: Int,
+                    elapsedSeconds: Int,
+                    sort: HomeButtonSort,
+                ): ButtonData2 {
+                    val secondsLeft: Int =
+                        goalSeconds - elapsedSeconds
+                    val isCompleted: Boolean =
+                        secondsLeft <= 0
+                    return ButtonData2(
+                        isCompleted = isCompleted,
+                        progressRatio =
+                            if (isCompleted || (elapsedSeconds >= goalSeconds)) 1f
+                            else elapsedSeconds.toFloat() / goalSeconds,
+                        rightText = run {
+                            if (secondsLeft <= 0)
+                                return@run ""
+                            if (secondsLeft < 60)
+                                return@run "${secondsLeft}${if (sort.size >= 4) " sec" else "s"}"
+                            if (secondsLeft < 3_600)
+                                return@run "${secondsLeft / 60}${if (sort.size >= 4) " min" else ""}"
+                            prepTimerStringFor1hPlus(secondsLeft)
+                        },
+                    )
+                }
+
+                fun buildForCounter(
+                    goalCount: Int,
+                    completedCount: Int,
+                    sort: HomeButtonSort,
+                ): ButtonData2 {
+                    val isCompleted: Boolean =
+                        completedCount >= goalCount
+                    return ButtonData2(
+                        isCompleted = isCompleted,
+                        progressRatio = run {
+                            if (goalCount <= 0)
+                                return@run 1f
+                            if (completedCount >= goalCount)
+                                return@run 1f
+                            completedCount.toFloat() / goalCount.toFloat()
+                        },
+                        rightText = run {
+                            if (isCompleted || (sort.size > 1 && goalCount == 1))
+                                return@run ""
+                            "$completedCount/$goalCount"
+                        },
+                    )
+                }
+
+                fun buildForChecklist(
+                    totalCount: Int,
+                    completedCount: Int,
+                ): ButtonData2 {
+                    val isCompleted: Boolean =
+                        completedCount >= totalCount
+                    return ButtonData2(
+                        isCompleted = isCompleted,
+                        progressRatio = if (isCompleted) 1f else completedCount.toFloat() / totalCount,
+                        rightText = if (isCompleted) "" else "$completedCount/$totalCount",
+                    )
+                }
+
+                fun buildForNull(): ButtonData2 = ButtonData2(
+                    isCompleted = true,
+                    progressRatio = 1f,
+                    rightText = "",
+                )
+            }
+        }
 
         data class ChildActivityUi(
             val activityDb: ActivityDb,
@@ -226,17 +326,6 @@ private fun onBarPressedOrNeedTimerPickerLocal(
             return true
         }
     }
-}
-
-private fun buildGoalTimerText(
-    seconds: Int,
-    sort: HomeButtonSort,
-): String {
-    if (seconds < 60)
-        return "${seconds}${if (sort.size >= 4) " sec" else "s"}"
-    if (seconds < 3_600)
-        return "${seconds / 60}${if (sort.size >= 4) " min" else ""}"
-    return prepTimerStringFor1hPlus(seconds)
 }
 
 private fun prepTimerStringFor1hPlus(seconds: Int): String {
