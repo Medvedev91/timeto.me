@@ -60,6 +60,13 @@ class AirIntervalData(
 
             override val raw: String =
                 "timer:$timer"
+
+            fun calcRemainingSeconds(
+                startTime: Int,
+                now: Int,
+            ): Int {
+                return startTime + timer - now
+            }
         }
 
         data class OverdueTimer(
