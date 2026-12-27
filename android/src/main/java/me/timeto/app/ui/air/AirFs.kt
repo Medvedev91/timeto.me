@@ -109,6 +109,7 @@ fun AirFs() {
                             navigationFs.push {
                                 AirStreamFs(
                                     streamId = streamUi.id,
+                                    streamName = streamUi.name,
                                 )
                             }
                         },
