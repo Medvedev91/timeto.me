@@ -125,7 +125,7 @@ data class ActivityDb(
                     home_button_sort = HomeButtonSort.findNextPositionSync(
                         isHidden = false,
                         barSize = homeButtonsCellsCount,
-                    ).string,
+                    ).raw,
                     color_rgba = colorRgba.toRgbaString(),
                     keep_screen_on = keepScreenOn.toInt10(),
                     pomodoro_timer = pomodoroTimer,
@@ -230,7 +230,7 @@ data class ActivityDb(
         homeButtonSort: HomeButtonSort,
     ): Unit = dbIo {
         db.activityQueries.updateHomeButtonSortById(
-            home_button_sort = homeButtonSort.string,
+            home_button_sort = homeButtonSort.raw,
             id = id,
         )
     }

@@ -10,7 +10,7 @@ data class HomeButtonSort(
     val size: Int,
 ) {
 
-    val string = "$rowIdx:$cellIdx:$size"
+    val raw = "$rowIdx:$cellIdx:$size"
 
     companion object {
 

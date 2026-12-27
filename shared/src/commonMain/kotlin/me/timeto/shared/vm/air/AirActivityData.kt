@@ -111,7 +111,7 @@ data class AirActivityData(
             "symbol" to JsonPrimitive(symbol.raw),
             "color_rgba" to JsonPrimitive(colorRgba.toRgbaString()),
             "goal" to JsonPrimitive(goalType.raw),
-            "home_button_sort" to JsonPrimitive(homeButtonSort.string),
+            "home_button_sort" to JsonPrimitive(homeButtonSort.raw),
             "elapsed_seconds_on_send" to JsonPrimitive(activityTimer.elapsedSecondsOnSend),
             "is_active_time_start" to JsonPrimitive(activityTimer.isActiveTimeStart),
         )
