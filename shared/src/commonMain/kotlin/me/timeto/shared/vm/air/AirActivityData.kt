@@ -10,6 +10,7 @@ import me.timeto.shared.Symbol
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.ChecklistItemDb
 import me.timeto.shared.db.IntervalDb
+import me.timeto.shared.getBoolean
 import me.timeto.shared.getInt
 import me.timeto.shared.getIntOrNull
 import me.timeto.shared.getString
@@ -20,6 +21,7 @@ import me.timeto.shared.vm.home.buttons.HomeButtonType
 data class AirActivityData(
     val id: Int,
     val name: String,
+    val isOther: Boolean,
     val leftText: String,
     val symbol: Symbol,
     val colorRgba: ColorRgba,
@@ -58,6 +60,7 @@ data class AirActivityData(
             return AirActivityData(
                 id = activityDb.id,
                 name = activityName,
+                isOther = activityDb.isOther,
                 leftText = buttonData1.leftText,
                 symbol = activityDb.symbolOrDefault(),
                 colorRgba = activityDb.colorRgba,
@@ -90,6 +93,7 @@ data class AirActivityData(
             return AirActivityData(
                 id = j.getInt("id"),
                 name = activityName,
+                isOther = j.getBoolean("is_other"),
                 leftText = buttonData1.leftText,
                 symbol = Symbol.fromRawOrNull(j.getString("symbol")) ?: Symbol.Icon.IconEnum.question.toIcon(),
                 colorRgba = ColorRgba.fromRgbaStringEx(j.getString("color_rgba")),
@@ -108,6 +112,7 @@ data class AirActivityData(
         mapOf(
             "id" to JsonPrimitive(id),
             "name" to JsonPrimitive(name),
+            "is_other" to JsonPrimitive(isOther),
             "symbol" to JsonPrimitive(symbol.raw),
             "color_rgba" to JsonPrimitive(colorRgba.toRgbaString()),
             "goal" to JsonPrimitive(goalType.raw),
