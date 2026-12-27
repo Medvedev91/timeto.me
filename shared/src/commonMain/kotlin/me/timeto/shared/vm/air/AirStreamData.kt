@@ -9,6 +9,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.IntervalDb
+import me.timeto.shared.getInt
 
 data class AirStreamData(
     val name: String,
@@ -22,17 +23,38 @@ data class AirStreamData(
             name: String,
             allActivitiesDb: List<ActivityDb>,
             intervalsDb: List<IntervalDb>,
-        ) = AirStreamData(
-            name = name,
-            airActivitiesData = allActivitiesDb.map { AirActivityData.build(it) },
-            airIntervalsData = intervalsDb.map { AirIntervalData.build(it) }
-        )
+        ): AirStreamData {
+            val airActivitiesDataMap: Map<Int, AirActivityData> = allActivitiesDb
+                .map { AirActivityData.build(it) }
+                .associateBy { it.id }
+            return AirStreamData(
+                name = name,
+                airActivitiesData = airActivitiesDataMap.values.toList(),
+                airIntervalsData = intervalsDb.map { intervalDb ->
+                    AirIntervalData.build(
+                        intervalDb = intervalDb,
+                        airActivityData = airActivitiesDataMap[intervalDb.activityId]!!,
+                    )
+                }
+            )
+        }
 
-        fun parse(j: JsonObject) = AirStreamData(
-            name = j["name"]!!.jsonPrimitive.content,
-            airActivitiesData = j["activities"]!!.jsonArray.map { AirActivityData.parse(it.jsonObject) },
-            airIntervalsData = j["intervals"]!!.jsonArray.map { AirIntervalData.parse(it.jsonObject) },
-        )
+        fun parse(j: JsonObject): AirStreamData {
+            val airActivitiesDataMap: Map<Int, AirActivityData> = j["activities"]!!.jsonArray
+                .map { AirActivityData.parse(it.jsonObject) }
+                .associateBy { it.id }
+            return AirStreamData(
+                name = j["name"]!!.jsonPrimitive.content,
+                airActivitiesData = airActivitiesDataMap.values.toList(),
+                airIntervalsData = j["intervals"]!!.jsonArray.map { it.jsonObject }.map { jInterval ->
+                    val activityId: Int = jInterval.getInt("activity_id")
+                    AirIntervalData.parse(
+                        j = jInterval.jsonObject,
+                        airActivityData = airActivitiesDataMap[activityId]!!,
+                    )
+                },
+            )
+        }
     }
 
     fun toJsonElement(): JsonElement = JsonObject(
