@@ -1,6 +1,7 @@
 package me.timeto.app.ui.air
 
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,12 +15,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.timeto.app.MainActivity
+import me.timeto.app.ui.H_PADDING
 import me.timeto.app.ui.Screen
 import me.timeto.app.ui.VStack
 import me.timeto.app.ui.ZStack
@@ -31,6 +35,7 @@ import me.timeto.app.ui.home.buttons.homeButtonsRowHeight
 import me.timeto.app.ui.home.buttons.homeButtonsSpacing
 import me.timeto.app.ui.pxToDp
 import me.timeto.app.ui.rememberVm
+import me.timeto.app.ui.squircleShape
 import me.timeto.shared.vm.air.AirButtonUi
 import me.timeto.shared.vm.air.AirStreamVm
 
@@ -60,6 +65,25 @@ fun AirStreamFs(
     }
 
     Screen {
+
+        val errorText: String? =
+            state.errorText
+        if (errorText != null) {
+            Text(
+                text = errorText,
+                modifier = Modifier
+                    .padding(top = statusBarHeight)
+                    .fillMaxWidth()
+                    .padding(horizontal = H_PADDING)
+                    .padding(top = 12.dp)
+                    .clip(squircleShape)
+                    .background(c.red)
+                    .padding(vertical = 6.dp),
+                color = c.white,
+                textAlign = TextAlign.Center,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
 
         Text(
             text = streamName,
