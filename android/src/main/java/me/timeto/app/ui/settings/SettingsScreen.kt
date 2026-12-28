@@ -208,11 +208,15 @@ fun SettingsScreen(
             }
 
             //
-            // On-Air, Repeatings
+            // On-Air
 
             item {
 
-                FormPaddingSectionSection()
+                FormPaddingSectionHeader()
+
+                FormHeader("On-Air")
+
+                FormPaddingHeaderSection()
 
                 FormButton(
                     title = "On-Air",
@@ -227,10 +231,18 @@ fun SettingsScreen(
                         }
                     },
                 )
+            }
+
+            //
+            // Repeatings
+
+            item {
+
+                FormPaddingSectionSection()
 
                 FormButton(
                     title = "Repeating Tasks",
-                    isFirst = false,
+                    isFirst = true,
                     isLast = true,
                     withArrow = true,
                     onClick = {
