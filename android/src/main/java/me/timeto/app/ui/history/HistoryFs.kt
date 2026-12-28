@@ -48,7 +48,7 @@ fun HistoryFs() {
         mainActivity.statusBarHeightFlow.collectAsState().value
     val navigationFs = LocalNavigationFs.current
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         HistoryVm()
     }
 
