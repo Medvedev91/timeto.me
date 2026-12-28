@@ -10,6 +10,8 @@ import me.timeto.shared.SystemInfo
 import me.timeto.shared.TaskUi
 import me.timeto.shared.time
 import me.timeto.shared.TimerStateUi
+import me.timeto.shared.db.KvDb.Companion.onAir
+import me.timeto.shared.db.KvDb.Companion.onAirOnHome
 import me.timeto.shared.vm.whats_new.WhatsNewVm
 import me.timeto.shared.vm.Vm
 import me.timeto.shared.vm.home.bar.HomeBarUi
@@ -28,6 +30,14 @@ class HomeVm : Vm<HomeVm.State>() {
             launchExIo {
                 showStartScreenFlow.emit(Unit)
             }
+        }
+
+        fun onAirOrNull(
+            onAirKvDb: KvDb?,
+            onAirOnHomeKvDb: KvDb?,
+        ): Boolean? = when {
+            !onAirOnHomeKvDb.onAirOnHome() -> null
+            else -> onAirKvDb.onAir()
         }
     }
 
@@ -49,6 +59,7 @@ class HomeVm : Vm<HomeVm.State>() {
         val allTaskFoldersUi: List<TaskFolderUi>,
         val homeNoteFoldersUi: List<NoteFolderUi>,
         val homeModePrototype: HomeModePrototype,
+        val onAirOrNull: Boolean?,
         val idToUpdate: Long,
     ) {
 
@@ -114,6 +125,7 @@ class HomeVm : Vm<HomeVm.State>() {
 
         val homeBarUi = HomeBarUi(
             homeMode = homeMode,
+            onAirOrNull = onAirOrNull,
             taskFoldersUi = allTaskFoldersUi.homeTasksFoldersSorted(),
             noteFoldersUi = homeNoteFoldersUi,
             checklistsDb = allChecklistsDb.filter { it.onHome },
@@ -198,6 +210,10 @@ class HomeVm : Vm<HomeVm.State>() {
             homeModePrototype = HomeModePrototype.TaskFolder(
                 taskFolderDb = Cache.todayTaskFolderDb,
             ),
+            onAirOrNull = onAirOrNull(
+                onAirKvDb = KvDb.KEY.ON_AIR.selectOrNullCached(),
+                onAirOnHomeKvDb = KvDb.KEY.ON_AIR_ON_HOME.selectOrNullCached(),
+            ),
             idToUpdate = 0,
         )
     )
@@ -211,6 +227,8 @@ class HomeVm : Vm<HomeVm.State>() {
             ActivityDb.selectAllFlow(),
             KvDb.KEY.RATE_TIME.selectIntOrNullFlow(),
             NotificationsPermission.flow,
+            KvDb.KEY.ON_AIR.selectOrNullFlow(),
+            KvDb.KEY.ON_AIR_ON_HOME.selectOrNullFlow(),
             RepeatingDb.selectAscFlow(),
             EventDb.selectAscByTimeFlow(),
             ChecklistDb.selectAscFlow(),
@@ -223,6 +241,8 @@ class HomeVm : Vm<HomeVm.State>() {
             activitiesDb,
             rateTime,
             notificationsPermission,
+            onAirKvDb,
+            onAirOnHomeKvDb,
             allRepeatingsDb,
             allEventsDb,
             allChecklistsDb,
@@ -282,6 +302,10 @@ class HomeVm : Vm<HomeVm.State>() {
                             HomeModePrototype.TaskFolder(Cache.todayTaskFolderDb)
                         else
                             state.homeModePrototype,
+                    onAirOrNull = onAirOrNull(
+                        onAirKvDb = onAirKvDb,
+                        onAirOnHomeKvDb = onAirOnHomeKvDb,
+                    ),
                 )
             }
         }.launchIn(scopeVm)
