@@ -36,8 +36,6 @@ data class KvDb(
         fun selectAllFlow(): Flow<List<KvDb>> =
             db.kVQueries.selectAll().asListFlow { toDb() }
 
-        ///
-
         suspend fun selectTokenOrNullSafe(): String? = try {
             KEY.TOKEN.selectStringOrNull()
         } catch (e: Throwable) {
@@ -67,7 +65,8 @@ data class KvDb(
             this?.value ?: ""
 
         suspend fun upsertIsSendingReports(isSendingReports: Boolean) {
-            val time: Int = if (isSendingReports) time() else (-time())
+            val time: Int =
+                if (isSendingReports) time() else (-time())
             KEY.IS_SENDING_REPORTS.upsertInt(time)
         }
 
