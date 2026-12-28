@@ -160,6 +160,13 @@ class SettingsVm : Vm<SettingsVm.State>() {
         }
     }
 
+    fun setOnAirOnHome(enabled: Boolean) {
+        state.update { it.copy(onAirOnHome = enabled) }
+        launchExIo {
+            KvDb.KEY.ON_AIR_ON_HOME.upsertBoolean(enabled)
+        }
+    }
+
     fun setDayStartOffsetSeconds(seconds: Int) {
         launchExIo {
             KvDb.KEY.DAY_START_OFFSET_SECONDS.upsertInt(seconds)
