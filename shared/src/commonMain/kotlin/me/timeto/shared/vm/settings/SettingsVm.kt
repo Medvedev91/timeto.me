@@ -23,6 +23,7 @@ import me.timeto.shared.combine
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.KvDb.Companion.isZenModeEnabled
 import me.timeto.shared.db.KvDb.Companion.onAir
+import me.timeto.shared.db.KvDb.Companion.onAirOnHome
 import me.timeto.shared.db.NoteFolderDb
 import me.timeto.shared.db.RepeatingDb
 import me.timeto.shared.textFeatures
@@ -50,6 +51,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
         val autoBackupTimeString: String,
         val privacyEmoji: String?,
         val onAir: Boolean,
+        val onAirOnHome: Boolean,
     ) {
 
         val headerTitle = "timeto.me"
@@ -77,6 +79,8 @@ class SettingsVm : Vm<SettingsVm.State>() {
             if (onAir) "On the Air" else "Off"
         val onAirNoteColor: ColorEnum =
             if (onAir) ColorEnum.green else ColorEnum.red
+        val onAirOnHomeTitle =
+            "Display on Home Screen"
 
         val infoText: String = run {
             val systemInfo = SystemInfo.instance
@@ -102,7 +106,8 @@ class SettingsVm : Vm<SettingsVm.State>() {
             feedbackSubject = DEFAULT_FEEDBACK_SUBJECT,
             autoBackupTimeString = prepAutoBackupTimeString(AutoBackup.lastTimeCache.value),
             privacyEmoji = KvDb.KEY.IS_SENDING_REPORTS.selectOrNullCached().privacyEmojiOrNull(),
-            onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir()
+            onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
+            onAirOnHome = KvDb.KEY.ON_AIR_ON_HOME.selectOrNullCached().onAirOnHome(),
         )
     )
 
@@ -118,6 +123,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             KvDb.KEY.IS_SENDING_REPORTS.selectOrNullFlow(),
             AutoBackup.lastTimeCache,
             KvDb.KEY.ON_AIR.selectOrNullFlow(),
+            KvDb.KEY.ON_AIR_ON_HOME.selectOrNullFlow(),
             KvDb.KEY.FEEDBACK_SUBJECT.selectStringOrNullFlow(),
         ) { activitiesDb: List<ActivityDb>,
             checklistsDb: List<ChecklistDb>,
@@ -128,6 +134,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             isSendingReports: KvDb?,
             autoBackupLastTime: UnixTime?,
             onAir: KvDb?,
+            onAirOnHome: KvDb?,
             feedbackSubject: String? ->
             state.update {
                 it.copy(
@@ -140,6 +147,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
                     privacyEmoji = isSendingReports.privacyEmojiOrNull(),
                     autoBackupTimeString = prepAutoBackupTimeString(autoBackupLastTime),
                     onAir = onAir.onAir(),
+                    onAirOnHome = onAirOnHome.onAirOnHome(),
                     feedbackSubject = feedbackSubject ?: DEFAULT_FEEDBACK_SUBJECT,
                 )
             }
