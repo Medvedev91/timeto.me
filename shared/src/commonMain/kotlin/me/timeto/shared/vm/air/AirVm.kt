@@ -21,7 +21,7 @@ import me.timeto.shared.Ping
 import me.timeto.shared.UiException
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.KvDb
-import me.timeto.shared.db.KvDb.Companion.airName
+import me.timeto.shared.db.KvDb.Companion.onAirName
 import me.timeto.shared.db.KvDb.Companion.onAir
 import me.timeto.shared.getString
 import me.timeto.shared.ioScope
@@ -61,7 +61,7 @@ class AirVm : Vm<AirVm.State>() {
             onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
             streamsUi = emptyList(),
             errorText = null,
-            nameDialogInitName = KvDb.KEY.AIR_NAME.selectOrNullCached().airName(),
+            nameDialogInitName = KvDb.KEY.ON_AIR_NAME.selectOrNullCached().onAirName(),
             isLoading = false,
         )
     )
@@ -79,12 +79,12 @@ class AirVm : Vm<AirVm.State>() {
         }
         combine(
             KvDb.KEY.ON_AIR.selectOrNullFlow(),
-            KvDb.KEY.AIR_NAME.selectOrNullFlow(),
+            KvDb.KEY.ON_AIR_NAME.selectOrNullFlow(),
         ) { onAirKvDb, airNameKvDb ->
             state.update {
                 it.copy(
                     onAir = onAirKvDb.onAir(),
-                    nameDialogInitName = airNameKvDb.airName(),
+                    nameDialogInitName = airNameKvDb.onAirName(),
                 )
             }
         }.launchIn(scopeVm)
@@ -95,7 +95,7 @@ class AirVm : Vm<AirVm.State>() {
         updateError(null)
 
         ioScope().launchEx {
-            KvDb.KEY.AIR_NAME.upsertString(name)
+            KvDb.KEY.ON_AIR_NAME.upsertString(name)
         }
 
         val scopeVm = scopeVm()
