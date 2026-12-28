@@ -4,7 +4,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
-import io.ktor.utils.io.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -29,7 +28,9 @@ import me.timeto.shared.ioScope
 import me.timeto.shared.launchEx
 import me.timeto.shared.reportApi
 import me.timeto.shared.vm.Vm
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 
 class AirVm : Vm<AirVm.State>() {
 
@@ -68,7 +69,13 @@ class AirVm : Vm<AirVm.State>() {
     init {
         val scopeVm = scopeVm()
         scopeVm.launchEx {
-            syncStreams()
+            while (true) {
+                try {
+                    syncStreams()
+                    delay(1.minutes)
+                } catch (_: CancellationException) {
+                }
+            }
         }
         combine(
             KvDb.KEY.ON_AIR.selectOrNullFlow(),
