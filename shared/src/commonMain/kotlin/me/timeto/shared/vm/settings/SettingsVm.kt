@@ -24,6 +24,7 @@ import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.KvDb.Companion.isZenModeEnabled
 import me.timeto.shared.db.KvDb.Companion.onAir
 import me.timeto.shared.db.NoteFolderDb
+import me.timeto.shared.db.RepeatingDb
 import me.timeto.shared.textFeatures
 import me.timeto.shared.toTimerHintNote
 import me.timeto.shared.vm.app.AppVm.Companion.backupStateFlow
@@ -42,6 +43,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
         val checklistsDb: List<ChecklistDb>,
         val shortcutsDb: List<ShortcutDb>,
         val noteFoldersDb: List<NoteFolderDb>,
+        val repeatingsDb: List<RepeatingDb>,
         val isZenModeEnabled: Boolean,
         val dayStartSeconds: Int,
         val feedbackSubject: String,
@@ -68,6 +70,9 @@ class SettingsVm : Vm<SettingsVm.State>() {
             )
         }
 
+        val repeatingsNote: String =
+            repeatingsDb.size.toString()
+
         val onAirNote: String =
             if (onAir) "On the Air" else "Off"
         val onAirNoteColor: ColorEnum =
@@ -91,6 +96,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             checklistsDb = Cache.checklistsDb,
             shortcutsDb = Cache.shortcutsDb,
             noteFoldersDb = Cache.noteFoldersDb,
+            repeatingsDb = Cache.repeatingsDb,
             isZenModeEnabled = KvDb.KEY.ZEN_MODE_ENABLED.selectOrNullCached().isZenModeEnabled(),
             dayStartSeconds = DayStartOffsetUtils.getOffsetSecondsCached(),
             feedbackSubject = DEFAULT_FEEDBACK_SUBJECT,
@@ -107,6 +113,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             ChecklistDb.selectAscFlow(),
             ShortcutDb.selectAscFlow(),
             NoteFolderDb.selectAllSortedFlow(),
+            RepeatingDb.selectAscFlow(),
             KvDb.KEY.DAY_START_OFFSET_SECONDS.selectOrNullFlow(),
             KvDb.KEY.IS_SENDING_REPORTS.selectOrNullFlow(),
             AutoBackup.lastTimeCache,
@@ -116,6 +123,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
             checklistsDb: List<ChecklistDb>,
             shortcutsDb: List<ShortcutDb>,
             noteFoldersDb: List<NoteFolderDb>,
+            repeatingsDb: List<RepeatingDb>,
             dayStartOffsetSeconds: KvDb?,
             isSendingReports: KvDb?,
             autoBackupLastTime: UnixTime?,
@@ -127,6 +135,7 @@ class SettingsVm : Vm<SettingsVm.State>() {
                     checklistsDb = checklistsDb,
                     shortcutsDb = shortcutsDb,
                     noteFoldersDb = noteFoldersDb,
+                    repeatingsDb = repeatingsDb,
                     dayStartSeconds = dayStartOffsetSeconds.asDayStartOffsetSeconds(),
                     privacyEmoji = isSendingReports.privacyEmojiOrNull(),
                     autoBackupTimeString = prepAutoBackupTimeString(autoBackupLastTime),
