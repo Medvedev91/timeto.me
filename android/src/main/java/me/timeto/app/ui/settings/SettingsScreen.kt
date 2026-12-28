@@ -196,12 +196,25 @@ fun SettingsScreen(
                 FormButton(
                     title = state.whatsNewTitle,
                     isFirst = false,
-                    isLast = true,
+                    isLast = false,
                     note = state.whatsNewNote,
                     withArrow = true,
                     onClick = {
                         navigationScreen.push {
                             WhatsNewFs()
+                        }
+                    },
+                )
+
+                FormButton(
+                    title = "Repeating Tasks",
+                    isFirst = false,
+                    isLast = true,
+                    note = state.repeatingsNote,
+                    withArrow = true,
+                    onClick = {
+                        navigationFs.push {
+                            RepeatingsListFs()
                         }
                     },
                 )
@@ -231,24 +244,14 @@ fun SettingsScreen(
                         }
                     },
                 )
-            }
 
-            //
-            // Repeatings
-
-            item {
-
-                FormPaddingSectionSection()
-
-                FormButton(
-                    title = "Repeating Tasks",
-                    isFirst = true,
+                FormSwitch(
+                    title = state.onAirOnHomeTitle,
+                    isEnabled = state.onAirOnHome,
+                    isFirst = false,
                     isLast = true,
-                    withArrow = true,
-                    onClick = {
-                        navigationFs.push {
-                            RepeatingsListFs()
-                        }
+                    onChange = { newValue ->
+                        vm.setOnAirOnHome(enabled = newValue)
                     },
                 )
             }
