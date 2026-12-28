@@ -45,6 +45,7 @@ object MyWidgetOpenApp {
             fun parse(raw: String): AppAction? = when {
                 raw == "new-task" -> NewTask
                 raw == "open-calendar" -> OpenCalendar
+                raw == "open-on-air" -> OpenOnAir
                 raw.startsWith("open-task-folder:") -> OpenTaskFolder(
                     taskFolderId = raw.split(":")[1].toInt(),
                 )
@@ -69,6 +70,8 @@ object MyWidgetOpenApp {
         object NewTask : AppAction("new-task")
 
         object OpenCalendar : AppAction("open-calendar")
+
+        object OpenOnAir : AppAction("open-on-air")
 
         data class OpenTaskFolder(
             val taskFolderId: Int,
