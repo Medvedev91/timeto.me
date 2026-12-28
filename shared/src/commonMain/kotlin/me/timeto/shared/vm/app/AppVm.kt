@@ -6,7 +6,7 @@ import me.timeto.shared.*
 import me.timeto.shared.db.*
 import me.timeto.shared.time
 import me.timeto.shared.ShortcutPerformer
-import me.timeto.shared.db.KvDb.Companion.airName
+import me.timeto.shared.db.KvDb.Companion.onAirName
 import me.timeto.shared.db.KvDb.Companion.isSendingReports
 import me.timeto.shared.db.KvDb.Companion.isZenModeEnabled
 import me.timeto.shared.db.KvDb.Companion.onAir
@@ -125,7 +125,7 @@ class AppVm : Vm<AppVm.State>() {
                 }
                 val response: AirUtils.SendDataResponse = AirUtils.sendData(
                     token = token,
-                    name = KvDb.KEY.AIR_NAME.selectOrNull().airName(),
+                    name = KvDb.KEY.ON_AIR_NAME.selectOrNull().onAirName(),
                     allActivitiesDb = activitiesDb,
                     intervalsDb = intervalsDb,
                 )
