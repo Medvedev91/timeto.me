@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -12,10 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.motionEventSpy
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import me.timeto.app.R
 import me.timeto.app.toColor
 import me.timeto.app.ui.HStack
 import me.timeto.app.ui.Screen
+import me.timeto.app.ui.air.AirFs
 import me.timeto.app.ui.navigation.LocalNavigationFs
 import me.timeto.app.ui.task_form.TaskFormFs
 import me.timeto.app.ui.c
@@ -165,6 +170,31 @@ fun HomeBarView(
                     modifier = Modifier,
                 )
             }
+        }
+
+        val onAirOrNull: Boolean? =
+            homeBarUi.onAirOrNull
+        if (onAirOrNull != null) {
+            HomeBarIconButton(
+                onClick = {
+                    navigationFs.push {
+                        AirFs()
+                    }
+                },
+                modifier = Modifier
+                    .padding(bottom = 1.dp),
+                content = {
+                    Icon(
+                        painter = painterResource(
+                            if (onAirOrNull) R.drawable.ms_wifi else R.drawable.ms_wifi_off
+                        ),
+                        contentDescription = "On-Air",
+                        tint = defaultButtonColor,
+                        modifier = Modifier
+                            .size(homeBarIconSize),
+                    )
+                },
+            )
         }
 
         HomeBarCalendarButton(
