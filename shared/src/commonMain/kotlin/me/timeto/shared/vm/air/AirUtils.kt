@@ -64,7 +64,7 @@ object AirUtils {
     }
 
     private fun timeStartForIntervals(): Int =
-        time() - (24 * 3_600)
+        time() - (14 * 24 * 3_600)
 
     ///
 
