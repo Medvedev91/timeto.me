@@ -69,12 +69,12 @@ class AirVm : Vm<AirVm.State>() {
     init {
         val scopeVm = scopeVm()
         scopeVm.launchEx {
-            while (true) {
-                try {
+            try {
+                while (true) {
                     syncStreams()
                     delay(1.minutes)
-                } catch (_: CancellationException) {
                 }
+            } catch (_: CancellationException) {
             }
         }
         combine(
