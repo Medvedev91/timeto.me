@@ -114,7 +114,8 @@ class AppVm : Vm<AppVm.State>() {
             combine(
                 ActivityDb.selectAllFlow(),
                 AirUtils.selectIntervalsDbToSendFlow().distinctUntilChanged(),
-            ) { activitiesDb, intervalsDb ->
+                ChecklistItemDb.selectSortedFlow(),
+            ) { activitiesDb, intervalsDb, _ ->
                 if (!KvDb.KEY.ON_AIR.selectOrNull().onAir())
                     return@combine
                 val token: String? =
