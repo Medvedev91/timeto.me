@@ -32,7 +32,6 @@ private val hPadding = 8.dp
 
 @Composable
 fun SummaryFs(
-    vm: SummaryVm,
     state: SummaryVm.State,
 ) {
 
