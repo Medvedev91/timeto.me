@@ -13,6 +13,7 @@ import kotlinx.serialization.json.jsonObject
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.IntervalDb
 import me.timeto.shared.getString
+import me.timeto.shared.localUtcOffset
 import me.timeto.shared.reportApi
 import me.timeto.shared.time
 
@@ -28,6 +29,7 @@ object AirUtils {
             val apiUrl = "https://api.timeto.me/air/update_stream?__token=$token"
             val json: JsonElement = AirStreamData.build(
                 name = name,
+                utcOffset = localUtcOffset,
                 allActivitiesDb = allActivitiesDb,
                 intervalsDb = intervalsDb,
             ).toJsonElement()
