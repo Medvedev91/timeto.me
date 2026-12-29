@@ -11,6 +11,7 @@ import me.timeto.shared.db.ChecklistDb
 import me.timeto.shared.db.ChecklistItemDb
 import me.timeto.shared.db.EventDb
 import me.timeto.shared.db.KvDb
+import me.timeto.shared.db.KvDb.Companion.onAirOnHome
 import me.timeto.shared.db.NoteFolderDb
 import me.timeto.shared.db.RepeatingDb
 import me.timeto.shared.db.ShortcutDb
@@ -18,7 +19,6 @@ import me.timeto.shared.db.TaskDb
 import me.timeto.shared.db.TaskFolderDb
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.HomeModePrototype
-import me.timeto.shared.vm.home.HomeVm
 import me.timeto.shared.vm.home.bar.HomeBarUi
 import me.timeto.shared.vm.home.buttons.HomeButtonUi
 import me.timeto.shared.vm.home.buttons.HomeButtonsVm
@@ -116,10 +116,7 @@ data class WidgetUi(
                 timerStateUi = timerStateUi,
                 homeBarUi = HomeBarUi(
                     homeMode = homeMode,
-                    onAirOrNull = HomeVm.onAirOrNull(
-                        onAirKvDb = KvDb.KEY.ON_AIR.selectOrNull(),
-                        onAirOnHomeKvDb = KvDb.KEY.ON_AIR_ON_HOME.selectOrNull(),
-                    ),
+                    onAirOnHome = KvDb.KEY.ON_AIR_ON_HOME.selectOrNull().onAirOnHome(),
                     taskFoldersUi = allTaskFoldersUi.homeTasksFoldersSorted(),
                     noteFoldersUi = homeNoteFoldersUi,
                     checklistsDb = allChecklistsDb.filter { it.onHome },
