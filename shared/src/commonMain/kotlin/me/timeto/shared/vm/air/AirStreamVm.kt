@@ -12,16 +12,23 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import me.timeto.shared.HomeButtonSort
 import me.timeto.shared.UiException
+import me.timeto.shared.UnixTime
 import me.timeto.shared.db.KvDb
 import me.timeto.shared.getString
 import me.timeto.shared.launchEx
+import me.timeto.shared.limitMax
+import me.timeto.shared.limitMin
 import me.timeto.shared.reportApi
+import me.timeto.shared.time
+import me.timeto.shared.toHms
 import me.timeto.shared.vm.Vm
 import me.timeto.shared.vm.home.buttons.HomeButtonSorted
 import me.timeto.shared.vm.home.buttons.homeButtonsSorted
 import kotlin.Float
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.minutes
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 
 class AirStreamVm(
     private val streamId: Int,
@@ -93,6 +100,9 @@ class AirStreamVm(
                                 activitiesData = airStreamData.airActivitiesData,
                             ),
                             lastAirIntervalData = airStreamData.airIntervalsData.last(),
+                            historyDaysUi = buildHistoryDaysUi(
+                                airStreamData = airStreamData,
+                            ),
                         )
                     )
                 }
@@ -142,5 +152,168 @@ class AirStreamVm(
     data class StreamUi(
         val airButtonsUi: List<AirButtonUi>,
         val lastAirIntervalData: AirIntervalData,
+        val historyDaysUi: List<HistoryDayUi>,
     )
+
+    data class HistoryDayUi(
+        val unixDay: Int,
+        val utcOffset: Int,
+        val airIntervalsData: List<AirIntervalData>,
+        val nextIntervalTimeStart: Int,
+    ) {
+
+        private val dayUnixTime: UnixTime = UnixTime.byLocalDay(
+            localDay = unixDay,
+            utcOffset = utcOffset,
+        )
+        private val dayTimeStart: Int =
+            dayUnixTime.time
+        private val dayTimeFinish: Int =
+            dayTimeStart + 86_400 - 1
+
+        val dayText: String = UnixTime.byLocalDay(localDay = unixDay, utcOffset = utcOffset).getStringByComponents(
+            UnixTime.StringComponent.dayOfMonth,
+            UnixTime.StringComponent.space,
+            UnixTime.StringComponent.month,
+            UnixTime.StringComponent.comma,
+            UnixTime.StringComponent.space,
+            UnixTime.StringComponent.dayOfWeek3,
+        )
+
+        val intervalsUi: List<HistoryIntervalUi> = airIntervalsData.mapIndexed { idx, airIntervalData ->
+            val unixTime = UnixTime(
+                time = airIntervalData.time,
+                utcOffset = utcOffset,
+            )
+
+            val finishTime: Int =
+                airIntervalsData.getOrNull(idx + 1)?.time ?: nextIntervalTimeStart
+            val seconds: Int =
+                finishTime - airIntervalData.time
+            val barTimeFinish: Int =
+                dayTimeFinish.limitMax(finishTime)
+
+            HistoryIntervalUi(
+                airIntervalData = airIntervalData,
+                isStartsPrevDay = unixTime.localDay < unixDay,
+                secondsForBar = barTimeFinish - dayTimeStart.limitMin(airIntervalData.time),
+                timeString = unixTime.getStringByComponents(UnixTime.StringComponent.hhmm24),
+                periodString = makePeriodString(seconds),
+            )
+        }
+    }
+
+    data class HistoryIntervalUi(
+        val airIntervalData: AirIntervalData,
+        val isStartsPrevDay: Boolean,
+        val secondsForBar: Int,
+        val timeString: String,
+        val periodString: String,
+    ) {
+
+        @OptIn(ExperimentalUuidApi::class)
+        val idx: String =
+            Uuid.random().toString()
+    }
+}
+
+private fun buildHistoryDaysUi(
+    airStreamData: AirStreamData,
+): List<AirStreamVm.HistoryDayUi> {
+
+    val utcOffset: Int =
+        airStreamData.utcOffset
+    val daysUi: MutableList<AirStreamVm.HistoryDayUi> =
+        mutableListOf()
+
+    val airIntervalsDataAsc: List<AirIntervalData> =
+        airStreamData.airIntervalsData.sortedBy { it.time }
+    val firstDay: Int = UnixTime(
+        time = airIntervalsDataAsc.first().time,
+        utcOffset = utcOffset
+    ).localDay
+    val lastDay: Int = UnixTime(
+        time = airIntervalsDataAsc.last().time,
+        utcOffset = utcOffset,
+    ).localDay
+
+    var currDay: Int = UnixTime(
+        time = airIntervalsDataAsc.first().time,
+        utcOffset = utcOffset,
+    ).localDay
+    var currAirIntervalsData =
+        mutableListOf<AirIntervalData>()
+
+    airIntervalsDataAsc.forEach { airIntervalData ->
+        val intervalTime = UnixTime(
+            time = airIntervalData.time,
+            utcOffset = utcOffset,
+        )
+        if (currDay == intervalTime.localDay) {
+            currAirIntervalsData.add(airIntervalData)
+        } else {
+            daysUi.add(
+                AirStreamVm.HistoryDayUi(
+                    unixDay = currDay,
+                    utcOffset = utcOffset,
+                    airIntervalsData = currAirIntervalsData,
+                    nextIntervalTimeStart = airIntervalData.time,
+                )
+            )
+            currDay = intervalTime.localDay
+            // If the interval starts at 00:00 the tail from the previous day is not needed
+            currAirIntervalsData = if (intervalTime.localDayStartTime() == intervalTime.time) {
+                mutableListOf(airIntervalData)
+            } else {
+                mutableListOf(currAirIntervalsData.last(), airIntervalData)
+            }
+        }
+    }
+
+    if (currAirIntervalsData.isNotEmpty()) {
+        daysUi.add(
+            AirStreamVm.HistoryDayUi(
+                unixDay = currDay,
+                utcOffset = utcOffset,
+                airIntervalsData = currAirIntervalsData,
+                nextIntervalTimeStart = time(),
+            )
+        )
+    }
+
+    return (firstDay..lastDay).mapNotNull { day ->
+        val dayTimeStart: Int = UnixTime.byLocalDay(
+            localDay = day,
+            utcOffset = utcOffset,
+        ).localDayStartTime()
+        val dayTimeFinish: Int =
+            dayTimeStart + 86_400 - 1
+        val dayUi: AirStreamVm.HistoryDayUi? =
+            daysUi.firstOrNull { it.unixDay == day }
+        if (dayUi != null)
+            return@mapNotNull dayUi
+        val intervalDataBefore: AirIntervalData =
+            airIntervalsDataAsc.lastOrNull { it.time < dayTimeStart } ?: return@mapNotNull null
+        val intervalDbAfter: AirIntervalData? =
+            airIntervalsDataAsc.firstOrNull { it.time > dayTimeFinish }
+        AirStreamVm.HistoryDayUi(
+            unixDay = day,
+            utcOffset = utcOffset,
+            airIntervalsData = listOf(intervalDataBefore),
+            nextIntervalTimeStart = (intervalDbAfter?.time ?: time()),
+        )
+    }
+}
+
+private fun makePeriodString(
+    seconds: Int,
+): String {
+    if (seconds < 60)
+        return "$seconds sec"
+    if (seconds < 3_600)
+        return "${seconds / 60} min"
+    val (h, m, _) = seconds.toHms()
+    if (m == 0)
+        return "${h}h"
+    return "${h}h ${m.toString().padStart(2, '0')}m"
 }
