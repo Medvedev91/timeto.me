@@ -43,7 +43,7 @@ fun AirStreamHistoryView(
         reverseLayout = true,
         contentPadding = PaddingValues(
             top = 8.dp,
-            bottom = 56.dp,
+            bottom = 45.dp,
         ),
     ) {
 
@@ -94,7 +94,7 @@ fun AirStreamHistoryView(
                         Text(
                             text = intervalUi.periodString,
                             modifier = Modifier
-                                .padding(horizontal = H_PADDING)
+                                .padding(start = H_PADDING, end = H_PADDING_HALF)
                                 .padding(vertical = 2.dp),
                             color = c.secondaryText,
                             fontWeight = FontWeight.Light,
