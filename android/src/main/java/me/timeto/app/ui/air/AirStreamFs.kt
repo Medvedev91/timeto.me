@@ -2,6 +2,8 @@ package me.timeto.app.ui.air
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -11,11 +13,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.text.font.FontWeight
@@ -23,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.timeto.app.MainActivity
+import me.timeto.app.ui.HStack
 import me.timeto.app.ui.H_PADDING
 import me.timeto.app.ui.Screen
 import me.timeto.app.ui.VStack
@@ -88,12 +95,16 @@ fun AirStreamFs(
         Text(
             text = streamName,
             modifier = Modifier
-                .padding(top = statusBarHeight - 4.dp, bottom = 4.dp)
+                .padding(
+                    start = H_PADDING,
+                    top = statusBarHeight - 4.dp,
+                    bottom = 16.dp,
+                )
                 .fillMaxWidth(),
             fontSize = Header__titleFontSize,
             fontWeight = Header__titleFontWeight,
             color = c.text,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Start,
         )
 
         val streamUi: AirStreamVm.StreamUi? =
@@ -109,14 +120,21 @@ fun AirStreamFs(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
 
-                AirStreamTimerView(
-                    lastAirIntervalData = streamUi.lastAirIntervalData,
-                )
-
                 ZStack(
                     modifier = Modifier
                         .weight(1f),
                 ) {
+
+                    val isHistoryOrSummary =
+                        remember { mutableStateOf(true) }
+
+                    AirStreamHistoryView(
+                        streamUi = streamUi,
+                    )
+
+                    BottomMenu(
+                        isHistoryOrSummary = isHistoryOrSummary,
+                    )
                 }
 
                 ZStack(
@@ -143,4 +161,58 @@ fun AirStreamFs(
             }
         }
     }
+}
+
+private val bgBottomMenu: Color =
+    c.black.copy(alpha = .8f)
+
+@Composable
+private fun BoxScope.BottomMenu(
+    isHistoryOrSummary: MutableState<Boolean>,
+) {
+    HStack(
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .padding(bottom = 2.dp)
+            .height(42.dp)
+            .clip(squircleShape)
+            .background(bgBottomMenu),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+
+        MenuButton(
+            text = "History",
+            isSelected = isHistoryOrSummary.value,
+            onTap = {
+                isHistoryOrSummary.value = true
+            },
+        )
+
+        MenuButton(
+            text = "Summary",
+            isSelected = !isHistoryOrSummary.value,
+            onTap = {
+                isHistoryOrSummary.value = false
+            },
+        )
+    }
+}
+
+@Composable
+private fun MenuButton(
+    text: String,
+    isSelected: Boolean,
+    onTap: () -> Unit,
+) {
+    Text(
+        text = text,
+        modifier = Modifier
+            .clip(squircleShape)
+            .clickable {
+                onTap()
+            }
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        color = if (isSelected) c.text else c.secondaryText,
+        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+    )
 }
