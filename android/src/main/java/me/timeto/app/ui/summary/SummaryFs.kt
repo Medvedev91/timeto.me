@@ -141,7 +141,7 @@ fun SummaryFs(
                                                     modifier = Modifier
                                                         .fillMaxWidth()
                                                         .weight(barUi.ratio)
-                                                        .background(barUi.activityDb?.colorRgba?.toColor() ?: c.gray5),
+                                                        .background(barUi.colorRgba?.toColor() ?: c.gray5),
                                                 )
                                             }
                                         }
