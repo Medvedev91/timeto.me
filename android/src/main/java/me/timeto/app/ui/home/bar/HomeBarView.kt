@@ -38,7 +38,8 @@ import me.timeto.shared.performUi
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.bar.HomeBarUi
 
-private val defaultButtonColor: Color = c.gray2
+private val defaultButtonColor: Color =
+    c.gray2
 
 @Composable
 fun HomeBarView(
@@ -172,9 +173,7 @@ fun HomeBarView(
             }
         }
 
-        val onAirOrNull: Boolean? =
-            homeBarUi.onAirOrNull
-        if (onAirOrNull != null) {
+        if (homeBarUi.onAirOnHome) {
             HomeBarIconButton(
                 onClick = {
                     navigationFs.push {
@@ -185,13 +184,11 @@ fun HomeBarView(
                     .padding(bottom = 1.dp),
                 content = {
                     Icon(
-                        painter = painterResource(
-                            if (onAirOrNull) R.drawable.ms_wifi else R.drawable.ms_wifi_off
-                        ),
+                        painter = painterResource(R.drawable.sf_wave_3_up_medium_bold),
                         contentDescription = "On-Air",
                         tint = defaultButtonColor,
                         modifier = Modifier
-                            .size(homeBarIconSize),
+                            .size(22.dp),
                     )
                 },
             )
