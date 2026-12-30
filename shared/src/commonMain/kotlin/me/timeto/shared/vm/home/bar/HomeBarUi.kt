@@ -8,7 +8,7 @@ import me.timeto.shared.vm.home.HomeMode
 
 data class HomeBarUi(
     val homeMode: HomeMode,
-    val onAirOrNull: Boolean?,
+    val onAirOnHome: Boolean,
     val taskFoldersUi: List<TaskFolderUi>,
     val noteFoldersUi: List<NoteFolderUi>,
     val checklistsDb: List<ChecklistDb>,
