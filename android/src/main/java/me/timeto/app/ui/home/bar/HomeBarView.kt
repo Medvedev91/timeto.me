@@ -31,6 +31,7 @@ import me.timeto.app.ui.home.HomeScreen__primaryFontSize
 import me.timeto.app.ui.home.tasks.homeTasksInnerHPadding
 import me.timeto.app.ui.home.tasks.homeTasksOuterHPadding
 import me.timeto.app.ui.notes.NoteFormFs
+import me.timeto.app.ui.onePx
 import me.timeto.app.ui.symbol.SymbolView
 import me.timeto.shared.NoteFolderUi
 import me.timeto.shared.TaskFolderUi
@@ -181,7 +182,7 @@ fun HomeBarView(
                     }
                 },
                 modifier = Modifier
-                    .padding(bottom = 1.dp),
+                    .padding(bottom = onePx),
                 content = {
                     Icon(
                         painter = painterResource(R.drawable.sf_wave_3_up_medium_bold),
