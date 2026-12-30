@@ -53,10 +53,12 @@ class DayBarsUi(
         val intervalDb: IntervalDb?,
         val timeStart: Int,
         val seconds: Int,
+        val colorRgba: ColorRgba?,
     ) {
-        val activityDb: ActivityDb? = intervalDb?.selectActivityDbCached()
-        val ratio: Float = seconds.toFloat() / 86_400
-        val timeFinish: Int = timeStart + seconds
+        val ratio: Float =
+            seconds.toFloat() / 86_400
+        val timeFinish: Int =
+            timeStart + seconds
     }
 
     data class ActivityStats(
@@ -141,7 +143,14 @@ class DayBarsUi(
                 ) {
                     return@map DayBarsUi(
                         unixDay = barUiDay,
-                        barsUi = listOf(BarUi(null, dayTimeStart, 86_400)),
+                        barsUi = listOf(
+                            BarUi(
+                                intervalDb = null,
+                                timeStart = dayTimeStart,
+                                seconds = 86_400,
+                                colorRgba = null,
+                            ),
+                        ),
                         dayStringFormat = barDayFormat,
                     )
                 }
@@ -154,7 +163,14 @@ class DayBarsUi(
 
                 // Adding leading section. Relevant for the beginning of history.
                 if (firstInterval.time > dayTimeStart)
-                    dayBarsUi.add(BarUi(null, dayTimeStart, firstInterval.time - dayTimeStart))
+                    dayBarsUi.add(
+                        BarUi(
+                            intervalDb = null,
+                            timeStart = dayTimeStart,
+                            seconds = firstInterval.time - dayTimeStart,
+                            colorRgba = null,
+                        ),
+                    )
                 else {
                     val todayFirstIntervalOrNull: IntervalDb? = dayIntervalsDb.firstOrNull()
                     if ((todayFirstIntervalOrNull == null) || (todayFirstIntervalOrNull.time > dayTimeStart)) {
@@ -162,7 +178,14 @@ class DayBarsUi(
                             intervalsAsc.last { it.time < dayTimeStart }
                         val seconds: Int =
                             (todayFirstIntervalOrNull?.time ?: dayMaxTimeFinish) - dayTimeStart
-                        dayBarsUi.add(BarUi(prevIntervalDb, dayTimeStart, seconds))
+                        dayBarsUi.add(
+                            BarUi(
+                                intervalDb = prevIntervalDb,
+                                timeStart = dayTimeStart,
+                                seconds = seconds,
+                                colorRgba = prevIntervalDb.selectActivityDbCached().colorRgba,
+                            ),
+                        )
                     }
                 }
 
@@ -172,13 +195,27 @@ class DayBarsUi(
                         dayIntervalsDb.getOrNull(idx + 1)?.time ?: dayMaxTimeFinish
                     val seconds: Int =
                         nextIntervalTime - intervalDb.time
-                    dayBarsUi.add(BarUi(intervalDb, intervalDb.time, seconds))
+                    dayBarsUi.add(
+                        BarUi(
+                            intervalDb = intervalDb,
+                            timeStart = intervalDb.time,
+                            seconds = seconds,
+                            colorRgba = intervalDb.selectActivityDbCached().colorRgba,
+                        ),
+                    )
                 }
 
                 // For today
                 val trailingPadding: Int = dayTimeFinish - dayMaxTimeFinish
                 if (trailingPadding > 0)
-                    dayBarsUi.add(BarUi(null, dayMaxTimeFinish, trailingPadding))
+                    dayBarsUi.add(
+                        BarUi(
+                            intervalDb = null,
+                            timeStart = dayMaxTimeFinish,
+                            seconds = trailingPadding,
+                            colorRgba = null,
+                        ),
+                    )
 
                 DayBarsUi(barUiDay, dayBarsUi, barDayFormat)
             }
