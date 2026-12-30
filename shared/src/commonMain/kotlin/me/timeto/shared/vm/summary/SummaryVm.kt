@@ -104,7 +104,7 @@ class SummaryVm : Vm<SummaryVm.State>() {
         pickerTimeFinish: UnixTime,
     ) {
         scopeVm().launchEx {
-            val daysBarsUi = DayBarsUi.buildList(
+            val daysBarsUi: List<DayBarsUi> = DayBarsUi.buildListFromDb(
                 dayStart = pickerTimeStart.localDay,
                 dayFinish = pickerTimeFinish.localDay,
                 utcOffset = localUtcOffset,
@@ -180,16 +180,16 @@ private fun prepActivitiesUi(
 ): List<SummaryVm.ActivityUi> {
 
     val activeDaysCount: Int =
-        daysBarsUi.count { it.barsUi.any { it.intervalDb != null } }
+        daysBarsUi.count { it.barsUi.any { it.barIntervalData != null } }
     val barsUiWithInterval: List<DayBarsUi.BarUi> =
-        daysBarsUi.flatMap { it.barsUi }.filter { it.intervalDb != null }
+        daysBarsUi.flatMap { it.barsUi }.filter { it.barIntervalData != null }
     val activeTotalSeconds: Int =
         barsUiWithInterval.last().timeFinish - barsUiWithInterval.first().timeStart
 
     val mapActivitySeconds: MutableMap<Int, Int> = mutableMapOf()
     daysBarsUi.forEach { dayBarsUi ->
         dayBarsUi.barsUi.forEach { sectionItem ->
-            val activityId = sectionItem.intervalDb?.activityId
+            val activityId: Int? = sectionItem.barIntervalData?.activityId
             if (activityId != null)
                 mapActivitySeconds.incOrSet(activityId, sectionItem.seconds)
         }
