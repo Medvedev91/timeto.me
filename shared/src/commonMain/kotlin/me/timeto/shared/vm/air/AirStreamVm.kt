@@ -99,7 +99,6 @@ class AirStreamVm(
                                 spacing = spacing,
                                 activitiesData = airStreamData.airActivitiesData,
                             ),
-                            lastAirIntervalData = airStreamData.airIntervalsData.last(),
                             historyDaysUi = buildHistoryDaysUi(
                                 airStreamData = airStreamData,
                             ),
@@ -151,7 +150,6 @@ class AirStreamVm(
 
     data class StreamUi(
         val airButtonsUi: List<AirButtonUi>,
-        val lastAirIntervalData: AirIntervalData,
         val historyDaysUi: List<HistoryDayUi>,
     )
 
