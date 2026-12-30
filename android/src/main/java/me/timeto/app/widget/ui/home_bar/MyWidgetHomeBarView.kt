@@ -154,9 +154,7 @@ fun MyWidgetHomeBarView(
             }
         }
 
-        val onAirOrNull: Boolean? =
-            homeBarUi.onAirOrNull
-        if (onAirOrNull != null) {
+        if (homeBarUi.onAirOnHome) {
             MyWidgetHomeBarIconButton(
                 onClickAction = MyWidgetOpenApp.buildAction(
                     context = context,
@@ -165,7 +163,7 @@ fun MyWidgetHomeBarView(
                 glanceModifier = GlanceModifier,
             ) {
                 Image(
-                    provider = ImageProvider(if (onAirOrNull) R.drawable.ms_wifi else R.drawable.ms_wifi_off),
+                    provider = ImageProvider(R.drawable.sf_wave_3_up_medium_bold),
                     contentDescription = "On-Air",
                     modifier = GlanceModifier
                         .size(myWidgetHomeBarIconSize),
