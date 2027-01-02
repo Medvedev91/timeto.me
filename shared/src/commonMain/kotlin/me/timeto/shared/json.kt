@@ -3,6 +3,7 @@ package me.timeto.shared
 import kotlinx.serialization.json.*
 
 internal fun JsonObject.getInt(key: String): Int = this[key]!!.jsonPrimitive.int
+internal fun JsonObject.getIntOrNull(key: String): Int? = this[key]!!.jsonPrimitive.intOrNull
 internal fun JsonObject.getDouble(key: String): Double = this[key]!!.jsonPrimitive.double
 internal fun JsonObject.getDoubleOrNull(key: String): Double? = this[key]!!.jsonPrimitive.doubleOrNull
 internal fun JsonObject.getString(key: String): String = this[key]!!.jsonPrimitive.content

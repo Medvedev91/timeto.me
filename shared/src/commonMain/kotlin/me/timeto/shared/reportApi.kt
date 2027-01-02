@@ -25,9 +25,10 @@ fun reportApi(
 
         zlog("reportApi $message")
         try {
-            HttpClient().use {
-                val token = KvDb.selectTokenOrNullSafe()
-                it.submitForm(
+            HttpClient().use { client ->
+                val token: String? =
+                    KvDb.selectTokenOrNullSafe()
+                client.submitForm(
                     url = "https://api.timeto.me/report",
                     formParameters = Parameters.build {
                         append("title", title)

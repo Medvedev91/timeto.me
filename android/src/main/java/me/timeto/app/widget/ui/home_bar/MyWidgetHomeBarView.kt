@@ -5,7 +5,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
+import androidx.glance.Image
+import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.action.clickable
 import androidx.glance.layout.Alignment
@@ -14,8 +17,10 @@ import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import me.timeto.app.R
 import me.timeto.app.toColor
 import me.timeto.app.toGlanceColorProvider
 import me.timeto.app.ui.c
@@ -27,7 +32,8 @@ import me.timeto.app.widget.ui.symbol.MyWidgetSymbolView
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.bar.HomeBarUi
 
-private val defaultButtonColor: Color = c.gray2
+private val defaultButtonColor: Color =
+    c.gray2
 
 @Composable
 fun MyWidgetHomeBarView(
@@ -144,6 +150,24 @@ fun MyWidgetHomeBarView(
                     iconSize = myWidgetHomeBarIconSize,
                     emojiSize = myWidgetHomeBarLetterSize,
                     glanceModifier = GlanceModifier,
+                )
+            }
+        }
+
+        if (homeBarUi.onAirOnHome) {
+            MyWidgetHomeBarIconButton(
+                onClickAction = MyWidgetOpenApp.buildAction(
+                    context = context,
+                    appAction = MyWidgetOpenApp.AppAction.OpenOnAir,
+                ),
+                glanceModifier = GlanceModifier,
+            ) {
+                Image(
+                    provider = ImageProvider(R.drawable.sf_wave_3_up_medium_bold),
+                    contentDescription = "On-Air",
+                    modifier = GlanceModifier
+                        .size(myWidgetHomeBarIconSize),
+                    colorFilter = ColorFilter.tint(defaultButtonColor.toGlanceColorProvider()),
                 )
             }
         }

@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.update
 import me.timeto.shared.backups.AutoBackup
 import me.timeto.shared.backups.Backup
 import me.timeto.shared.Cache
+import me.timeto.shared.ColorEnum
 import me.timeto.shared.DayStartOffsetUtils
 import me.timeto.shared.HomeButtonSort
 import me.timeto.shared.SystemInfo
@@ -21,7 +22,10 @@ import me.timeto.shared.reportApi
 import me.timeto.shared.combine
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.db.KvDb.Companion.isZenModeEnabled
+import me.timeto.shared.db.KvDb.Companion.onAir
+import me.timeto.shared.db.KvDb.Companion.onAirOnHome
 import me.timeto.shared.db.NoteFolderDb
+import me.timeto.shared.db.RepeatingDb
 import me.timeto.shared.textFeatures
 import me.timeto.shared.toTimerHintNote
 import me.timeto.shared.vm.app.AppVm.Companion.backupStateFlow
@@ -40,11 +44,14 @@ class SettingsVm : Vm<SettingsVm.State>() {
         val checklistsDb: List<ChecklistDb>,
         val shortcutsDb: List<ShortcutDb>,
         val noteFoldersDb: List<NoteFolderDb>,
+        val repeatingsDb: List<RepeatingDb>,
         val isZenModeEnabled: Boolean,
         val dayStartSeconds: Int,
         val feedbackSubject: String,
         val autoBackupTimeString: String,
         val privacyEmoji: String?,
+        val onAir: Boolean,
+        val onAirOnHome: Boolean,
     ) {
 
         val headerTitle = "timeto.me"
@@ -65,6 +72,16 @@ class SettingsVm : Vm<SettingsVm.State>() {
             )
         }
 
+        val repeatingsNote: String =
+            repeatingsDb.size.toString()
+
+        val onAirNote: String =
+            if (onAir) "On the Air" else "Off"
+        val onAirNoteColor: ColorEnum =
+            if (onAir) ColorEnum.green else ColorEnum.red
+        val onAirOnHomeTitle =
+            "Display on Home Screen"
+
         val infoText: String = run {
             val systemInfo = SystemInfo.instance
             val osName: String = when (systemInfo.os) {
@@ -83,11 +100,14 @@ class SettingsVm : Vm<SettingsVm.State>() {
             checklistsDb = Cache.checklistsDb,
             shortcutsDb = Cache.shortcutsDb,
             noteFoldersDb = Cache.noteFoldersDb,
+            repeatingsDb = Cache.repeatingsDb,
             isZenModeEnabled = KvDb.KEY.ZEN_MODE_ENABLED.selectOrNullCached().isZenModeEnabled(),
             dayStartSeconds = DayStartOffsetUtils.getOffsetSecondsCached(),
             feedbackSubject = DEFAULT_FEEDBACK_SUBJECT,
             autoBackupTimeString = prepAutoBackupTimeString(AutoBackup.lastTimeCache.value),
             privacyEmoji = KvDb.KEY.IS_SENDING_REPORTS.selectOrNullCached().privacyEmojiOrNull(),
+            onAir = KvDb.KEY.ON_AIR.selectOrNullCached().onAir(),
+            onAirOnHome = KvDb.KEY.ON_AIR_ON_HOME.selectOrNullCached().onAirOnHome(),
         )
     )
 
@@ -98,17 +118,23 @@ class SettingsVm : Vm<SettingsVm.State>() {
             ChecklistDb.selectAscFlow(),
             ShortcutDb.selectAscFlow(),
             NoteFolderDb.selectAllSortedFlow(),
+            RepeatingDb.selectAscFlow(),
             KvDb.KEY.DAY_START_OFFSET_SECONDS.selectOrNullFlow(),
             KvDb.KEY.IS_SENDING_REPORTS.selectOrNullFlow(),
             AutoBackup.lastTimeCache,
+            KvDb.KEY.ON_AIR.selectOrNullFlow(),
+            KvDb.KEY.ON_AIR_ON_HOME.selectOrNullFlow(),
             KvDb.KEY.FEEDBACK_SUBJECT.selectStringOrNullFlow(),
         ) { activitiesDb: List<ActivityDb>,
             checklistsDb: List<ChecklistDb>,
             shortcutsDb: List<ShortcutDb>,
             noteFoldersDb: List<NoteFolderDb>,
+            repeatingsDb: List<RepeatingDb>,
             dayStartOffsetSeconds: KvDb?,
             isSendingReports: KvDb?,
             autoBackupLastTime: UnixTime?,
+            onAir: KvDb?,
+            onAirOnHome: KvDb?,
             feedbackSubject: String? ->
             state.update {
                 it.copy(
@@ -116,9 +142,12 @@ class SettingsVm : Vm<SettingsVm.State>() {
                     checklistsDb = checklistsDb,
                     shortcutsDb = shortcutsDb,
                     noteFoldersDb = noteFoldersDb,
+                    repeatingsDb = repeatingsDb,
                     dayStartSeconds = dayStartOffsetSeconds.asDayStartOffsetSeconds(),
                     privacyEmoji = isSendingReports.privacyEmojiOrNull(),
                     autoBackupTimeString = prepAutoBackupTimeString(autoBackupLastTime),
+                    onAir = onAir.onAir(),
+                    onAirOnHome = onAirOnHome.onAirOnHome(),
                     feedbackSubject = feedbackSubject ?: DEFAULT_FEEDBACK_SUBJECT,
                 )
             }
@@ -128,6 +157,13 @@ class SettingsVm : Vm<SettingsVm.State>() {
     fun startInterval(activityDb: ActivityDb, seconds: Int) {
         launchExIo {
             activityDb.startTimer(seconds = seconds)
+        }
+    }
+
+    fun setOnAirOnHome(enabled: Boolean) {
+        state.update { it.copy(onAirOnHome = enabled) }
+        launchExIo {
+            KvDb.KEY.ON_AIR_ON_HOME.upsertBoolean(enabled)
         }
     }
 

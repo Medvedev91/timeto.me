@@ -65,6 +65,16 @@ data class IntervalDb(
             ).asList { toDb() }
         }
 
+        fun selectBetweenTimeAscFlow(
+            timeStart: Int,
+            timeFinish: Int,
+            limit: Int = Int.MAX_VALUE,
+        ): Flow<List<IntervalDb>> = db.intervalQueries.selectBetweenTimeAsc(
+            timeStart = timeStart,
+            timeFinish = timeFinish,
+            limit = limit.toLong(),
+        ).asListFlow { toDb() }
+
         suspend fun selectBetweenTimeDesc(
             timeStart: Int,
             timeFinish: Int,

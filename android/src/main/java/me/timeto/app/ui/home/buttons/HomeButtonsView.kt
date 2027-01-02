@@ -10,20 +10,12 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.timeto.app.ui.ZStack
-import me.timeto.app.ui.home.HomeScreen__hPadding
-import me.timeto.app.ui.home.HomeScreen__itemHeight
 import me.timeto.app.ui.pxToDp
 import me.timeto.app.ui.rememberVm
 import me.timeto.shared.vm.home.buttons.HomeButtonType
 import me.timeto.shared.vm.home.buttons.HomeButtonsVm
-
-private val rowHeight: Dp = HomeScreen__itemHeight
-private val spacing: Dp = 6.dp
-
-private val buttonsHPadding: Dp = HomeScreen__hPadding
 
 @Composable
 fun HomeButtonsView() {
@@ -33,25 +25,25 @@ fun HomeButtonsView() {
     val screenWidthPx: Int =
         windowInfo.containerSize.width
 
-    val (_, state) = rememberVm(screenWidthPx) {
+    val [_, state] = rememberVm(screenWidthPx) {
         HomeButtonsVm(
-            width = (pxToDp(screenWidthPx).dp.value - (buttonsHPadding.value * 2)),
-            rowHeight = rowHeight.value,
-            spacing = spacing.value,
+            width = (pxToDp(screenWidthPx).dp.value - (homeButtonsButtonsHPadding.value * 2)),
+            rowHeight = homeButtonsRowHeight.value,
+            spacing = homeButtonsSpacing.value,
         )
     }
 
     ZStack(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = buttonsHPadding)
+            .padding(horizontal = homeButtonsButtonsHPadding)
             .height(state.height.dp),
     ) {
         state.buttonsUi.forEach { buttonUi ->
             key(buttonUi.id) {
                 ZStack(
                     modifier = Modifier
-                        .size(width = buttonUi.width.dp, height = rowHeight)
+                        .size(width = buttonUi.width.dp, height = homeButtonsRowHeight)
                         .offset(x = buttonUi.offsetX.dp, y = buttonUi.offsetY.dp),
                 ) {
                     when (val type = buttonUi.type) {

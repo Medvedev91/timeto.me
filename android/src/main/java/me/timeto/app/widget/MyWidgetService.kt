@@ -26,7 +26,6 @@ import me.timeto.shared.widget.WidgetFlow
 import kotlin.collections.forEach
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.seconds
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 // todo https://developer.android.com/develop/ui/compose/glance/user-interaction#launch-service
@@ -136,7 +135,6 @@ class MyWidgetService : Service() {
 
     ///
 
-    @OptIn(ExperimentalUuidApi::class)
     private suspend fun updateWidgets(): Boolean {
         val glanceIds: List<GlanceId> =
             getGlanceIds(this)

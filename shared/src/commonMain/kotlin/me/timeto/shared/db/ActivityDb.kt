@@ -12,6 +12,7 @@ import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import me.timeto.shared.ActivityUtils
 import me.timeto.shared.Cache
 import me.timeto.shared.ColorRgba
 import me.timeto.shared.DaytimeUi
@@ -75,20 +76,16 @@ data class ActivityDb(
         fun selectOtherCached(): ActivityDb =
             Cache.activitiesDb.first { it.type_id == Type.other.id }
 
-        fun selectParentRecursiveMapCached(): Map<Int, List<ActivityDb>> {
-            val all = Cache.activitiesDb
-            val resMap: Map<Int, MutableList<ActivityDb>> =
-                all.associate { it.id to mutableListOf() }
-            all.forEach { activityDb ->
-                fun addRecursive(parentActivityDb: ActivityDb) {
-                    val childrenActivitiesDb =
-                        all.filter { it.parent_id == parentActivityDb.id }
-                    resMap[activityDb.id]!!.addAll(childrenActivitiesDb)
-                    childrenActivitiesDb.forEach { addRecursive(it) }
-                }
-                addRecursive(activityDb)
-            }
-            return resMap
+        fun selectChildrenRecursiveMapCached(): Map<Int, List<ActivityDb>> {
+            return ActivityUtils.buildRecursiveChildrenMap(
+                allRecursivesData = Cache.activitiesDb.map { activityDb ->
+                    ActivityUtils.RecursiveData(
+                        id = activityDb.id,
+                        parentId = activityDb.parent_id,
+                        item = activityDb,
+                    )
+                },
+            )
         }
 
         //
@@ -125,7 +122,7 @@ data class ActivityDb(
                     home_button_sort = HomeButtonSort.findNextPositionSync(
                         isHidden = false,
                         barSize = homeButtonsCellsCount,
-                    ).string,
+                    ).raw,
                     color_rgba = colorRgba.toRgbaString(),
                     keep_screen_on = keepScreenOn.toInt10(),
                     pomodoro_timer = pomodoroTimer,
@@ -230,7 +227,7 @@ data class ActivityDb(
         homeButtonSort: HomeButtonSort,
     ): Unit = dbIo {
         db.activityQueries.updateHomeButtonSortById(
-            home_button_sort = homeButtonSort.string,
+            home_button_sort = homeButtonSort.raw,
             id = id,
         )
     }

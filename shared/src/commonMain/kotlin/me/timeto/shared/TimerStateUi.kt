@@ -25,6 +25,14 @@ class TimerStateUi(
                 isPurple = false,
             ).togglePomodoro()
         }
+
+        fun secondsToString(seconds: Int): String {
+            val hms = seconds.absoluteValue.toHms()
+            val h: String = if (hms[0] > 0) "${hms[0]}:" else ""
+            val m: String = hms[1].toString().padStart(2, '0') + ":"
+            val s: String = hms[2].toString().padStart(2, '0')
+            return "$h$m$s"
+        }
     }
 
     val intervalDb: IntervalDb =
@@ -191,14 +199,6 @@ class TimerStateUi(
             }
         }
     }
-}
-
-private fun secondsToString(seconds: Int): String {
-    val hms = seconds.absoluteValue.toHms()
-    val h: String = if (hms[0] > 0) "${hms[0]}:" else ""
-    val m: String = hms[1].toString().padStart(2, '0') + ":"
-    val s: String = hms[2].toString().padStart(2, '0')
-    return "$h$m$s"
 }
 
 private data class PausedTaskData(

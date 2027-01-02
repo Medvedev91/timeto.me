@@ -36,8 +36,6 @@ data class KvDb(
         fun selectAllFlow(): Flow<List<KvDb>> =
             db.kVQueries.selectAll().asListFlow { toDb() }
 
-        ///
-
         suspend fun selectTokenOrNullSafe(): String? = try {
             KEY.TOKEN.selectStringOrNull()
         } catch (e: Throwable) {
@@ -60,8 +58,18 @@ data class KvDb(
         fun KvDb?.isZenModeEnabled(): Boolean =
             this?.value?.toBoolean10() ?: true
 
+        fun KvDb?.onAir(): Boolean =
+            this?.value?.toBoolean10() ?: false
+
+        fun KvDb?.onAirName(): String =
+            this?.value ?: ""
+
+        fun KvDb?.onAirOnHome(): Boolean =
+            this?.value?.toBoolean10() ?: true
+
         suspend fun upsertIsSendingReports(isSendingReports: Boolean) {
-            val time: Int = if (isSendingReports) time() else (-time())
+            val time: Int =
+                if (isSendingReports) time() else (-time())
             KEY.IS_SENDING_REPORTS.upsertInt(time)
         }
 
@@ -95,6 +103,9 @@ data class KvDb(
         ZEN_MODE_ENABLED,
         ZEN_MODE_CHECKLISTS_VISIBILITY,
         DOC_FORCE_READ_TIME,
+        ON_AIR,
+        ON_AIR_NAME,
+        ON_AIR_ON_HOME,
         IOS_WIDGET_UPDATE_ID;
 
         // selectOrNull..

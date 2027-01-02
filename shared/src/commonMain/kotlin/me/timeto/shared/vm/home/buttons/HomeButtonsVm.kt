@@ -95,7 +95,7 @@ class HomeButtonsVm(
 
             val allBarsUi: DayBarsUi = DayBarsUi.buildToday()
 
-            val activityButtons: List<HomeButtonNoSorted> = Cache.activitiesDb.mapNotNull { activityDb ->
+            val buttonsNoSorted: List<HomeButtonSorted<HomeButtonType>> = Cache.activitiesDb.mapNotNull { activityDb ->
                 if (!activityDb.buildPeriod().isToday())
                     return@mapNotNull null
 
@@ -134,8 +134,8 @@ class HomeButtonsVm(
                         ),
                 )
 
-                HomeButtonNoSorted(
-                    type = type,
+                HomeButtonSorted(
+                    payload = type,
                     sort = sort,
                     fullWidth = width,
                     rowHeight = rowHeight,
@@ -143,61 +143,15 @@ class HomeButtonsVm(
                 )
             }
 
-            return activityButtons.homeButtonsUiSorted()
+            return buttonsNoSorted.homeButtonsSorted().map { buttonSorted ->
+                HomeButtonUi.build(
+                    type = buttonSorted.payload,
+                    sort = buttonSorted.sort,
+                    fullWidth = buttonSorted.fullWidth,
+                    rowHeight = buttonSorted.rowHeight,
+                    spacing = buttonSorted.spacing,
+                )
+            }
         }
     }
-}
-
-private data class HomeButtonNoSorted(
-    val type: HomeButtonType,
-    val sort: HomeButtonSort,
-    val fullWidth: Float,
-    val rowHeight: Float,
-    val spacing: Float,
-)
-
-private fun List<HomeButtonNoSorted>.homeButtonsUiSorted(): List<HomeButtonUi> {
-    val buttonsNoSortedWithInvalidPosition = mutableListOf<HomeButtonNoSorted>()
-    return this
-        .groupBy { it.sort.rowIdx }
-        .toList()
-        .sortedBy { it.first }
-        .map { it.second }
-        .map { buttonsNotSortedRow ->
-            val usedCellIds: MutableSet<Int> = mutableSetOf()
-            buttonsNotSortedRow.mapNotNull { buttonNoSorted ->
-                val cellIds: IntRange =
-                    buttonNoSorted.sort.cellIdx until (buttonNoSorted.sort.cellIdx + buttonNoSorted.sort.size)
-                if (usedCellIds.intersect(cellIds).isNotEmpty()) {
-                    buttonsNoSortedWithInvalidPosition.add(buttonNoSorted)
-                    return@mapNotNull null
-                }
-                usedCellIds.addAll(cellIds)
-                buttonNoSorted
-            }
-        }
-        .plus(
-            buttonsNoSortedWithInvalidPosition.map { buttonNoSorted ->
-                listOf(
-                    buttonNoSorted.copy(
-                        sort = buttonNoSorted.sort.copy(
-                            cellIdx = 0,
-                            size = homeButtonsCellsCount,
-                        ),
-                    )
-                )
-            }
-        )
-        .mapIndexed { rowIdx, buttonsNoSorted ->
-            buttonsNoSorted.map { buttonNoSorted ->
-                HomeButtonUi.build(
-                    type = buttonNoSorted.type,
-                    sort = buttonNoSorted.sort.copy(rowIdx = rowIdx),
-                    fullWidth = buttonNoSorted.fullWidth,
-                    rowHeight = buttonNoSorted.rowHeight,
-                    spacing = buttonNoSorted.spacing,
-                )
-            }
-        }
-        .flatten()
 }

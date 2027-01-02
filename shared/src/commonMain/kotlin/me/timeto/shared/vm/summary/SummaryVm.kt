@@ -9,7 +9,6 @@ import me.timeto.shared.localUtcOffset
 import me.timeto.shared.DayBarsUi
 import me.timeto.shared.db.ActivityDb
 import me.timeto.shared.textFeatures
-import me.timeto.shared.toHms
 import me.timeto.shared.vm.Vm
 
 class SummaryVm : Vm<SummaryVm.State>() {
@@ -17,8 +16,7 @@ class SummaryVm : Vm<SummaryVm.State>() {
     data class State(
         val pickerTimeStart: UnixTime,
         val pickerTimeFinish: UnixTime,
-        val activitiesUi: List<ActivityUi>,
-        val daysBarsUi: List<DayBarsUi>,
+        val summaryUi: SummaryUi?,
     ) {
 
         val dateTitle: String = run {
@@ -69,9 +67,6 @@ class SummaryVm : Vm<SummaryVm.State>() {
             it.pickerTimeStart.localDay == pickerTimeStart.localDay &&
                     it.pickerTimeFinish.localDay == pickerTimeFinish.localDay
         }
-
-        val barsTimeRows: List<String> =
-            ((2..22) + 0).filter { (it % 2) == 0 }.map { "$it".padStart(2, '0') }
     }
 
     override val state: MutableStateFlow<State>
@@ -82,8 +77,7 @@ class SummaryVm : Vm<SummaryVm.State>() {
             State(
                 pickerTimeStart = now,
                 pickerTimeFinish = now,
-                activitiesUi = emptyList(),
-                daysBarsUi = emptyList(),
+                summaryUi = null,
             )
         )
         setPeriod(
@@ -104,7 +98,16 @@ class SummaryVm : Vm<SummaryVm.State>() {
         pickerTimeFinish: UnixTime,
     ) {
         scopeVm().launchEx {
-            val daysBarsUi = DayBarsUi.buildList(
+            val activitiesData: List<SummaryUi.ActivityData> =
+                ActivityDb.selectAll().map { activityDb ->
+                    SummaryUi.ActivityData(
+                        id = activityDb.id,
+                        name = activityDb.name.textFeatures().textUi(),
+                        parentId = activityDb.parent_id,
+                        colorRgba = activityDb.colorRgba,
+                    )
+                }
+            val daysBarsUi: List<DayBarsUi> = DayBarsUi.buildListFromDb(
                 dayStart = pickerTimeStart.localDay,
                 dayFinish = pickerTimeFinish.localDay,
                 utcOffset = localUtcOffset,
@@ -113,8 +116,10 @@ class SummaryVm : Vm<SummaryVm.State>() {
                 it.copy(
                     pickerTimeStart = pickerTimeStart,
                     pickerTimeFinish = pickerTimeFinish,
-                    activitiesUi = prepActivitiesUi(daysBarsUi),
-                    daysBarsUi = daysBarsUi.reversed(),
+                    summaryUi = SummaryUi.build(
+                        activitiesData = activitiesData,
+                        daysBarsUi = daysBarsUi,
+                    ),
                 )
             }
         }
@@ -136,31 +141,6 @@ class SummaryVm : Vm<SummaryVm.State>() {
 
     ///
 
-    class ActivityUi(
-        val activityDb: ActivityDb,
-        val seconds: Int,
-        val ratio: Float,
-        val children: MutableList<ActivityUi>,
-        secondsPerDay: Int,
-    ) {
-
-        val title: String = activityDb.name.textFeatures().textUi()
-        val percentageString: String = "${(ratio * 100).toInt()}%"
-        val perDayString: String = prepTimeString(secondsPerDay) + " / day"
-        val totalTimeString: String = prepTimeString(seconds)
-
-        companion object {
-
-            private fun prepTimeString(seconds: Int): String {
-                val (h, m, _) = seconds.toHms(roundToNextMinute = true)
-                val items = mutableListOf<String>()
-                if (h > 0) items.add("${h}h")
-                if (m > 0) items.add("${m}m")
-                return items.joinToString(" ")
-            }
-        }
-    }
-
     class PeriodHintUi(
         state: State,
         val title: String,
@@ -171,62 +151,4 @@ class SummaryVm : Vm<SummaryVm.State>() {
             state.pickerTimeStart.localDay == pickerTimeStart.localDay &&
                     state.pickerTimeFinish.localDay == pickerTimeFinish.localDay
     }
-}
-
-///
-
-private fun prepActivitiesUi(
-    daysBarsUi: List<DayBarsUi>
-): List<SummaryVm.ActivityUi> {
-
-    val activeDaysCount: Int =
-        daysBarsUi.count { it.barsUi.any { it.intervalDb != null } }
-    val barsUiWithInterval: List<DayBarsUi.BarUi> =
-        daysBarsUi.flatMap { it.barsUi }.filter { it.intervalDb != null }
-    val activeTotalSeconds: Int =
-        barsUiWithInterval.last().timeFinish - barsUiWithInterval.first().timeStart
-
-    val mapActivitySeconds: MutableMap<Int, Int> = mutableMapOf()
-    daysBarsUi.forEach { dayBarsUi ->
-        dayBarsUi.barsUi.forEach { sectionItem ->
-            val activityId = sectionItem.intervalDb?.activityId
-            if (activityId != null)
-                mapActivitySeconds.incOrSet(activityId, sectionItem.seconds)
-        }
-    }
-
-    val recursiveMapGoalSeconds: MutableMap<Int, Int> = mutableMapOf()
-    ActivityDb.selectParentRecursiveMapCached().forEach { (activityId, childrenActivitiesDb) ->
-        val totalSeconds: Int =
-            (mapActivitySeconds[activityId] ?: 0) + childrenActivitiesDb.sumOf { mapActivitySeconds[it.id] ?: 0 }
-        if (totalSeconds > 0)
-            recursiveMapGoalSeconds[activityId] = totalSeconds
-    }
-
-    val allActivitiesUi: List<SummaryVm.ActivityUi> =
-        recursiveMapGoalSeconds
-            .map { (activityId, seconds) ->
-                val activityDb: ActivityDb =
-                    Cache.activitiesDb.first { it.id == activityId }
-                SummaryVm.ActivityUi(
-                    activityDb = activityDb,
-                    seconds = seconds,
-                    ratio = seconds.toFloat() / activeTotalSeconds,
-                    children = mutableListOf(),
-                    secondsPerDay = seconds / activeDaysCount,
-                )
-            }
-            .sortedByDescending { it.seconds }
-
-    allActivitiesUi.forEach { goalUi ->
-        val parentGoalId: Int = goalUi.activityDb.parent_id ?: return@forEach
-        val parentGoalUi: SummaryVm.ActivityUi = allActivitiesUi.first { it.activityDb.id == parentGoalId }
-        parentGoalUi.children.add(goalUi)
-    }
-
-    return allActivitiesUi.filter { it.activityDb.parent_id == null }
-}
-
-private fun <T> MutableMap<T, Int>.incOrSet(key: T, value: Int) {
-    set(key, (get(key) ?: 0) + value)
 }

@@ -29,6 +29,7 @@ import me.timeto.app.ui.checklists.ChecklistView
 import me.timeto.app.ui.Padding
 import me.timeto.app.ui.Screen
 import me.timeto.app.ui.SpacerW1
+import me.timeto.app.ui.air.AirFs
 import me.timeto.app.ui.calendar.CalendarTabsView
 import me.timeto.app.ui.checklists.ChecklistScreen
 import me.timeto.app.ui.doc.DocFs
@@ -63,7 +64,7 @@ fun HomeScreen() {
 
     val navigationFs = LocalNavigationFs.current
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         HomeVm()
     }
 
@@ -248,6 +249,11 @@ fun HomeScreen() {
                             Screen {
                                 CalendarTabsView()
                             }
+                        }
+                    }
+                    is MyWidgetOpenApp.AppAction.OpenOnAir -> {
+                        navigationFs.push {
+                            AirFs()
                         }
                     }
                     is MyWidgetOpenApp.AppAction.OpenTaskFolder -> {

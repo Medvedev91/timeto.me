@@ -38,7 +38,7 @@ fun RepeatingFormFs(
     val navigationFs = LocalNavigationFs.current
     val navigationLayer = LocalNavigationLayer.current
 
-    val (vm, state) = rememberVm {
+    val [vm, state] = rememberVm {
         RepeatingFormVm(
             initRepeatingDb = initRepeatingDb,
         )

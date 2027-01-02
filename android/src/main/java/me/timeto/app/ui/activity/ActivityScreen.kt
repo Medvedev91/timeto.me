@@ -41,7 +41,7 @@ fun ActivityScreen(
         onClose()
     }
 
-    val (summaryVm, summaryState) = rememberVm {
+    val [summaryVm, summaryState] = rememberVm {
         SummaryVm()
     }
 
@@ -54,7 +54,6 @@ fun ActivityScreen(
             HistoryFs()
             if (!isListOrSummary.value) {
                 SummaryFs(
-                    vm = summaryVm,
                     state = summaryState,
                 )
             }

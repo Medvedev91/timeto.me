@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -12,10 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.motionEventSpy
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import me.timeto.app.R
 import me.timeto.app.toColor
 import me.timeto.app.ui.HStack
 import me.timeto.app.ui.Screen
+import me.timeto.app.ui.air.AirFs
 import me.timeto.app.ui.navigation.LocalNavigationFs
 import me.timeto.app.ui.task_form.TaskFormFs
 import me.timeto.app.ui.c
@@ -26,6 +31,7 @@ import me.timeto.app.ui.home.HomeScreen__primaryFontSize
 import me.timeto.app.ui.home.tasks.homeTasksInnerHPadding
 import me.timeto.app.ui.home.tasks.homeTasksOuterHPadding
 import me.timeto.app.ui.notes.NoteFormFs
+import me.timeto.app.ui.onePx
 import me.timeto.app.ui.symbol.SymbolView
 import me.timeto.shared.NoteFolderUi
 import me.timeto.shared.TaskFolderUi
@@ -33,7 +39,8 @@ import me.timeto.shared.performUi
 import me.timeto.shared.vm.home.HomeMode
 import me.timeto.shared.vm.home.bar.HomeBarUi
 
-private val defaultButtonColor: Color = c.gray2
+private val defaultButtonColor: Color =
+    c.gray2
 
 @Composable
 fun HomeBarView(
@@ -165,6 +172,27 @@ fun HomeBarView(
                     modifier = Modifier,
                 )
             }
+        }
+
+        if (homeBarUi.onAirOnHome) {
+            HomeBarIconButton(
+                onClick = {
+                    navigationFs.push {
+                        AirFs()
+                    }
+                },
+                modifier = Modifier
+                    .padding(bottom = onePx),
+                content = {
+                    Icon(
+                        painter = painterResource(R.drawable.sf_wave_3_up_medium_bold),
+                        contentDescription = "On-Air",
+                        tint = defaultButtonColor,
+                        modifier = Modifier
+                            .size(22.dp),
+                    )
+                },
+            )
         }
 
         HomeBarCalendarButton(

@@ -96,7 +96,7 @@ fun Header(
                         modifier = Modifier
                             .padding(end = H_PADDING)
                             .clip(roundedShape)
-                            .background(if (isEnabled) c.blue else Color.DarkGray)
+                            .background(if (isEnabled) (actionButton.color ?: c.blue) else Color.DarkGray)
                             .clickable(isEnabled) {
                                 actionButton.onClick()
                             }
