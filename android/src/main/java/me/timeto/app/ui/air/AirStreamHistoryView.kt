@@ -81,13 +81,15 @@ fun AirStreamHistoryView(
                                 .background(intervalUi.airIntervalData.airActivityData.colorRgba.toColor())
                         )
 
+                        val isPause: Boolean =
+                            intervalUi.airIntervalData.isPause
                         Text(
-                            text = intervalUi.airIntervalData.airActivityData.name,
+                            text = if (isPause) "Break" else intervalUi.airIntervalData.airActivityData.name,
                             modifier = Modifier
                                 .padding(start = H_PADDING)
                                 .weight(1f)
                                 .padding(vertical = 2.dp),
-                            color = c.white,
+                            color = if (isPause) c.green else c.white,
                             fontWeight = FontWeight.Medium,
                         )
 
