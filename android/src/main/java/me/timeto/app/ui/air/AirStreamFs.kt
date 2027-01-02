@@ -43,6 +43,7 @@ import me.timeto.app.ui.home.buttons.homeButtonsSpacing
 import me.timeto.app.ui.pxToDp
 import me.timeto.app.ui.rememberVm
 import me.timeto.app.ui.squircleShape
+import me.timeto.app.ui.summary.SummaryView
 import me.timeto.shared.vm.air.AirButtonUi
 import me.timeto.shared.vm.air.AirStreamVm
 
@@ -131,6 +132,12 @@ fun AirStreamFs(
                     AirStreamHistoryView(
                         streamUi = streamUi,
                     )
+
+                    if (!isHistoryOrSummary.value) {
+                        SummaryView(
+                            summaryUi = streamUi.summaryUi,
+                        )
+                    }
 
                     BottomMenu(
                         isHistoryOrSummary = isHistoryOrSummary,
