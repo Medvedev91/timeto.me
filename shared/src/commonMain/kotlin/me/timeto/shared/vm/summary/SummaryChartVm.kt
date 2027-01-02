@@ -7,7 +7,7 @@ import me.timeto.shared.launchEx
 import me.timeto.shared.vm.Vm
 
 class SummaryChartVm(
-    activitiesUi: List<SummaryVm.ActivityUi>,
+    // activitiesUi: List<SummaryUi.ActivityUi>,
 ) : Vm<SummaryChartVm.State>() {
 
     data class State(
@@ -22,6 +22,8 @@ class SummaryChartVm(
 
     init {
         scopeVm().launchEx {
+            // todo
+            /*
             val items = activitiesUi.map { activityUi ->
                 val activityDb = activityUi.activityDb
                 val seconds = activityUi.seconds
@@ -39,6 +41,7 @@ class SummaryChartVm(
             state.update {
                 it.copy(pieItems = items)
             }
+            */
         }
     }
 }
