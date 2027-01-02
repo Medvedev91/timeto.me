@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
+import me.timeto.shared.DayBarsUi
 import me.timeto.shared.HomeButtonSort
 import me.timeto.shared.UiException
 import me.timeto.shared.UnixTime
@@ -24,6 +25,7 @@ import me.timeto.shared.toHms
 import me.timeto.shared.vm.Vm
 import me.timeto.shared.vm.home.buttons.HomeButtonSorted
 import me.timeto.shared.vm.home.buttons.homeButtonsSorted
+import me.timeto.shared.vm.summary.SummaryUi
 import kotlin.Float
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.minutes
@@ -90,6 +92,37 @@ class AirStreamVm(
                     j.jsonObject["data"]!!.jsonObject
                 val airStreamData: AirStreamData =
                     AirStreamData.parse(jData["data"]!!.jsonObject)
+                val activitiesData: List<SummaryUi.ActivityData> =
+                    airStreamData.airActivitiesData.map { airActivityData ->
+                        SummaryUi.ActivityData(
+                            id = airActivityData.id,
+                            name = airActivityData.name,
+                            parentId = airActivityData.parentId,
+                            colorRgba = airActivityData.colorRgba,
+                        )
+                    }
+
+                val utcOffset: Int =
+                    airStreamData.utcOffset
+                val airIntervalsData: List<AirIntervalData> =
+                    airStreamData.airIntervalsData
+                val daysBarsUi: List<DayBarsUi> = DayBarsUi.buildList(
+                    dayStart = airIntervalsData.minOf { it.time }.let { time ->
+                        UnixTime(time = time, utcOffset = utcOffset).localDay
+                    },
+                    dayFinish = airIntervalsData.maxOf { it.time }.let { time ->
+                        UnixTime(time = time, utcOffset = utcOffset).localDay
+                    },
+                    utcOffset = utcOffset,
+                    barIntervalsDataAsc = airIntervalsData.map { airIntervalData ->
+                        DayBarsUi.BarIntervalData(
+                            time = airIntervalData.time,
+                            activityId = airIntervalData.airActivityData.id,
+                            colorRgba = airIntervalData.airActivityData.colorRgba,
+                        )
+                    },
+                )
+
                 state.update {
                     it.copy(
                         streamUi = StreamUi(
@@ -101,6 +134,10 @@ class AirStreamVm(
                             ),
                             historyDaysUi = buildHistoryDaysUi(
                                 airStreamData = airStreamData,
+                            ),
+                            summaryUi = SummaryUi.build(
+                                activitiesData = activitiesData,
+                                daysBarsUi = daysBarsUi,
                             ),
                         )
                     )
@@ -151,6 +188,7 @@ class AirStreamVm(
     data class StreamUi(
         val airButtonsUi: List<AirButtonUi>,
         val historyDaysUi: List<HistoryDayUi>,
+        val summaryUi: SummaryUi,
     )
 
     data class HistoryDayUi(
