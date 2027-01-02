@@ -12,6 +12,7 @@ import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import me.timeto.shared.ActivityUtils
 import me.timeto.shared.Cache
 import me.timeto.shared.ColorRgba
 import me.timeto.shared.DaytimeUi
@@ -75,20 +76,16 @@ data class ActivityDb(
         fun selectOtherCached(): ActivityDb =
             Cache.activitiesDb.first { it.type_id == Type.other.id }
 
-        fun selectParentRecursiveMapCached(): Map<Int, List<ActivityDb>> {
-            val all = Cache.activitiesDb
-            val resMap: Map<Int, MutableList<ActivityDb>> =
-                all.associate { it.id to mutableListOf() }
-            all.forEach { activityDb ->
-                fun addRecursive(parentActivityDb: ActivityDb) {
-                    val childrenActivitiesDb =
-                        all.filter { it.parent_id == parentActivityDb.id }
-                    resMap[activityDb.id]!!.addAll(childrenActivitiesDb)
-                    childrenActivitiesDb.forEach { addRecursive(it) }
-                }
-                addRecursive(activityDb)
-            }
-            return resMap
+        fun selectChildrenRecursiveMapCached(): Map<Int, List<ActivityDb>> {
+            return ActivityUtils.buildRecursiveChildrenMap(
+                allRecursivesData = Cache.activitiesDb.map { activityDb ->
+                    ActivityUtils.RecursiveData(
+                        id = activityDb.id,
+                        parentId = activityDb.parent_id,
+                        item = activityDb,
+                    )
+                },
+            )
         }
 
         //
