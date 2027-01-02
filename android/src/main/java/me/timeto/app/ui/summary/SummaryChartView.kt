@@ -30,12 +30,10 @@ import me.timeto.shared.vm.summary.SummaryVm
 import me.timeto.shared.vm.summary.SummaryChartVm
 
 @Composable
-fun SummaryChartView(
-    activitiesUi: List<SummaryVm.ActivityUi>,
-) {
+fun SummaryChartView() {
 
-    val (_, state) = rememberVm(activitiesUi) {
-        SummaryChartVm(activitiesUi)
+    val [_, state] = rememberVm() {
+        SummaryChartVm()
     }
 
     val selectedId: MutableState<String?> = remember {
